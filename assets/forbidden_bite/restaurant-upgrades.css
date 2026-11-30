@@ -19,7 +19,7 @@
 .hotpot-choice.is-selected .hotpot-choice-check{opacity:1;transform:scale(1)}
 .hotpot-choice-pop{animation:hotpot-choice-pop .38s cubic-bezier(.2,.8,.3,1)}
 .hotpot-selection-live{min-height:1.1rem;margin:.35rem 0 0;color:#805f20;font-size:.78rem;font-weight:750}
-.hotpot-price-preview{position:sticky;bottom:max(.45rem,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.55rem;margin-top:1rem;padding:.72rem .85rem;border:1px solid #d3b35d;border-radius:12px;background:linear-gradient(110deg,#fff9e8,#fffdf7 70%);box-shadow:0 8px 22px #09241d28}
+.hotpot-price-preview{position:relative;bottom:auto;z-index:auto;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.55rem;margin-top:1rem;padding:.72rem .85rem;border:1px solid #d3b35d;border-radius:12px;background:linear-gradient(110deg,#fff9e8,#fffdf7 70%);box-shadow:0 8px 22px #09241d28}
 .hotpot-price-preview span{display:grid;gap:.14rem}
 .hotpot-price-preview span>strong{color:#17483d;font-size:.77rem;letter-spacing:.08em}
 .hotpot-price-preview small{color:#6c675b;font-size:.73rem}
@@ -28,6 +28,13 @@
 @supports (overflow:clip){.hotpot-feature{overflow:clip}}
 @keyframes hotpot-choice-pop{0%{transform:scale(.97)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
 @keyframes hotpot-price-bump{0%{transform:scale(.9);text-shadow:0 0 0 transparent}45%{transform:scale(1.14);text-shadow:0 0 16px #d9b54e}100%{transform:scale(1);text-shadow:0 0 0 transparent}}
-@media(max-width:760px){.hotpot-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hotpot-choice{min-height:145px}.hotpot-choice img{height:84px}.hotpot-price-preview{bottom:max(.35rem,env(safe-area-inset-bottom));padding:.72rem .8rem}}
+@media(max-width:760px){.hotpot-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hotpot-choice{min-height:145px}.hotpot-choice img{height:84px}.hotpot-price-preview{padding:.72rem .8rem}}
 @media(max-width:360px){.hotpot-choice-grid{gap:.4rem}.hotpot-choice{min-height:137px;padding:.3rem}.hotpot-choice img{height:76px}.hotpot-choice-copy strong{font-size:.76rem}.hotpot-choice-copy small{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){.hotpot-choice,.hotpot-choice-check{transition:none}.hotpot-choice-pop,.hotpot-price-bump{animation:none}}
+.hotpot-choice{min-height:172px}
+.hotpot-choice-copy{gap:.22rem}
+.hotpot-choice-tags{display:flex;flex-wrap:wrap;gap:.22rem;margin-top:.12rem}
+.hotpot-choice-tags span{display:inline-flex;align-items:center;min-height:18px;padding:.1rem .36rem;border:1px solid #d8c99f;border-radius:99px;background:#f6f1e4;color:#5d4e2b;font-size:.64rem;font-weight:750;line-height:1.15}
+.hotpot-allergen-note{margin:.5rem 0;padding:.55rem .65rem;border-left:3px solid #bd9340;border-radius:0 7px 7px 0;background:#f8f2e3;color:#655a42;font-size:.77rem;line-height:1.4}
+@media(max-width:760px){.hotpot-choice{min-height:162px}}
+@media(max-width:360px){.hotpot-choice{min-height:154px}}`n

@@ -12,9 +12,9 @@
     {key:'starch',title:'What should soak up the broth?',note:'Add noodles, rice cakes, or skip the starch.',options:[['Glass noodles',4],['Udon noodles',5],['Rice cakes',5],['Thin wheat noodles',4],['Udon and rice cakes',8],['No starch',0]]},
     {key:'aromatic',title:'Choose the finishing aroma',note:'A final touch makes the pot feel like yours.',options:[['Scallion and cilantro',0],['Toasted sesame and garlic',1],['Citrus peel and ginger',1],['Chili crisp and scallion',2]]},
     {key:'sauce',title:'Choose a dipping sauce',note:'Each pot comes with this sauce on the side.',options:[['Black vinegar and ginger',0],['Sesame-soy sauce',0],['Scallion chili oil',0],['Peanut-sesame sauce',0],['Garlic sesame sauce',0]]},
-    {key:'guests',title:'How many people are gathering?',note:'The sample estimate scales up for a bigger table.',options:[['2 people · standard pot',0],['3–4 people · add one serving',16],['5–6 people · family pot',30]]}
+    {key:'guests',title:'Choose your serving size',note:'Pick the number of people sharing. Your sample price adjusts for the group.',options:[['1 person · solo pot',-8],['2 people · standard pot',0],['3–4 people · sharing pot',16],['5–6 people · family pot',30]]}
   ];
-  const answers=questions.map(question=>question.options[0][0]);
+  const answers=questions.map(question=>question.options[0][0]);answers[9]=questions[9].options[1][0];
   const progress=document.getElementById('hotpot-progress'),stepLabel=document.getElementById('hotpot-step-label'),back=document.getElementById('hotpot-back'),next=document.getElementById('hotpot-next'),result=document.getElementById('hotpot-result'),resultTitle=document.getElementById('hotpot-result-title'),resultCopy=document.getElementById('hotpot-result-copy'),priceLabel=document.getElementById('hotpot-price'),livePrice=document.getElementById('hotpot-live-price'),selectionLive=document.getElementById('hotpot-selection-live'),add=document.getElementById('hotpot-add');
   let step=0;
   const money=value=>`$${value.toFixed(2)}`;
@@ -31,7 +31,19 @@
     if(key==='guests')return lower.startsWith('5')?'broth-mala':lower.startsWith('3')?'broth-tomato':'broth-ginger';
     return 'broth-ginger';
   };
-  const estimate=()=>32+questions.reduce((sum,question,index)=>sum+(question.options.find(([name])=>name===answers[index])?.[1]||0),0);
+  const tagsFor=(key,name)=>{
+    const value=name.toLowerCase();
+    if(key==='broth')return ['Ask about stock'];
+    if(key==='heat')return [value.startsWith('no chili')?'Chili-free':value.split(' · ')[0]+' spice'];
+    if(key==='protein'||key==='second')return value.includes('crab')||value.includes('shrimp')||value.includes('lobster')?['Shellfish']:value.includes('tofu')?['Soy','Vegetarian']:['Meat'];
+    if(key==='vegetables')return ['Vegan style'];
+    if(key==='addins')return value.includes('dumpling')?['Wheat','Soy']:value.includes('fish ball')?['Fish']:value.includes('tofu')?['Soy']:value.includes('no extra')?['No add-in']:['Vegetarian style'];
+    if(key==='starch')return value.includes('udon')||value.includes('wheat')?['Wheat']:value.includes('rice cake')?['Rice-based']:value.includes('no starch')?['No starch']:['Ask about gluten'];
+    if(key==='aromatic')return value.includes('sesame')?['Sesame']:value.includes('chili crisp')?['Ask about allergens']:['Vegetarian style'];
+    if(key==='sauce')return value.includes('peanut')?['Peanut','Sesame']:value.includes('sesame')||value.includes('soy')?['Soy','Sesame']:value.includes('black vinegar')?['Ask about gluten']:['Ask about allergens'];
+    if(key==='guests')return [name.split(' · ')[0]];
+    return [];
+  };  const estimate=()=>32+questions.reduce((sum,question,index)=>sum+(question.options.find(([name])=>name===answers[index])?.[1]||0),0);
   const updatePrice=()=>{
     livePrice.textContent=money(estimate());
     livePrice.classList.remove('hotpot-price-bump');
@@ -49,13 +61,13 @@
     question.options.forEach(([name,extra])=>{
       const choice=document.createElement('button');choice.type='button';choice.className='hotpot-choice'+(answers[step]===name?' is-selected':'');choice.setAttribute('aria-pressed',String(answers[step]===name));
       const image=document.createElement('img'),picture=imageFor(question.key,name);image.src=picture.endsWith('.webp')||picture.endsWith('.jpg')?`/assets/forbidden_bite/${picture}`:`${photoRoot}${picture}.webp`;image.alt=`${name} for a hot pot`;image.loading='lazy';image.decoding='async';
-      const copy=document.createElement('span');copy.className='hotpot-choice-copy';const title=document.createElement('strong');title.textContent=name;const price=document.createElement('small');price.textContent=extra?`+$${extra} sample add-on`:'Included';copy.append(title,price);
+      const copy=document.createElement('span');copy.className='hotpot-choice-copy';const title=document.createElement('strong');title.textContent=name;const price=document.createElement('small');price.textContent=extra<0?`−$${Math.abs(extra)} solo serving adjustment`:extra?`+$${extra} sample add-on`:'Included';copy.append(title,price);const tags=document.createElement('span');tags.className='hotpot-choice-tags';tagsFor(question.key,name).forEach(label=>{const badge=document.createElement('span');badge.textContent=label;tags.append(badge)});copy.append(tags);
       const check=document.createElement('span');check.className='hotpot-choice-check';check.setAttribute('aria-hidden','true');check.textContent='✓';choice.append(image,copy,check);
       choice.addEventListener('click',()=>{
         answers[step]=name;
         grid.querySelectorAll('.hotpot-choice').forEach(button=>{const selected=button===choice;button.classList.toggle('is-selected',selected);button.setAttribute('aria-pressed',String(selected));});
         choice.classList.remove('hotpot-choice-pop');requestAnimationFrame(()=>choice.classList.add('hotpot-choice-pop'));
-        selectionLive.textContent=`Added ${name} to your pot.`;result.hidden=true;updatePrice();
+        selectionLive.textContent=`Added ${name} to your pot. ${tagsFor(question.key,name).join(', ')}.`;result.hidden=true;updatePrice();
         window.dispatchEvent(new CustomEvent('forbidden-bite:hotpot-choice',{detail:{key:question.key,name,price:extra}}));
       });
       grid.append(choice);
@@ -68,7 +80,7 @@
     const total=estimate();
     const guestCount=answers[9].split(' · ')[0];
     resultTitle.textContent=`Your ${answers[0]} hot pot`;
-    resultCopy.textContent=`${guestCount}: ${answers[2]}${answers[3]==='No second protein'?'':` and ${answers[3]}`}, ${answers[4]}, ${answers[5]}, ${answers[6]}, ${answers[7]}, ${answers[1].split(' · ')[0].toLowerCase()} heat, with ${answers[8]}.`;
+    resultCopy.textContent=`Sized for ${guestCount}: ${answers[2]}${answers[3]==='No second protein'?'':` and ${answers[3]}`}, ${answers[4]}, ${answers[5]}, ${answers[6]}, ${answers[7]}, ${answers[1].split(' · ')[0].toLowerCase()} heat, with ${answers[8]}.`;
     priceLabel.textContent=money(total);
     add.dataset.orderItem=JSON.stringify({name:`Custom Hot Pot for ${guestCount} · ${answers[2]}${answers[3]==='No second protein'?'':` + ${answers[3]}`}`,price:total,description:resultCopy.textContent});
     result.hidden=false;result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
