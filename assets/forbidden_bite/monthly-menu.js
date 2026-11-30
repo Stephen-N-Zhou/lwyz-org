@@ -5,7 +5,7 @@
       ['Winter Citrus Chicken Noodles','Roast chicken, wheat noodles, greens, and a clear broth brightened with mandarin.',18,'🍜',[]],
       ['Pear Blossom Sesame Cups','Warm pear, black sesame cream, and crisp rice pearls.',9,'🍐',['Vegetarian']]
     ],deals:[
-      ['Winter Reunion Seafood Pot','Lobster, crab, shrimp, napa cabbage, and mushrooms in ginger-scallion broth for sharing.',96,118,['Ginger broth','Mild chili broth'],['Serves 3–4']],
+      ['Winter Reunion Chicken Hot Pot','Ginger chicken, napa cabbage, shiitake, tofu, and glass noodles in a warming ginger-scallion broth.',96,118,['Ginger broth','Mild chili broth'],['Serves 3–4']],
       ['Golden Lantern Peking Duck','Crisp roast duck with pancakes, cucumber, scallions, and plum sauce.',92,112,['Classic pancake set'],['Serves 3–4']],
       ['Snowcap Whole Sea Bass','Whole sea bass with ginger, scallion, fragrant rice, and winter greens.',68,84,['Ginger-scallion sauce'],['Serves 2–3']],
       ['Black Pepper Wagyu Hot Pot','Wagyu, mushrooms, tofu, and greens simmered tableside in pepper broth.',88,108,['Mild pepper','Extra pepper'],['Serves 2']]
@@ -132,7 +132,7 @@
     ['Snowfall Sesame Pear','Warm pear, black sesame cream, and crisp rice pearls with a little cinnamon.',10,'🍐',['Vegetarian']],
     ['Pomegranate Lychee Sparkler','Lychee, tart pomegranate, lime, and sparkling water over ice.',8,'🥤',['Vegan']]
   ],deals:[
-    ['Christmas Crab & Pork Belly Hot Pot','Sweet crab, crisp-edged pork belly, napa cabbage, mushrooms, and glass noodles in ginger-scallion broth. Built for a festive table.',96,118,['Ginger-scallion broth','Mild chili broth'],['Serves 3–4','Contains shellfish']],
+    ['Christmas Duck & Mushroom Feast','Crisp roast duck, shiitake, winter greens, and golden rice cakes with a bright mandarin glaze.',96,118,['Mandarin glaze','Scallion finish'],['Serves 3–4']],
     ['Holiday Seafood Boil for Two','Crab, shrimp, mussels, corn, and potatoes tossed in roasted-garlic butter with a gentle chili option.',88,108,['Garlic butter','Chili butter'],['Serves 2–3']],
     ['Golden Lantern Peking Duck','Crisp roast duck carved for the table with thin pancakes, cucumber, scallions, and plum sauce.',98,120,['Classic pancake set'],['Serves 3–4']],
     ['Lobster Snowfall Hot Pot','Lobster, shrimp, tofu, shiitake, and winter greens in a clear ginger broth.',94,114,['Clear ginger broth','Mild chili broth'],['Serves 2–3']],
@@ -146,7 +146,7 @@
     ['Golden Chestnut Sesame Tart','Chestnut cream, black sesame, and a crisp pastry shell with a little mandarin zest.',10,'🥧',['Vegetarian']],
     ['Cranberry Lychee Fizz','Tart cranberry, lychee, lime, and sparkling water over ice.',8,'🥤',['Vegan']]
   ],deals:[
-    ['Christmas Crab & Pork Belly Pot','Sweet crab, slow-roasted pork belly, shiitake, napa cabbage, and noodles in ginger broth for the center of the table.',98,120,['Ginger-scallion broth','Mild chili broth'],['Serves 3–4','Contains shellfish']],
+    ['Christmas Duck & Mushroom Feast','Crisp roast duck, shiitake, winter greens, and golden rice cakes with a bright mandarin glaze.',98,120,['Mandarin glaze','Scallion finish'],['Serves 3–4']],
     ['Whole Peking Duck Holiday Table','Crisp duck, scallion pancakes, cucumber, plum sauce, and a shareable winter side.',102,124,['Classic pancake set'],['Serves 3–4']],
     ['Snow Crab & Lobster Boil','Snow crab, lobster, shrimp, corn, and potatoes with garlic butter and lemon.',108,132,['Garlic butter','Chili butter'],['Serves 3–4']],
     ['Wagyu Chestnut Hot Pot','Wagyu, roasted chestnuts, mushrooms, greens, and rice cakes in a rich clear broth.',92,112,['Mild ginger broth','Mala broth'],['Serves 2–3']],

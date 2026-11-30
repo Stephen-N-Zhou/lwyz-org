@@ -209,7 +209,7 @@ def main():
       {"name":"Pomegranate Lychee Sparkler","description":"Lychee, tart pomegranate, lime, and sparkling water over ice.","price":8},
     ]
     nov_deals=[
-      {"name":"Christmas Crab & Pork Belly Hot Pot","description":"Sweet crab, crisp-edged pork belly, napa cabbage, mushrooms, and glass noodles in ginger-scallion broth. Serves 3-4.","price":96},
+      {"name":"Christmas Duck & Mushroom Feast","description":"Crisp roast duck, shiitake, winter greens, and golden rice cakes with a bright mandarin glaze. Serves 3-4.","price":96},
       {"name":"Holiday Seafood Boil for Two","description":"Crab, shrimp, mussels, corn, and potatoes in roasted-garlic butter with a gentle chili option.","price":88},
       {"name":"Golden Lantern Peking Duck","description":"Crisp roast duck carved for the table with thin pancakes, cucumber, scallions, and plum sauce.","price":98},
       {"name":"Lobster Snowfall Hot Pot","description":"Lobster, shrimp, tofu, shiitake, and winter greens in a clear ginger broth.","price":94},
@@ -219,7 +219,7 @@ def main():
     section(c,"Limited-time feasts",nov_deals,316,H-145,245,"A short-run centerpiece for the table.",RED,compact=True)
     c.setFillColor(PALE); c.roundRect(316,118,245,78,8,stroke=0,fill=1)
     c.setFillColor(JADE); c.setFont("Helvetica-Bold",8); c.drawString(328,177,"HOT POT, MADE YOUR WAY")
-    para(c,"Choose a broth, then add crab, pork belly, greens, noodles, and dipping sauces. The website has a ten-question hot pot builder for your table.",328,164,221,styles["small"],55)
+    para(c,"Choose a broth, protein, greens, noodles, and dipping sauce. The website has a ten-question hot pot builder for your table.",328,164,221,styles["small"],55)
     c.showPage(); games(c); c.save()
     print(OUTPUT)
 

@@ -42,7 +42,7 @@
     </dialog>
     <div class="actions"><a class="button" href="/projects/restaurant-full-menu.html">Open the full menu</a><a class="button secondary" href="/projects/restaurant.html">Back to Forbidden Bite</a></div>
   </main>
-  <script src="/assets/forbidden_bite/dish-info.js?v=2"></script>
+  <script src="/assets/forbidden_bite/dish-info.js?v=3"></script>
   <script>
     const galleryOrder=[
       'Smashed Cucumbers','Forbidden Popcorn Chicken','Pork & Chive Dumplings','Crispy Spring Rolls',
@@ -56,7 +56,7 @@
       'Jade Pillows','Red Moon Ice Cream','Wolfberry Chrysanthemum Tea','Jade Matcha Latte',
       'Lychee Sparkler','Mandarin Blossom Cold Brew','Seafood Boil for Two','Peking Duck Celebration',
       'Lobster Ginger Hot Pot','Black Pepper Wagyu Clay Pot','Crispy Whole Sea Bass Feast','Peking Duck Celebration',
-      'Pork & Chive Dumplings','Silken Path (Vegan)','Wolfberry Chrysanthemum Tea','Red Moon Ice Cream'
+      'Pork & Chive Dumplings','Five-Spice Crispy Pork Belly','Wolfberry Chrysanthemum Tea','Red Moon Ice Cream'
     ];
     const gallery=document.getElementById('dish-gallery');
     const galleryDisclosure=document.getElementById('gallery-disclosure');
@@ -65,10 +65,17 @@
     const dialogPhoto=document.getElementById('dialog-photo');
     const galleryImage=new Image();
     galleryImage.src='/assets/forbidden_bite/menu-lite.webp?v=lite-2';
+    const porkBellyImage=new Image();
+    porkBellyImage.src='/assets/forbidden_bite/five-spice-pork-belly-menu.webp?v=1';
     const columnCuts=[[0,177],[183,362],[367,549],[553,726]];
     const rowCuts=[[0,162],[165,329],[332,494],[497,662],[666,830],[833,1003],[1006,1178],[1181,1370],[1373,1550],[1554,1738],[1741,1928],[1931,2167]];
-    function drawDishCrop(canvas,col,row){
+    function drawDishCrop(canvas,col,row,dishName=''){
       const ctx=canvas.getContext('2d');
+      if(dishName==='Five-Spice Crispy Pork Belly'){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(porkBellyImage,0,0,canvas.width,canvas.height);
+        return;
+      }
       const scaleX=galleryImage.naturalWidth/726;
       const scaleY=galleryImage.naturalHeight/2167;
       const sourceX=columnCuts[col][0]*scaleX;
@@ -94,7 +101,7 @@
       dialogPrice.textContent=`$${item.price}`;
       dialogAdd.dataset.orderItem=JSON.stringify({name:item.name,price:item.price});
       const index=Number(tile.dataset.index);
-      drawDishCrop(dialogPhoto,index%4,Math.floor(index/4));
+      drawDishCrop(dialogPhoto,index%4,Math.floor(index/4),item.name);
       dialogPhoto.setAttribute('aria-label',item.name);
       dialog.showModal();
     });
@@ -103,7 +110,7 @@
         const response=await fetch('/assets/forbidden_bite/menu.json');
         if(!response.ok)throw new Error('Menu details unavailable');
         const menu=await response.json();
-        await galleryImage.decode();
+        await Promise.all([galleryImage.decode(),porkBellyImage.decode()]);
         const allDishes=menu.sections.flatMap(section=>section.items);
         const aliases={'Mini Noodles':'Mini Noodle Bowl'};
         const dishes=new Map(allDishes.map(item=>[item.name,item]));
@@ -116,13 +123,13 @@
           tile.setAttribute('aria-label',`Enlarge ${item.name}`);
           tile.dataset.item=JSON.stringify({name:item.name,description:item.description,price:item.price,options:item.options||[],tags:item.tags||[]});tile.dataset.index=String(index);
           const photo=document.createElement('canvas');photo.width=360;photo.height=360;photo.setAttribute('aria-hidden','true');
-          drawDishCrop(photo,col,row);tile.append(photo);
+          drawDishCrop(photo,col,row,name);tile.append(photo);
           gallery.append(tile);
         });
       }catch(error){gallery.innerHTML='<p>The interactive gallery could not load, so here is the complete picture menu.</p><img class="fallback-menu" src="/assets/forbidden_bite/menu.png" alt="48 picture-only Forbidden Bite dishes arranged in a tall gallery">';}
     })();
   </script>
   <script src="/assets/forbidden_bite/order.js?v=checkout-17" defer></script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=81').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=82').catch(()=>{}));}</script>
 </body>
 </html>

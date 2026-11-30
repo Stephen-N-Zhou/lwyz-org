@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forbidden-bite-offline-v76';
+const CACHE_NAME = 'forbidden-bite-offline-v77';
 const SHELL = [
   '/projects/restaurant.html',
   '/projects/restaurant-arcade.html',
@@ -14,8 +14,6 @@ const OFFLINE_ASSETS = [
   '/assets/forbidden_bite/hotpot-broth-tomato.webp',
   '/assets/forbidden_bite/hotpot-broth-mushroom.webp',
   '/assets/forbidden_bite/hotpot-broth-mala.webp',
-  '/assets/forbidden_bite/hotpot-protein-crab.webp',
-  '/assets/forbidden_bite/hotpot-protein-pork-belly.webp',
   '/assets/forbidden_bite/hotpot-protein-beef.webp',
   '/assets/forbidden_bite/hotpot-protein-shrimp.webp',
   '/assets/forbidden_bite/hotpot-protein-tofu.webp',
@@ -115,6 +113,7 @@ const OFFLINE_ASSETS = [
   ...Array.from({length:16},(_,index)=>`/assets/forbidden_bite/arcade-dish-${String(index+1).padStart(2,'0')}.webp`),
   '/assets/forbidden_bite/menu.json',
   '/assets/forbidden_bite/dish-info.js',
+  '/assets/forbidden_bite/five-spice-pork-belly-menu.webp?v=1',
   '/assets/forbidden_bite/menu-lite.webp',
   '/assets/forbidden_bite/full-menu-lite.webp'
 ];
