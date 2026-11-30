@@ -29,7 +29,7 @@
       question:'What makes a comforting soup?',answer:'A clear, balanced broth and one fresh finishing touch. I want every spoonful to feel warm without becoming heavy.'
     },
     'Chef David Wu':{
-      dish:'Peking Duck Celebration',image:'/assets/forbidden_bite/food-photo-20.jpg',motion:'duck',
+      dish:'Golden Lantern Peking Duck',image:'/assets/forbidden_bite/food-photo-20.jpg',motion:'duck',
       steps:[['Prepare the duck','Dry the duck and season its skin for a crisp roast.','🦆'],['Mix the house glaze','Balance savory sauce, gentle sweetness, and warm spice.','🥣'],['Roast until crisp','Roast slowly until the skin turns deeply golden.','🔥'],['Slice and arrange','Cut thin slices beside pancakes, cucumber, and scallions.','🔪'],['Glaze and serve','Brush lightly with glaze and bring plum sauce to the table.','✨']],
       ingredient:'Black vinegar',ingredientWhy:'Its mellow tang gives rich sauces a clean, rounded finish.',
       tip:'Build a sauce by balancing salty, tangy, sweet, and spicy notes one small taste at a time.',

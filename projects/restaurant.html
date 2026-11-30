@@ -490,7 +490,7 @@
     document.getElementById('monthly-menu-intro').textContent=monthlyMenu.intro;
     document.getElementById('monthly-menu-mark').textContent=monthlyMenu.mark;
     document.querySelector('.seasonal-note').textContent=monthlyMenu.holidaySeason?`${monthlyMenu.monthLabel} Christmas edition · new holiday dishes arrive ${monthlyMenu.changeDate}. Fictional sample dishes and prices.`:`Fresh for ${monthlyMenu.monthLabel} · new seasonal dishes arrive ${monthlyMenu.changeDate}. Fictional sample dishes and prices.`;
-    document.getElementById('quick-monthly-label').textContent=`${monthlyMenu.monthLabel} menu`;
+    document.getElementById('quick-monthly-label').textContent=monthlyMenu.holidaySeason?'Christmas menu':`${monthlyMenu.monthLabel} menu`;
     document.getElementById('quick-monthly-icon').textContent=monthlyMenu.mark;
     document.getElementById('limited-edition-kicker').textContent=`Limited-time edition · through ${monthlyMenu.changeDate}`;
     document.getElementById('limited-edition-note').textContent=`${monthlyMenu.limitedTimeDeals.length} premium dishes · refreshed on the first of each month.`;
@@ -706,12 +706,12 @@
   <script src="/assets/forbidden_bite/order.js?v=checkout-18" defer></script>
   <script src="/assets/forbidden_bite/game-collection.js?v=2" defer></script>
   <script src="/assets/forbidden_bite/profile.js?v=profile-8" defer></script>
-  <script src="/assets/forbidden_bite/chefs.js?v=8" defer></script>
+  <script src="/assets/forbidden_bite/chefs.js?v=9" defer></script>
   <script src="/assets/forbidden_bite/restaurant-music.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/hotpot-builder.js?v=7" defer></script>
   <script src="/assets/forbidden_bite/recipe-school.js?v=8" defer></script>
-  <script src="/assets/forbidden_bite/menu-language.js?v=6" defer></script>
+  <script src="/assets/forbidden_bite/menu-language.js?v=7" defer></script>
 <script>(()=>{const tabs=[...document.querySelectorAll('.quick-jump[href^="#"]')];if(!('IntersectionObserver'in window)||!tabs.length)return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;tabs.forEach(tab=>tab.removeAttribute('aria-current'));tabs.find(tab=>tab.hash===`#${visible.target.id}`)?.setAttribute('aria-current','location')},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.35,.6]});tabs.forEach(tab=>{const section=document.querySelector(tab.hash);if(section)observer.observe(section)})})();</script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=87').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=88').catch(()=>{}));}</script>
 </body>
 </html>
