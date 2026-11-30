@@ -1,12 +1,14 @@
 (() => {
   const calories = {
-    'Smashed Cucumbers':'150–230','Forbidden Popcorn Chicken':'420–620','Pork & Chive Dumplings':'360–520','Crispy Spring Rolls':'280–420','Scallion Pancake':'320–480','Five-Spice Wings':'430–650','Shrimp Toast':'350–500','Seasonal Bao Buns (2)':'380–560',
+    'Smashed Cucumbers':'150–230','Forbidden Popcorn Chicken':'420–620','Pork & Chive Dumplings':'360–520','Crispy Spring Rolls':'280–420','Scallion Pancake':'320–480','Five-Spice Wings':'430–650','Shrimp Toast':'350–500','Seasonal Bao Buns (2)':'380–560','Five-Spice Crispy Pork Belly':'650–950',
     'Dragon Fire Noodles':'650–900','Empress’ Comfort':'600–850','Silken Path (Vegan)':'520–760','Golden Chill Udon':'480–700','Imperial Hot & Sour':'150–260','Lotus Root & Pork':'260–420','Spicy Wonton Soup':'350–520','Tofu Seaweed Soup':'120–220',
     'Char Siu Bowl':'600–850','Mapo Tofu Bowl':'550–800','Dragon Beef Bowl':'620–880','Golden Veggie Bowl':'480–700','Imperial Garlic Prawns':'420–620','Chili Crab Claws':'400–650','Ginger-Scallion Steamed Fish':'350–560','Golden Seafood Fried Rice':'550–800','Moonlight Fried Rice':'420–650','Charred Seasonal Greens':'140–260',
+    'Ginger Scallion Hot Pot':'1,100–1,700 (shared)','Pork Belly & Mushroom Hot Pot':'1,500–2,200 (shared)','Crab & Pork Belly Celebration Pot':'2,300–3,400 (shared)','Garden Mushroom Hot Pot':'900–1,400 (shared)',
     'Mini Noodle Bowl':'300–460','Popcorn Chicken Bites':'250–390','Kids’ Fried Rice Cup':'240–360','Panda Dessert':'180–320','Noodle + Popcorn Chicken':'650–950','Small Bite + Drink':'220–620','Family Feast':'1,800–2,800 (shared)','Emperor’s Midnight Bowl':'550–850',
     'Sweet Sin':'260–390','Jade Pillows':'180–300','Red Moon Ice Cream':'200–340','Wolfberry Chrysanthemum Tea':'0–40','Jade Matcha Latte':'120–280','Lychee Sparkler':'90–180','Mandarin Blossom Cold Brew':'0–100',
     'Seafood Boil for Two':'1,400–2,200 (shared)','Peking Duck Celebration':'2,000–3,000 (shared)','Lobster Ginger Hot Pot':'1,200–1,900 (shared)','Black Pepper Wagyu Clay Pot':'850–1,300','Crispy Whole Sea Bass Feast':'1,000–1,600 (shared)',
-    'Maple Ginger Pumpkin Dumplings':'380–560','Cider Braised Pork Noodles':'620–880','Chestnut Mushroom Clay Pot':'500–740','Crispy Pear Spring Rolls':'260–400','Pomegranate Lychee Sparkler':'90–180','Apple Cinnamon Sesame Mochi':'220–360'
+    'Maple Ginger Pumpkin Dumplings':'380–560','Cider Braised Pork Noodles':'620–880','Chestnut Mushroom Clay Pot':'500–740','Crispy Pear Spring Rolls':'260–400','Pomegranate Lychee Sparkler':'90–180','Apple Cinnamon Sesame Mochi':'220–360',
+    'Christmas Wreath Dumplings':'420–620','Mandarin Snow Beef Noodles':'680–920','Cranberry Plum Duck Bao':'460–680','Snowfall Sesame Pear':'260–420','Christmas Crab & Pork Belly Hot Pot':'2,400–3,500 (shared)','Holiday Seafood Boil for Two':'1,500–2,300 (shared)','Golden Lantern Peking Duck':'2,000–3,100 (shared)','Lobster Snowfall Hot Pot':'1,300–2,000 (shared)','Chestnut Wagyu Feast':'900–1,400 (shared)'
   };
   const allergenRules = [
     ['Wheat',/noodle|udon|wonton|dumpling|bao|bun|pancake|spring roll|wrapper|toast|crisp|wheat|flour|pasta|soy sauce|soy dip|ginger soy|soy glaze/i],

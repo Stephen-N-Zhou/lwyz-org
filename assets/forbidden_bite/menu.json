@@ -38,6 +38,16 @@
       ]
     },
     {
+      "name": "Hot Pot & Shared Pots",
+      "description": "Build a steaming centerpiece with a broth, proteins, vegetables, noodles, and dipping sauce. Prices are sample starting prices; family-style pots serve two unless marked otherwise.",
+      "items": [
+        {"name": "Ginger Scallion Hot Pot", "description": "A gentle, aromatic broth with napa cabbage, shiitake, tofu, glass noodles, and scallions. Choose your protein and heat level.", "price": 34, "tags": ["Serves 2", "Customizable"], "options": ["Chicken +$8", "Pork belly +$9", "Beef +$10", "Crab +$14", "Tofu +$4", "Mild", "Medium", "Hot"]},
+        {"name": "Pork Belly & Mushroom Hot Pot", "description": "Thin-sliced pork belly, shiitake, enoki, napa cabbage, and tofu simmered in a roasted ginger broth with rice on the side.", "price": 46, "tags": ["Serves 2", "Contains soy"], "options": ["Mild ginger broth", "Medium chili broth", "Hot mala broth"]},
+        {"name": "Crab & Pork Belly Celebration Pot", "description": "Sweet crab, crisp-edged pork belly, napa cabbage, mushrooms, and glass noodles in ginger-scallion broth. A shareable premium centerpiece for three or four.", "price": 78, "tags": ["Serves 3–4", "Contains shellfish"], "options": ["Ginger-scallion broth", "Mild chili broth", "Add extra crab +$14", "Add extra pork belly +$9"]},
+        {"name": "Garden Mushroom Hot Pot", "description": "Shiitake, oyster and enoki mushrooms with tofu, greens, lotus root, and glass noodles in a deep mushroom broth.", "price": 38, "tags": ["Vegetarian", "Serves 2"], "options": ["Mild", "Medium chili", "Add udon +$5"]}
+      ]
+    },
+    {
       "name": "Rice Bowls",
       "description": "Served with jasmine rice and seasonal greens.",
       "items": [
@@ -53,6 +63,7 @@
       "items": [
         {"name": "Imperial Garlic Prawns", "description": "Garlic prawns with scallions and steamed rice.", "price": 25},
         {"name": "Chili Crab Claws", "description": "Crab claws in a sweet, savory chili sauce.", "price": 29, "options": ["Mild", "Medium", "Hot"]},
+        {"name": "Five-Spice Crispy Pork Belly", "description": "Slow-roasted pork belly with crisp golden edges, cucumber ribbons, and a plum-vinegar glaze.", "price": 22, "tags": ["Shareable"]},
         {"name": "Ginger-Scallion Steamed Fish", "description": "Steamed fish with ginger, scallion, and delicate soy.", "price": 27},
         {"name": "Golden Seafood Fried Rice", "description": "Wok-fried rice with seafood, egg, and scallion.", "price": 18},
         {"name": "Moonlight Fried Rice", "description": "Jasmine rice, egg, scallion, and crisp garlic.", "price": 13, "tags": ["Vegetarian"]},

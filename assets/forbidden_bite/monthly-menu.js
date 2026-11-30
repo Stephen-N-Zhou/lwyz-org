@@ -124,8 +124,36 @@
       ['Wagyu Winter Pepper Clay Pot','Wagyu, shiitake, and scallion rice served sizzling for the table.',84,102,['Mild pepper','Extra pepper'],['Serves 2']]
     ]}
   ];
+  const christmasPack={title:'Christmas Lantern Feast',intro:'A festive table of mandarin, ginger, crisp roast duck, winter seafood, and steaming hot pot—made for sharing through the holiday season.',mark:'🎄',specials:[
+    ['Christmas Wreath Dumplings','Pork, napa cabbage, chives, and ginger folded into a shareable ring with black-vinegar dip.',16,'🥟',['Holiday favorite']],
+    ['Mandarin Snow Beef Noodles','Slow-braised beef, wheat noodles, greens, and a bright mandarin-ginger broth.',21,'🍜',[]],
+    ['Cranberry Plum Duck Bao','Crisp roast duck in soft bao with cucumber, scallion, and tart cranberry-plum sauce.',15,'🦆',[]],
+    ['Chestnut & Mushroom Clay Pot','Jasmine rice, roasted chestnuts, shiitake, tofu, and ginger glaze served sizzling.',19,'🍚',['Vegetarian']],
+    ['Snowfall Sesame Pear','Warm pear, black sesame cream, and crisp rice pearls with a little cinnamon.',10,'🍐',['Vegetarian']],
+    ['Pomegranate Lychee Sparkler','Lychee, tart pomegranate, lime, and sparkling water over ice.',8,'🥤',['Vegan']]
+  ],deals:[
+    ['Christmas Crab & Pork Belly Hot Pot','Sweet crab, crisp-edged pork belly, napa cabbage, mushrooms, and glass noodles in ginger-scallion broth. Built for a festive table.',96,118,['Ginger-scallion broth','Mild chili broth'],['Serves 3–4','Contains shellfish']],
+    ['Holiday Seafood Boil for Two','Crab, shrimp, mussels, corn, and potatoes tossed in roasted-garlic butter with a gentle chili option.',88,108,['Garlic butter','Chili butter'],['Serves 2–3']],
+    ['Golden Lantern Peking Duck','Crisp roast duck carved for the table with thin pancakes, cucumber, scallions, and plum sauce.',98,120,['Classic pancake set'],['Serves 3–4']],
+    ['Lobster Snowfall Hot Pot','Lobster, shrimp, tofu, shiitake, and winter greens in a clear ginger broth.',94,114,['Clear ginger broth','Mild chili broth'],['Serves 2–3']],
+    ['Chestnut Wagyu Feast','Wagyu, roasted mushrooms, chestnuts, and scallions over jasmine rice in a hot clay pot.',86,104,['Mild pepper','Extra black pepper'],['Serves 2']]
+  ]};
+  const christmasDecemberPack={title:'Christmas Day Feast',intro:'December’s holiday table brings roast duck, sweet crab, ginger broth, bright citrus, and desserts made for passing around.',mark:'🎁',specials:[
+    ['Christmas Eve Dumpling Platter','Pork, chive, and ginger dumplings with a tangy black-vinegar dip and crisp scallions.',16,'🥟',['Holiday favorite']],
+    ['Clementine Roast Duck Noodles','Roast duck, wheat noodles, greens, and a clear broth scented with clementine peel.',22,'🍜',[]],
+    ['Crispy Pork Belly Bao','Five-spice pork belly, cucumber, scallion, and plum sauce tucked into warm bao.',16,'🥢',[]],
+    ['Winter Garden Hot Pot','Mushrooms, tofu, cabbage, greens, and glass noodles in ginger-scallion broth.',38,'🍲',['Vegetarian','Serves 2']],
+    ['Golden Chestnut Sesame Tart','Chestnut cream, black sesame, and a crisp pastry shell with a little mandarin zest.',10,'🥧',['Vegetarian']],
+    ['Cranberry Lychee Fizz','Tart cranberry, lychee, lime, and sparkling water over ice.',8,'🥤',['Vegan']]
+  ],deals:[
+    ['Christmas Crab & Pork Belly Pot','Sweet crab, slow-roasted pork belly, shiitake, napa cabbage, and noodles in ginger broth for the center of the table.',98,120,['Ginger-scallion broth','Mild chili broth'],['Serves 3–4','Contains shellfish']],
+    ['Whole Peking Duck Holiday Table','Crisp duck, scallion pancakes, cucumber, plum sauce, and a shareable winter side.',102,124,['Classic pancake set'],['Serves 3–4']],
+    ['Snow Crab & Lobster Boil','Snow crab, lobster, shrimp, corn, and potatoes with garlic butter and lemon.',108,132,['Garlic butter','Chili butter'],['Serves 3–4']],
+    ['Wagyu Chestnut Hot Pot','Wagyu, roasted chestnuts, mushrooms, greens, and rice cakes in a rich clear broth.',92,112,['Mild ginger broth','Mala broth'],['Serves 2–3']],
+    ['Mandarin Seafood Feast','Whole steamed fish, crab, prawns, winter greens, and fragrant jasmine rice.',96,118,['Ginger-scallion finish'],['Serves 3–4']]
+  ]};
   const monthKey=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;
-  const current=()=>{const now=new Date(),pack=months[now.getMonth()],next=new Date(now.getFullYear(),now.getMonth()+1,1),fmt=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}),section=`${pack.title} · ${now.getFullYear()}`,deals=pack.deals.map(([name,description,price,compare_at,options,tags])=>({name,description,price,compare_at,tags:['Limited time',...tags],options,section:'Limited-Time Deals'})),specialties=pack.specials.map(([name,description,price,icon,tags=[]])=>({name,description,price,icon,tags,section}));return{...pack,year:now.getFullYear(),monthLabel:now.toLocaleDateString(undefined,{month:'long'}),section,changeDate:fmt.format(next),limitedTimeDeals:deals,monthlySpecialties:specialties}};
+  const current=()=>{const now=new Date(),holidaySeason=now.getMonth()>=10,pack=now.getMonth()===10?christmasPack:now.getMonth()===11?christmasDecemberPack:months[now.getMonth()],next=new Date(now.getFullYear(),now.getMonth()+1,1),fmt=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}),section=`${pack.title} · ${now.getFullYear()}`,deals=pack.deals.map(([name,description,price,compare_at,options,tags])=>({name,description,price,compare_at,tags:['Limited time',...tags],options,section:'Limited-Time Deals'})),specialties=pack.specials.map(([name,description,price,icon,tags=[]])=>({name,description,price,icon,tags,section}));return{...pack,year:now.getFullYear(),monthLabel:now.toLocaleDateString(undefined,{month:'long'}),section,holidaySeason,changeDate:fmt.format(next),limitedTimeDeals:deals,monthlySpecialties:specialties}};
   let monthAtLoad=monthKey(new Date());
   const refreshIfMonthChanged=()=>{if(monthKey(new Date())!==monthAtLoad)window.location.reload()};
   window.setInterval(refreshIfMonthChanged,60000);window.addEventListener('focus',refreshIfMonthChanged);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshIfMonthChanged()});
