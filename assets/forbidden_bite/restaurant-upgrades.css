@@ -3,3 +3,31 @@
 .review-form label{font-size:.9rem}.review-form button{min-height:48px;padding:.7rem 1rem;font-size:.94rem}.review-empty{padding:1rem;border:1px dashed #d8c58f;border-radius:10px;background:#fffdf7;color:#66645e}.review-empty strong{display:block;margin-bottom:.3rem;color:#093d33}.hotpot-feature .button{color:#201c12}
 @media(max-width:760px){.restaurant-story,.hotpot-feature{grid-template-columns:1fr;gap:.8rem}.hotpot-story{padding:.25rem}}
 @media(prefers-reduced-motion:reduce){.hotpot-progress span{transition:none}}
+.hotpot-question{min-height:0;padding:.75rem}
+.hotpot-question-title{margin:0;color:#093d33;font:800 1.03rem/1.25 Inter,system-ui,sans-serif}
+.hotpot-question-note{margin:.25rem 0 .7rem;color:#66645e;font-size:.83rem;line-height:1.4}
+.hotpot-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.hotpot-choice{position:relative;display:grid;grid-template-rows:auto 1fr;gap:.35rem;min-width:0;min-height:155px;padding:.38rem;border:1px solid #ddd4c3;border-radius:11px;background:#fffdfa;color:#262720;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.hotpot-choice:hover{transform:translateY(-2px);border-color:#b99645;box-shadow:0 7px 18px #173a2d18}
+.hotpot-choice:focus-visible{outline:3px solid #c5a146;outline-offset:2px}
+.hotpot-choice img{display:block;width:100%;height:90px;object-fit:cover;border-radius:7px;background:#f0eadf}
+.hotpot-choice-copy{display:grid;align-content:start;gap:.14rem;padding:.12rem .16rem .1rem}
+.hotpot-choice-copy strong{padding-right:1.1rem;color:#153f35;font-size:.82rem;line-height:1.2}
+.hotpot-choice-copy small{color:#776b52;font-size:.7rem;line-height:1.25}
+.hotpot-choice-check{position:absolute;top:.58rem;right:.58rem;display:grid;width:25px;height:25px;place-items:center;border:2px solid #fff;border-radius:50%;background:#17483d;color:#fff;font-size:.8rem;font-weight:900;opacity:0;transform:scale(.55);transition:opacity .16s ease,transform .16s ease}
+.hotpot-choice.is-selected{border-color:#1d7057;background:linear-gradient(145deg,#f2f8ef,#fff9e8);box-shadow:0 0 0 2px #1d70572c,0 8px 20px #17483d20}
+.hotpot-choice.is-selected .hotpot-choice-check{opacity:1;transform:scale(1)}
+.hotpot-choice-pop{animation:hotpot-choice-pop .38s cubic-bezier(.2,.8,.3,1)}
+.hotpot-selection-live{min-height:1.1rem;margin:.35rem 0 0;color:#805f20;font-size:.78rem;font-weight:750}
+.hotpot-price-preview{position:sticky;bottom:max(.45rem,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:.55rem;margin-top:1rem;padding:.72rem .85rem;border:1px solid #d3b35d;border-radius:12px;background:linear-gradient(110deg,#fff9e8,#fffdf7 70%);box-shadow:0 8px 22px #09241d28}
+.hotpot-price-preview span{display:grid;gap:.14rem}
+.hotpot-price-preview span>strong{color:#17483d;font-size:.77rem;letter-spacing:.08em}
+.hotpot-price-preview small{color:#6c675b;font-size:.73rem}
+.hotpot-price-preview>#hotpot-live-price{order:-1;color:#8a5c13;font:800 1.35rem/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.hotpot-price-bump{animation:hotpot-price-bump .34s ease}
+@supports (overflow:clip){.hotpot-feature{overflow:clip}}
+@keyframes hotpot-choice-pop{0%{transform:scale(.97)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes hotpot-price-bump{0%{transform:scale(.9);text-shadow:0 0 0 transparent}45%{transform:scale(1.14);text-shadow:0 0 16px #d9b54e}100%{transform:scale(1);text-shadow:0 0 0 transparent}}
+@media(max-width:760px){.hotpot-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hotpot-choice{min-height:145px}.hotpot-choice img{height:84px}.hotpot-price-preview{bottom:max(.35rem,env(safe-area-inset-bottom));padding:.72rem .8rem}}
+@media(max-width:360px){.hotpot-choice-grid{gap:.4rem}.hotpot-choice{min-height:137px;padding:.3rem}.hotpot-choice img{height:76px}.hotpot-choice-copy strong{font-size:.76rem}.hotpot-choice-copy small{font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.hotpot-choice,.hotpot-choice-check{transition:none}.hotpot-choice-pop,.hotpot-price-bump{animation:none}}

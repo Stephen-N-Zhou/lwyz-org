@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forbidden-bite-offline-v69';
+const CACHE_NAME = 'forbidden-bite-offline-v71';
 const SHELL = [
   '/projects/restaurant.html',
   '/projects/restaurant-arcade.html',
@@ -10,6 +10,28 @@ const SHELL = [
 ];
 const OFFLINE_ASSETS = [
   '/assets/forbidden_bite/forbidden-bite-print-menu.pdf',
+  '/assets/forbidden_bite/hotpot-broth-ginger.webp',
+  '/assets/forbidden_bite/hotpot-broth-tomato.webp',
+  '/assets/forbidden_bite/hotpot-broth-mushroom.webp',
+  '/assets/forbidden_bite/hotpot-broth-mala.webp',
+  '/assets/forbidden_bite/hotpot-protein-crab.webp',
+  '/assets/forbidden_bite/hotpot-protein-pork-belly.webp',
+  '/assets/forbidden_bite/hotpot-protein-beef.webp',
+  '/assets/forbidden_bite/hotpot-protein-shrimp.webp',
+  '/assets/forbidden_bite/hotpot-protein-tofu.webp',
+  '/assets/forbidden_bite/hotpot-protein-chicken.webp',
+  '/assets/forbidden_bite/hotpot-vegetables-napa-bokchoy.webp',
+  '/assets/forbidden_bite/hotpot-vegetables-lotus-greens.webp',
+  '/assets/forbidden_bite/hotpot-addin-mushrooms.webp',
+  '/assets/forbidden_bite/hotpot-addin-fishballs-tofupockets.webp',
+  '/assets/forbidden_bite/hotpot-starch-noodles.webp',
+  '/assets/forbidden_bite/hotpot-starch-rice-cakes.webp',
+  '/assets/forbidden_bite/recipe-seafood-boil-01.webp',
+  '/assets/forbidden_bite/food-photo-05.jpg',
+  '/assets/forbidden_bite/hotpot-sauce-black-vinegar.webp',
+  '/assets/forbidden_bite/hotpot-sauce-sesame-soy.webp',
+  '/assets/forbidden_bite/hotpot-sauce-scallion-chili.webp',
+  '/assets/forbidden_bite/hotpot-sauce-peanut-sesame.webp',
   '/assets/forbidden_bite/arcade-city-chongqing-night.jpg',
   '/assets/forbidden_bite/arcade-tutorial-atlas-one.jpg',
   '/assets/forbidden_bite/arcade-tutorial-noodle-ai.webp',
