@@ -13,6 +13,8 @@
     .toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:min(980px,calc(100% - 2rem));margin:1rem auto}
     .toolbar a{color:var(--jade);font:700 .82rem Inter,system-ui,sans-serif;text-decoration:none}
     .toolbar a:hover{text-decoration:underline}
+    .toolbar .pdf-link{display:inline-flex;align-items:center;min-height:42px;padding:.55rem 1rem;border:1px solid #16483c;border-radius:9px;background:linear-gradient(135deg,#1c5a49,#124236);color:#fffdf7;font:800 .8rem Inter,system-ui,sans-serif;text-decoration:none}
+    .toolbar .pdf-link:hover{background:#0d382f;text-decoration:none}
     .toolbar button{min-height:42px;padding:.55rem 1rem;border:1px solid #93762f;border-radius:9px;background:linear-gradient(135deg,#f9edc9,#d9bb69);color:#203f33;font:800 .8rem Inter,system-ui,sans-serif;cursor:pointer}
     .sheet{width:min(980px,calc(100% - 2rem));margin:0 auto 2rem;padding:1.45rem 1.6rem 1rem;border:1px solid #d7cba9;border-radius:15px;background:var(--paper);box-shadow:0 18px 45px #312c1c18}
     .masthead{position:relative;padding:0 0 .8rem;border-bottom:3px double var(--gold);text-align:center}
@@ -79,7 +81,7 @@
   </style>
 </head>
 <body>
-  <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><button type="button" onclick="window.print()">Print menu + table games</button></nav>
+  <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end"><a class="pdf-link" href="/assets/forbidden_bite/forbidden-bite-print-menu.pdf" download>Download the PDF</a><button type="button" onclick="window.print()">Print menu + table games</button></div></nav>
   <main class="sheet">
     <header class="masthead"><p class="eyebrow">Chinese comfort · warm hospitality</p><h1>Forbidden Bite</h1><p class="tagline">Big flavors, best shared.</p></header>
     <div class="menu-columns" id="menu-columns" aria-live="polite"><p class="loading">Loading the current menu…</p></div>
@@ -117,6 +119,6 @@
       }catch{host.innerHTML='<p class="loading">The menu could not load. Please return to the full menu and try again.</p>'}
     })();
   </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=73').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=74').catch(()=>{}));}</script>
 </body>
 </html>
