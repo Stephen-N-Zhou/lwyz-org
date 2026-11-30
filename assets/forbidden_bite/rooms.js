@@ -74,7 +74,32 @@
     ['food-photo-22.jpg','Jade Pillows','Golden sesame dessert bites with a tender, sweet center.','food'],
     ['food-photo-23.jpg','Mango Cloud Pudding','Cool mango pudding topped with fresh fruit and cream.','food'],
     ['food-photo-24.jpg','Lychee Sparkler','A bright lychee drink with bubbles, ice, and fresh fruit.','food'],
-    ['food-photo-25.jpg','Forbidden Popcorn Chicken','Five-spice chicken bites with a crisp coating and chili dip.','food']
+    ['food-photo-25.jpg','Forbidden Popcorn Chicken','Five-spice chicken bites with a crisp coating and chili dip.','food'],
+    ['surprise-photo-01.jpg','Garden-side dim sum','A bamboo basket of warm dumplings beside a teapot in the garden light.','surprise'],
+    ['surprise-photo-02.jpg','Lantern tea table','A quiet cup of tea rests beside a glowing lantern and the evening window.','surprise'],
+    ['surprise-photo-03.jpg','Steaming dumpling basket','A fresh bamboo basket of dumplings arrives at the table.','surprise'],
+    ['surprise-photo-04.jpg','Dragon courtyard lanterns','A carved dragon welcomes guests into a lantern-lit courtyard.','surprise'],
+    ['surprise-photo-05.jpg','Fresh noodles from the wok','Long noodles are lifted high before landing in a savory bowl.','surprise'],
+    ['surprise-photo-06.jpg','Golden mango cloud dessert','Mango pudding and crisp pastry are finished with a delicate garnish.','surprise'],
+    ['surprise-photo-07.jpg','Tea above the mountain lake','A jade teacup looks out toward a calm lake and distant mountains.','surprise'],
+    ['surprise-photo-08.jpg','A fresh pot of jasmine tea','Tea is poured beside small plates under the warm dining-room lanterns.','surprise'],
+    ['surprise-photo-09.jpg','Panda bao','Soft panda-shaped steamed buns rest in a bamboo basket.','surprise'],
+    ['surprise-photo-10.jpg','The tea and pantry shelf','Ceramic jars, tea tins, and small bites line a colorful service shelf.','surprise'],
+    ['surprise-photo-11.jpg','Lantern canal dining room','Warm dining tables overlook a peaceful canal at night.','surprise'],
+    ['surprise-photo-12.jpg','Crispy wonton chips','Golden crisp wonton pieces are served in a red bowl for sharing.','surprise'],
+    ['surprise-photo-13.jpg','Chef’s wok toss','A chef tosses vegetables over a lively blue flame in the open kitchen.','surprise'],
+    ['surprise-photo-14.jpg','A tea tasting flight','A round tray holds a collection of cups ready for a tea tasting.','surprise'],
+    ['surprise-photo-15.jpg','Dragon dance celebration','A festive dragon winds through the dining room beneath red lanterns.','surprise'],
+    ['surprise-photo-16.jpg','Lobster and crab platter','A celebratory seafood platter pairs lobster and crab with fresh garnish.','surprise'],
+    ['surprise-photo-17.jpg','Hand-pulled noodle dough','A cook stretches fresh dough into long, even noodle strands.','surprise'],
+    ['surprise-photo-18.jpg','Dumplings ready for steaming','Freshly folded dumplings wait on a wooden board beside the steamer.','surprise'],
+    ['surprise-photo-19.jpg','Jasmine tea by the window','A glass pot of jasmine tea catches the soft afternoon light.','surprise'],
+    ['surprise-photo-20.jpg','A playful red fox tea set','A small fox-shaped teapot sits beside delicate steamed buns.','surprise'],
+    ['surprise-photo-21.jpg','Golden lantern centerpiece','A glowing golden lantern adds a little sparkle to the table.','surprise'],
+    ['surprise-photo-22.jpg','The painted koi wall','A traditional koi mural brings color to a private dining room.','surprise'],
+    ['surprise-photo-23.jpg','Lychee mint cooler','A chilled lychee drink is finished with mint and fresh fruit.','surprise'],
+    ['surprise-photo-24.jpg','Red-and-gold tea ceremony','A pair of guests share tea beside a festive red table setting.','surprise'],
+    ['surprise-photo-25.jpg','Cloud-soft steamed buns','Three soft steamed buns are served with fresh fruit and a light garnish.','surprise']
   ];
   const gallery=document.getElementById('rooms-gallery');
   const count=document.getElementById('gallery-count');
@@ -93,12 +118,12 @@
       button.setAttribute('aria-label',`Open large picture: ${title}`);
       const image=document.createElement('img');image.src=root+file;image.alt=title;image.width=760;image.height=504;image.loading='lazy';image.decoding='async';
       const text=document.createElement('span');text.className='room-card-copy';
-      const tag=document.createElement('small');tag.textContent=category==='main'?'Dining room':category==='windows'?'Windows & booths':category==='private'?'Private dining':category==='tea'?'Tea & quiet corners':category==='gatherings'?'Group tables':category==='feasts'?'Family feasts':category==='kitchen'?'Kitchen':category==='food'?'Menu dish':'Entry & details';
+      const tag=document.createElement('small');tag.textContent=category==='main'?'Dining room':category==='windows'?'Windows & booths':category==='private'?'Private dining':category==='tea'?'Tea & quiet corners':category==='gatherings'?'Group tables':category==='feasts'?'Family feasts':category==='kitchen'?'Kitchen':category==='food'?'Menu dish':category==='surprise'?'Surprise finds':'Entry & details';
       const label=document.createElement('strong');label.textContent=title;
       const caption=document.createElement('span');caption.textContent=description;
       text.append(tag,label,caption);button.append(image,text);button.addEventListener('click',()=>openPhoto(Number(button.dataset.photo)));gallery.append(button);
     }
-    count.textContent=`Showing ${items.length} of 75 dining, feast, kitchen, and food pictures.`;
+    count.textContent=`Showing ${items.length} of ${photos.length} dining, feast, kitchen, food, and surprise pictures.`;
   }
   function openPhoto(index){openIndex=(index+photos.length)%photos.length;const currentIndex=openIndex,[file,title,description,category]=photos[openIndex],infoHost=document.getElementById('lightbox-dish-info');largeImage.src=root+file;largeImage.alt=title;document.getElementById('lightbox-title').textContent=title;document.getElementById('lightbox-description').textContent=description;document.getElementById('lightbox-count').textContent=`PICTURE ${openIndex+1} OF ${photos.length}`;orderButton.hidden=true;orderNote.textContent='';infoHost.replaceChildren();delete orderButton.dataset.orderItem;if(category==='food'){orderNote.textContent='Loading dish details…';menuReady.then(()=>{if(openIndex!==currentIndex)return;const dish=menuByName.get(title.toLowerCase());orderNote.textContent='';if(dish){window.ForbiddenBiteDishInfo?.render(infoHost,dish);orderButton.dataset.orderItem=JSON.stringify({name:dish.name,price:dish.price});orderButton.hidden=false}else orderNote.textContent='Menu details are unavailable right now.'})}if(!dialog.open)dialog.showModal()}
   function filter(value){visiblePhotos=value==='all'?photos.slice():photos.filter(photo=>photo[3]===value);document.querySelectorAll('.room-filter').forEach(button=>{const active=button.dataset.filter===value;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active))});render(visiblePhotos);document.querySelector('.rooms-gallery-section').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -111,5 +136,5 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
   dialog.addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();openPhoto(openIndex+1)}if(event.key==='ArrowLeft'){event.preventDefault();openPhoto(openIndex-1)}});
   const initialFilter=new URLSearchParams(window.location.search).get('filter');
-  if(initialFilter&&['main','windows','private','tea','gatherings','feasts','details','kitchen','food'].includes(initialFilter))filter(initialFilter);else render(photos);
+  if(initialFilter&&['main','windows','private','tea','gatherings','feasts','details','kitchen','food','surprise'].includes(initialFilter))filter(initialFilter);else render(photos);
 })();
