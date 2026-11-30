@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forbidden-bite-offline-v74';
+const CACHE_NAME = 'forbidden-bite-offline-v75';
 const SHELL = [
   '/projects/restaurant.html',
   '/projects/restaurant-arcade.html',
@@ -27,6 +27,13 @@ const OFFLINE_ASSETS = [
   '/assets/forbidden_bite/hotpot-starch-noodles.webp',
   '/assets/forbidden_bite/hotpot-starch-rice-cakes.webp',
   '/assets/forbidden_bite/recipe-seafood-boil-01.webp',
+  '/assets/forbidden_bite/recipe-ginger-steamed-fish-01.webp',
+  '/assets/forbidden_bite/recipe-charred-seasonal-greens-01.webp',
+  '/assets/forbidden_bite/recipe-dumplings-01.webp',
+  '/assets/forbidden_bite/recipe-spicy-wonton-soup-01.webp',
+  '/assets/forbidden_bite/recipe-dragon-fire-noodles-01.webp',
+  '/assets/forbidden_bite/recipe-cucumbers-01.webp',
+  '/assets/forbidden_bite/recipe-peking-duck-01.webp',
   '/assets/forbidden_bite/food-photo-05.jpg',
   '/assets/forbidden_bite/hotpot-sauce-black-vinegar.webp',
   '/assets/forbidden_bite/hotpot-sauce-sesame-soy.webp',

@@ -37,4 +37,19 @@
 .hotpot-choice-tags span{display:inline-flex;align-items:center;min-height:18px;padding:.1rem .36rem;border:1px solid #d8c99f;border-radius:99px;background:#f6f1e4;color:#5d4e2b;font-size:.64rem;font-weight:750;line-height:1.15}
 .hotpot-allergen-note{margin:.5rem 0;padding:.55rem .65rem;border-left:3px solid #bd9340;border-radius:0 7px 7px 0;background:#f8f2e3;color:#655a42;font-size:.77rem;line-height:1.4}
 @media(max-width:760px){.hotpot-choice{min-height:162px}}
-@media(max-width:360px){.hotpot-choice{min-height:154px}}`n
+@media(max-width:360px){.hotpot-choice{min-height:154px}}`n.hotpot-timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1fr);gap:.55rem 1rem;margin-top:1rem;padding:1rem;border:1px solid #d8c58f;border-radius:13px;background:linear-gradient(135deg,#f7f1e5,#fffdf7);box-shadow:0 7px 18px #17251b0c}
+.hotpot-timer .section-label{margin:0;color:#886c2a;font-size:.62rem;font-weight:850;letter-spacing:.12em}
+.hotpot-timer h4{margin:.1rem 0;color:#17483d;font:400 1.25rem/1.2 Marcellus,Georgia,serif}
+.hotpot-timer p{margin:.2rem 0;color:#66645e;font-size:.78rem;line-height:1.4}
+.hotpot-timer-controls{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.45rem}
+.hotpot-timer-controls label{display:grid;gap:.2rem;color:#5e584c;font-size:.7rem;font-weight:750}
+.hotpot-timer-controls select{min-height:40px;padding:.45rem;border:1px solid #d1c7b2;border-radius:7px;background:#fff;color:#282820;font:inherit}
+.hotpot-timer-controls>strong{grid-column:2/4;grid-row:1;color:#17483d;font:800 clamp(1.4rem,4vw,2rem)/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;text-align:center}
+.hotpot-timer-controls button{min-height:40px;padding:.45rem .7rem;border:1px solid #b39243;border-radius:7px;background:#0d5c4b;color:white;font:750 .75rem Inter,system-ui,sans-serif;cursor:pointer}
+.hotpot-timer-controls button:hover{background:#093d33}
+.hotpot-timer-status{grid-column:1/-1;min-height:1.1rem!important;margin:.1rem 0 0!important;color:#6b582d!important;font-weight:750}
+.hotpot-timer.is-running{border-color:#3e8767;box-shadow:0 0 0 3px #3e876722,0 7px 18px #17251b0c}
+.hotpot-timer.is-finished{animation:hotpot-timer-finish .75s ease 2;border-color:#c5a146;background:linear-gradient(135deg,#fff1c7,#fffdf7)}
+@keyframes hotpot-timer-finish{50%{box-shadow:0 0 0 6px #d6b34b33,0 8px 24px #795a1b25}}
+@media(max-width:520px){.hotpot-timer{grid-template-columns:1fr}.hotpot-timer-controls{grid-template-columns:1fr 1fr 1fr}.hotpot-timer-controls label{grid-column:1/-1}.hotpot-timer-controls>strong{grid-column:1/-1;grid-row:auto}.hotpot-timer-status{grid-column:1}}
+@media(prefers-reduced-motion:reduce){.hotpot-timer.is-finished{animation:none}}
