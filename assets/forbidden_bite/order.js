@@ -5,9 +5,8 @@
   const readCart=()=>{try{const value=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(value)?value:[]}catch{return[]}};
   let cart=readCart();
   let promoApplied='';
-  const flavorRewardAmounts={FLAVOR1:1,FLAVOR2:3,FLAVOR3:5,FLAVOR4:8,FLAVOR5:12};
   const money=value=>new Intl.NumberFormat(undefined,{style:'currency',currency:'USD'}).format(value);
-  const nav=document.querySelector('.nav')||document.querySelector('.topbar');
+  const nav=document.querySelector('.nav')||document.querySelector('.topbar')||document.querySelector('.rooms-nav');
   const cartButton=document.createElement('button');
   cartButton.type='button';cartButton.className='cart-open';cartButton.setAttribute('aria-haspopup','dialog');
   cartButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-open-label">View cart</span><span class="cart-count" aria-live="polite">0</span>';
@@ -55,7 +54,7 @@
         </fieldset>
         <fieldset class="checkout-group promo-group">
           <legend>Promo code</legend>
-          <div class="promo-row"><input name="promo" autocomplete="off" placeholder="DEMO10 or your FLAVOR reward" aria-label="Promo code"><button type="button" class="promo-apply">Apply</button></div>
+          <div class="promo-row"><input name="promo" autocomplete="off" placeholder="DEMO10 or a wheel prize" aria-label="Promo code"><button type="button" class="promo-apply">Apply</button></div>
           <p class="promo-status" role="status" aria-live="polite"></p>
         </fieldset>
         <div class="review-box"><h3>Order review</h3><div class="review-items"></div><div class="review-totals"><p><span>Subtotal</span><strong class="review-subtotal"></strong></p><p class="delivery-fee-row" hidden><span>Delivery</span><strong>$4.99</strong></p><p class="discount-row" hidden><span>Demo discount</span><strong class="discount-amount"></strong></p><p class="review-grand-total"><span>Estimated total</span><strong class="review-total"></strong></p></div></div>
@@ -81,7 +80,7 @@
   const checkoutForm=dialog.querySelector('.checkout-form');
   const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch{}};
   const subtotal=()=>cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-  const discountFor=(code,amount)=>{if(code==='DEMO10')return amount*.1;if(flavorRewardAmounts[code])return flavorRewardAmounts[code];const rule=spinPromoRules[code];return rule&&amount>=rule.min?rule.percent?amount*rule.percent/100:rule.amount:0};
+  const discountFor=(code,amount)=>{if(code==='DEMO10')return amount*.1;const rule=spinPromoRules[code];return rule&&amount>=rule.min?rule.percent?amount*rule.percent/100:rule.amount:0};
   const saveAndRender=()=>{persist();render()};
   const render=()=>{
     const quantity=cart.reduce((sum,item)=>sum+item.quantity,0);
@@ -163,8 +162,7 @@
   cartButton.addEventListener('click',openCart);document.querySelectorAll('[data-cart-shortcut]').forEach(button=>button.addEventListener('click',openCart));
   dialog.querySelector('.cart-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-  const applyPromoCode=()=>{const code=checkoutForm.elements.promo.value.trim().toUpperCase();const status=dialog.querySelector('.promo-status'),rule=spinPromoRules[code];if(code==='DEMO10'){promoApplied=code;status.textContent='DEMO10 applied: 10% off your demo subtotal.'}else if(flavorRewardAmounts[code]){promoApplied=code;status.textContent=`${code} applied: ${money(flavorRewardAmounts[code])} off your demo total.`}else if(rule&&subtotal()>=(rule.min||0)){promoApplied=code;status.textContent=rule.percent?`${code} applied: ${rule.percent}% off your demo subtotal.`:`${code} applied: ${money(rule.amount)} off your demo subtotal.`}else if(rule){promoApplied='';status.textContent=`${code} needs a ${money(rule.min)} pretend subtotal.`}else{promoApplied='';status.textContent=code?'That demo code was not recognized. Try DEMO10, an unlocked FLAVOR code, or your wheel prize code.':'Enter DEMO10, an unlocked FLAVOR code, or your wheel prize code.'}status.classList.toggle('is-error',!promoApplied);updateReview()};
-  window.addEventListener('forbidden-bite:flavor-reward-unlocked',event=>{const code=event.detail?.code;if(flavorRewardAmounts[code]){try{localStorage.setItem('forbidden-bite-flavor-reward-v1',code)}catch{}}});
+  const applyPromoCode=()=>{const code=checkoutForm.elements.promo.value.trim().toUpperCase();const status=dialog.querySelector('.promo-status'),rule=spinPromoRules[code];if(code==='DEMO10'){promoApplied=code;status.textContent='DEMO10 applied: 10% off your demo subtotal.'}else if(rule&&subtotal()>=(rule.min||0)){promoApplied=code;status.textContent=rule.percent?`${code} applied: ${rule.percent}% off your demo subtotal.`:`${code} applied: ${money(rule.amount)} off your demo subtotal.`}else if(rule){promoApplied='';status.textContent=`${code} needs a ${money(rule.min)} pretend subtotal.`}else{promoApplied='';status.textContent=code?'That demo code was not recognized. Try DEMO10 or a wheel prize code.':'Enter DEMO10 or a wheel prize code.'}status.classList.toggle('is-error',!promoApplied);updateReview()};
   window.addEventListener('forbidden-bite:spinner-prize-claimed',event=>{const reward=event.detail;if(!reward)return;if(reward.kind==='item'&&typeof reward.name==='string'){const name=`Daily Wheel Prize: ${reward.name}`,existing=cart.find(item=>item.name===name);if(existing)existing.quantity++;else cart.push({name,price:0,quantity:1});saveAndRender();cartButton.click();const quantity=cart.reduce((sum,item)=>sum+item.quantity,0);celebrate('Prize added to your demo cart',reward.name,`${quantity} ${quantity===1?'item':'items'} in your cart · Your prize is free in this demo.`);return}if(reward.kind==='coupon'&&spinPromoRules[reward.code]){try{const current=JSON.parse(localStorage.getItem(spinCouponKey)||'[]'),coupons=Array.isArray(current)?current:current?.code?[current]:[];if(!coupons.some(item=>item.code===reward.code&&item.day===reward.day))coupons.push({code:reward.code,day:reward.day});localStorage.setItem(spinCouponKey,JSON.stringify(coupons))}catch{};dialog.querySelector('.cart-demo-note').innerHTML='<strong>Daily wheel prize saved:</strong> Close the cart, add a menu dish, then return to Checkout Preview to apply it.';cartButton.click()}});
   dialog.querySelector('.checkout-start').addEventListener('click',()=>{promoApplied='';let code='';try{code=localStorage.getItem('forbidden-bite-flavor-reward-v1')||'';const saved=JSON.parse(localStorage.getItem(spinCouponKey)||'[]'),coupons=Array.isArray(saved)?saved:saved?.code?[saved]:[],eligible=coupons.filter(item=>spinPromoRules[item.code]).sort((a,b)=>discountFor(b.code,subtotal())-discountFor(a.code,subtotal()));if(eligible.length)code=eligible[0].code}catch{};dialog.querySelector('[name="promo"]').value=code;dialog.querySelector('.promo-status').textContent='';setView('checkout');updateDelivery();if(code)applyPromoCode();else updateReview()});
   dialog.querySelector('.checkout-back').addEventListener('click',()=>setView('cart'));

@@ -71,13 +71,9 @@
       ]
     },
     {
-      "name": "Kids, Combos & Specials",
-      "description": "Smaller portions, shareable sets, and a rotating chef’s special.",
+      "name": "Combos & Specials",
+      "description": "Shareable sets and rotating chef’s favorites.",
       "items": [
-        {"name": "Mini Noodle Bowl", "description": "A small noodle bowl with a gentle broth.", "price": 9},
-        {"name": "Popcorn Chicken Bites", "description": "A kid-sized portion with a mild seasoning.", "price": 9},
-        {"name": "Kids’ Fried Rice Cup", "description": "A little cup of egg and scallion fried rice.", "price": 6},
-        {"name": "Panda Dessert", "description": "A playful panda-shaped ice cream treat.", "price": 6},
         {"name": "Noodle + Popcorn Chicken", "description": "A house noodle bowl with a side of chicken bites.", "price": 21},
         {"name": "Small Bite + Drink", "description": "One small plate paired with a tea or soft drink.", "price": 15},
         {"name": "Family Feast", "description": "A shareable spread of noodles, rice, and small bites.", "price": 58},
@@ -90,7 +86,8 @@
       "items": [
         {"name": "Sweet Sin", "description": "Black sesame panna cotta with toasted sesame.", "price": 8, "tags": ["Vegetarian"]},
         {"name": "Jade Pillows", "description": "Soft matcha mochi with a sweet red bean center.", "price": 7, "tags": ["Vegan"]},
-        {"name": "Red Moon Ice Cream", "description": "Creamy red bean ice cream with a sesame wafer.", "price": 7, "tags": ["Vegetarian"]}
+        {"name": "Red Moon Ice Cream", "description": "Creamy red bean ice cream with a sesame wafer.", "price": 7, "tags": ["Vegetarian"]},
+        {"name": "Mango Cloud Pudding", "description": "Cool mango pudding topped with fresh fruit and cream.", "price": 8, "tags": ["Vegetarian"]}
       ]
     },
     {
