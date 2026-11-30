@@ -191,10 +191,11 @@ def main():
                 s=sections[name]; accent=RED if name=="Hot Pot & Shared Pots" else JADE
                 y=section(c,name,s["items"],colx[ci],y,colw,s.get("description"),accent,compact=page==4)
         if page==5:
-            c.setFillColor(PALE); c.roundRect(colx[1],183,colw,60,8,stroke=0,fill=1)
+            c.setFillColor(PALE); c.roundRect(colx[1],132,colw,72,8,stroke=0,fill=1)
             offer=MENU["guest_offer"]
-            c.setFillColor(JADE); c.setFont("Helvetica-Bold",8); c.drawString(colx[1]+10,226,f"{offer['title'].upper()} · A LUXURIOUS LITTLE EXTRA")
-            para(c,escape(offer["description"]),colx[1]+10,214,colw-20,styles["small"],40)
+            c.setFillColor(JADE); c.setFont("Helvetica-Bold",8); c.drawString(colx[1]+10,188,f"{offer['title'].upper()} · A LUXURIOUS LITTLE EXTRA")
+            choices="Choose one: " + " · ".join(choice["name"] for choice in offer.get("choices", []))
+            para(c,escape(offer["description"]+" "+choices),colx[1]+10,176,colw-20,styles["small"],40)
         c.showPage()
     # Seasonal feature and current limited deals.
     chrome(c,6,"November seasonal table")

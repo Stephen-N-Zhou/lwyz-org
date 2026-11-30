@@ -64,7 +64,7 @@
     ['food-photo-12.jpg','Golden Seafood Fried Rice','Wok-fried rice with seafood, egg, and fresh scallions.','food'],
     ['food-photo-13.jpg','Imperial Hot & Sour','A warming bowl with mushrooms, tofu, bamboo shoots, and scallion.','food'],
     ['food-photo-14.jpg','Tofu Seaweed Soup','Soft tofu and seaweed in a light, delicate broth.','food'],
-    ['food-photo-15.jpg','Charred Seasonal Greens','Garlicky greens with sesame and lightly crisped edges.','food'],
+    ['food-photo-15.jpg','Tart-Seasoned Greens','Garlicky greens with sesame and lightly crisped edges.','food'],
     ['food-photo-16.jpg','Crispy Spring Rolls','Golden vegetable spring rolls with a bright dipping sauce.','food'],
     ['food-photo-17.jpg','Ginger-Scallion Steamed Fish','Steamed fish finished with fresh ginger, scallion, and soy.','food'],
     ['food-photo-18.jpg','Imperial Garlic Prawns','Juicy prawns with toasted garlic, scallion, and a hint of chili.','food'],

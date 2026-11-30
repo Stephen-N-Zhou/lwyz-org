@@ -2,7 +2,7 @@
   "title": "Forbidden Bite",
   "tagline": "Where elegance meets comfort.",
   "notice": "Fictional restaurant concept · Illustrative prices in USD",
-  "guest_offer": {"title": "The Forbidden Bite", "description": "Each guest spending more than $10 receives one complimentary luxurious bite.", "threshold": 10, "per_guest": true},
+  "guest_offer": {"title": "The Forbidden Bite", "description": "Each guest whose individual food subtotal is over $10 may choose one complimentary luxury bite.", "threshold": 10, "per_guest": true, "choices": [{"name": "Peking Duck Crisp", "description": "A crisp golden cup with roast duck, cucumber, and plum."}, {"name": "Lobster Dumpling", "description": "A delicate dumpling filled with lobster and ginger."}, {"name": "Truffle Shiitake Toast", "description": "A warm sesame toast with shiitake and a touch of black truffle."}]},
   "sections": [
     {
       "name": "Small Bites",
@@ -76,7 +76,7 @@
       "name": "Vegetables",
       "description": "Bright market vegetables, wok-charred, glazed, and ready to share.",
       "items": [
-        {"name": "Charred Seasonal Greens", "description": "Market greens with garlic and sesame.", "price": 9, "tags": ["Vegan"]},
+        {"name": "Tart-Seasoned Greens", "description": "Market greens quickly wok-tossed with garlic, sesame, and a bright rice-vinegar dressing.", "price": 9, "tags": ["Vegan"]},
         {"name": "Jade Comet Eggplant", "description": "Silky eggplant with ginger, garlic, and a glossy savory glaze.", "price": 14, "tags": ["Vegan"], "options": ["No chili", "Chili oil"]},
         {"name": "Garlic Broccoli", "description": "Crisp-tender broccoli tossed with toasted garlic and a light soy glaze.", "price": 12, "tags": ["Vegan"]},
         {"name": "Sesame Snap Peas", "description": "Bright snap peas quickly wok-tossed with sesame and scallion.", "price": 11, "tags": ["Vegan"]},

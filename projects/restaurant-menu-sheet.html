@@ -88,7 +88,7 @@
   <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end"><a class="pdf-link" href="/assets/forbidden_bite/forbidden-bite-print-menu.pdf" download>Download the PDF</a><button type="button" onclick="window.print()">Print menu + table games</button></div></nav>
   <main class="sheet">
     <header class="masthead"><p class="eyebrow">Chinese comfort · warm hospitality</p><h1>Forbidden Bite</h1><p class="tagline">Big flavors, best shared.</p></header>
-    <aside class="guest-offer"><strong id="guest-offer-title">The Forbidden Bite</strong><span id="guest-offer-copy">Each guest spending more than $10 receives one complimentary luxurious bite.</span></aside>
+    <aside class="guest-offer"><strong id="guest-offer-title">The Forbidden Bite</strong><span id="guest-offer-copy">Each guest whose individual food subtotal is over $10 may choose one complimentary luxury bite.</span><span id="guest-offer-choices">Choose a Peking Duck Crisp, Lobster Dumpling, or Truffle Shiitake Toast.</span></aside>
     <div class="menu-columns" id="menu-columns" aria-live="polite"><p class="loading">Loading the current menu…</p></div>
     <footer class="footer"><span><strong>Fictional restaurant concept.</strong> Illustrative prices shown in USD.</span><span>Tell your server about allergies. Shared preparation areas are used. Full dish descriptions are on the website.</span></footer>
   </main>
@@ -114,7 +114,7 @@
         for(const dish of section.items){const item=document.createElement('article');item.className='menu-item';const top=document.createElement('div');top.className='item-top';const name=document.createElement('span');name.className='item-name';name.textContent=dish.name;const price=document.createElement('span');price.className='item-price';price.textContent=money(dish.price);top.append(name,price);item.append(top);if(dish.description){const description=document.createElement('p');description.className='item-description';description.textContent=dish.description;item.append(description)}if(dish.options?.length){const options=document.createElement('p');options.className='item-options';options.textContent=`Choices: ${dish.options.join(' · ')}`;item.append(options)}node.append(item)}return node;
       };
       try{
-        const response=await fetch('/assets/forbidden_bite/menu.json');if(!response.ok)throw Error('Menu unavailable');const menu=await response.json();if(menu.guest_offer){document.getElementById('guest-offer-title').textContent=menu.guest_offer.title;document.getElementById('guest-offer-copy').textContent=menu.guest_offer.description;}
+        const response=await fetch('/assets/forbidden_bite/menu.json');if(!response.ok)throw Error('Menu unavailable');const menu=await response.json();if(menu.guest_offer){document.getElementById('guest-offer-title').textContent=menu.guest_offer.title;document.getElementById('guest-offer-copy').textContent=menu.guest_offer.description;document.getElementById('guest-offer-choices').textContent='Choose a '+(menu.guest_offer.choices||[]).map(choice=>choice.name).join(', ').replace(/, ([^,]*)$/, ', or $1')+'.';}
         const rotating=window.ForbiddenBiteMonthlyMenu?.current();const sections=menu.sections.filter(section=>section.name!=='Limited-Time Deals');
         if(rotating?.monthlySpecialties?.length)sections.push({name:`This Month · ${rotating.title}`,description:rotating.intro,items:rotating.monthlySpecialties,featured:true});
         if(rotating?.limitedTimeDeals?.length)sections.push({name:'Limited-Time Deals',description:'Here for a short time.',items:rotating.limitedTimeDeals,featured:true});
@@ -124,6 +124,6 @@
       }catch{host.innerHTML='<p class="loading">The menu could not load. Please return to the full menu and try again.</p>'}
     })();
   </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=85').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=86').catch(()=>{}));}</script>
 </body>
 </html>

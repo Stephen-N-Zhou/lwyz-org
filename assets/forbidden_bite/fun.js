@@ -3,7 +3,7 @@
     'Smashed Cucumbers','Forbidden Popcorn Chicken','Pork & Chive Dumplings','Crispy Spring Rolls','Scallion Pancake','Five-Spice Wings','Shrimp Toast','Seasonal Bao Buns (2)',
     'Dragon Fire Noodles','Empress’ Comfort','Silken Path (Vegan)','Golden Chill Udon','Imperial Hot & Sour','Lotus Root & Pork','Spicy Wonton Soup','Tofu Seaweed Soup',
     'Char Siu Bowl','Mapo Tofu Bowl','Dragon Beef Bowl','Golden Veggie Bowl','Imperial Garlic Prawns','Chili Crab Claws','Ginger-Scallion Steamed Fish','Golden Seafood Fried Rice',
-    'Golden Seafood Fried Rice','Charred Seasonal Greens','Silken Path (Vegan)','Forbidden Popcorn Chicken','Kids’ Fried Rice Cup','Panda Dessert','Family Feast','Sweet Sin',
+    'Golden Seafood Fried Rice','Tart-Seasoned Greens','Silken Path (Vegan)','Forbidden Popcorn Chicken','Kids’ Fried Rice Cup','Panda Dessert','Family Feast','Sweet Sin',
     'Jade Pillows','Red Moon Ice Cream','Wolfberry Chrysanthemum Tea','Jade Matcha Latte','Lychee Sparkler','Mandarin Blossom Cold Brew','Seafood Boil for Two','Peking Duck Celebration',
     'Lobster Ginger Hot Pot','Black Pepper Wagyu Clay Pot','Crispy Whole Sea Bass Feast','Peking Duck Celebration','Pork & Chive Dumplings','Silken Path (Vegan)','Wolfberry Chrysanthemum Tea','Red Moon Ice Cream'
   ];
