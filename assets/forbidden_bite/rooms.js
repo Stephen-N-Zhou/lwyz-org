@@ -61,7 +61,7 @@
     ['food-photo-09.jpg','Mapo Tofu Bowl','Silky tofu and rice in a glossy, chili-rich sauce.','food'],
     ['food-photo-10.jpg','Golden Veggie Bowl','Tofu, mushrooms, greens, and carrots over rice with sesame.','food'],
     ['food-photo-11.jpg','Dragon Beef Bowl','Tender beef, broccoli, sesame, and rice in a savory glaze.','food'],
-    ['food-photo-12.jpg','Moonlight Fried Rice','Fried rice with shrimp, egg, peas, and fresh scallions.','food'],
+    ['food-photo-12.jpg','Golden Seafood Fried Rice','Wok-fried rice with seafood, egg, and fresh scallions.','food'],
     ['food-photo-13.jpg','Imperial Hot & Sour','A warming bowl with mushrooms, tofu, bamboo shoots, and scallion.','food'],
     ['food-photo-14.jpg','Tofu Seaweed Soup','Soft tofu and seaweed in a light, delicate broth.','food'],
     ['food-photo-15.jpg','Charred Seasonal Greens','Garlicky greens with sesame and lightly crisped edges.','food'],

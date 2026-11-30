@@ -2,6 +2,7 @@
   "title": "Forbidden Bite",
   "tagline": "Where elegance meets comfort.",
   "notice": "Fictional restaurant concept · Illustrative prices in USD",
+  "guest_offer": {"title": "The Forbidden Bite", "description": "Each guest spending more than $10 receives one complimentary luxurious bite.", "threshold": 10, "per_guest": true},
   "sections": [
     {
       "name": "Small Bites",
@@ -63,17 +64,30 @@
       "items": [
         {"name": "Imperial Garlic Prawns", "description": "Garlic prawns with scallions and steamed rice.", "price": 25},
         {"name": "Chili Crab Claws", "description": "Crab claws in a sweet, savory chili sauce.", "price": 29, "options": ["Mild", "Medium", "Hot"]},
-        {"name": "Five-Spice Crispy Pork Belly", "description": "Slow-roasted pork belly with crisp golden edges, cucumber ribbons, and a plum-vinegar glaze.", "price": 22, "tags": ["Shareable"]},
         {"name": "Ginger-Scallion Steamed Fish", "description": "Steamed fish with ginger, scallion, and delicate soy.", "price": 27},
         {"name": "Golden Seafood Fried Rice", "description": "Wok-fried rice with seafood, egg, and scallion.", "price": 18},
-        {"name": "Moonlight Fried Rice", "description": "Jasmine rice, egg, scallion, and crisp garlic.", "price": 13, "tags": ["Vegetarian"]},
-        {"name": "Charred Seasonal Greens", "description": "Market greens with garlic and sesame.", "price": 9, "tags": ["Vegan"]}
+        {"name": "Steamed Clams", "description": "Tender clams steamed with ginger, scallion, and a light rice-wine broth.", "price": 24, "tags": ["Shareable"]},
+        {"name": "Garlic Lobster", "description": "Lobster prepared your way, finished with scallion and a choice of style.", "price": 42, "tags": ["Premium"], "options": ["Plain", "Garlic", "Fried", "Tail", "Claws"]},
+        {"name": "Roasted Shrimp", "description": "Oven-roasted shrimp with garlic, citrus, and a touch of sesame.", "price": 23},
+        {"name": "Seafood Bundle", "description": "A generous shareable mix of crab, shrimp, clams, and seasonal seafood with jasmine rice.", "price": 68, "tags": ["Premium", "Serves 2"], "options": ["Garlic butter", "Ginger scallion"]}
+      ]
+    },
+    {
+      "name": "Vegetables",
+      "description": "Bright market vegetables, wok-charred, glazed, and ready to share.",
+      "items": [
+        {"name": "Charred Seasonal Greens", "description": "Market greens with garlic and sesame.", "price": 9, "tags": ["Vegan"]},
+        {"name": "Jade Comet Eggplant", "description": "Silky eggplant with ginger, garlic, and a glossy savory glaze.", "price": 14, "tags": ["Vegan"], "options": ["No chili", "Chili oil"]},
+        {"name": "Garlic Broccoli", "description": "Crisp-tender broccoli tossed with toasted garlic and a light soy glaze.", "price": 12, "tags": ["Vegan"]},
+        {"name": "Sesame Snap Peas", "description": "Bright snap peas quickly wok-tossed with sesame and scallion.", "price": 11, "tags": ["Vegan"]},
+        {"name": "Ginger Bok Choy", "description": "Baby bok choy steamed until tender and finished with ginger and garlic.", "price": 12, "tags": ["Vegan"]}
       ]
     },
     {
       "name": "Combos & Specials",
       "description": "Shareable sets and rotating chef’s favorites.",
       "items": [
+        {"name": "Five-Spice Crispy Pork Belly", "description": "Slow-roasted pork belly with crisp golden edges, cucumber ribbons, and a plum-vinegar glaze.", "price": 22, "tags": ["Shareable", "Chef special"]},
         {"name": "Noodle + Popcorn Chicken", "description": "A house noodle bowl with a side of chicken bites.", "price": 21},
         {"name": "Small Bite + Drink", "description": "One small plate paired with a tea or soft drink.", "price": 15},
         {"name": "Family Feast", "description": "A shareable spread of noodles, rice, and small bites.", "price": 58},

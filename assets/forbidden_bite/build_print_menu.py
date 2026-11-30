@@ -88,6 +88,10 @@ def section(c, title, items, x, top, width, note=None, accent=JADE, compact=Fals
             y -= para(c, escape(desc), x, y, width, styles["body"], 90) + 3.5
         else:
             y -= 4
+        options = item.get("options", [])
+        if options:
+            option_line = "<b>Choices:</b> " + escape(" · ".join(options))
+            y -= para(c, option_line, x, y, width, styles["small"], 45) + 2
         c.setStrokeColor(colors.HexColor("#e8e0d0")); c.setLineWidth(.35); c.line(x, y+1, x+width, y+1)
     c.restoreState()
     return y-10
@@ -132,7 +136,7 @@ def cover(c):
     c.setFillColor(JADE); c.setFont("Helvetica-Bold", 8); c.drawCentredString(W/2, 55, "MENU  ·  SEASONAL TABLE  ·  TABLE GAMES")
 
 def games(c):
-    chrome(c, 6, "A little fun for the table")
+    chrome(c, 7, "A little fun for the table")
     c.setFillColor(JADE); c.setFont("Times-Bold", 24); c.drawCentredString(W/2,H-79,"The Table Games")
     c.setFillColor(MUTED); c.setFont("Times-Italic", 10); c.drawCentredString(W/2,H-98,"A pencil, a partner, and a few spare minutes are all you need.")
     x1,x2=48,W/2+10; width=(W-106)/2; top=H-125
@@ -170,16 +174,12 @@ def main():
     c.setAuthor("Forbidden Bite")
     cover(c); c.showPage()
     sections={s["name"]:s for s in MENU["sections"]}
-    layouts=[
-      ("Small Bites · Noodles · Soups", [("Small Bites", "Noodles", "Soups"),("Noodles", "Soups")]),
-      ("Hot Pot · Rice · Seafood", [("Hot Pot & Shared Pots",),("Rice Bowls","Seafood & Sides")]),
-      ("Family Table · Sweets · Tea", [("Kids, Combos & Specials", "Desserts"),("Drinks & Tea",)]),
-    ]
     # Hand-tuned balanced pages, no section is split across columns.
     pages=[
        ("Small Bites · Noodles · Soups", [["Small Bites","Soups"],["Noodles"]]),
-       ("Hot Pot · Rice · Seafood", [["Hot Pot & Shared Pots"],["Rice Bowls","Seafood & Sides"]]),
-       ("Family Table · Sweets · Tea", [["Kids, Combos & Specials","Desserts"],["Drinks & Tea"]]),
+       ("Hot Pot · Rice Bowls", [["Hot Pot & Shared Pots"],["Rice Bowls"]]),
+       ("Seafood · Vegetables", [["Seafood & Sides"],["Vegetables"]]),
+       ("Specials · Sweets · Tea", [["Combos & Specials","Desserts"],["Drinks & Tea"]]),
     ]
     for page,(label,cols) in enumerate(pages,start=2):
         chrome(c,page,label); c.setFillColor(JADE); c.setFont("Times-Bold",20); c.drawCentredString(W/2,H-75,label)
@@ -190,14 +190,14 @@ def main():
             for name in names:
                 s=sections[name]; accent=RED if name=="Hot Pot & Shared Pots" else JADE
                 y=section(c,name,s["items"],colx[ci],y,colw,s.get("description"),accent,compact=page==4)
-        if page==4:
-            c.setFillColor(PALE); c.roundRect(colx[1],260,colw,105,8,stroke=0,fill=1)
-            c.setFillColor(JADE); c.setFont("Helvetica-Bold",8); c.drawString(colx[1]+12,345,"THE FAMILY TABLE")
-            para(c,"Choose one small main, one small appetizer, and one small dessert from the kids menu. The full selection is designed for smaller appetites.",colx[1]+12,332,colw-24,styles["small"],60)
-            c.setFillColor(MUTED); c.setFont("Times-Italic",8); c.drawString(colx[1]+12,278,"Warm tea, bright citrus, and a sweet finish.")
+        if page==5:
+            c.setFillColor(PALE); c.roundRect(colx[1],183,colw,60,8,stroke=0,fill=1)
+            offer=MENU["guest_offer"]
+            c.setFillColor(JADE); c.setFont("Helvetica-Bold",8); c.drawString(colx[1]+10,226,f"{offer['title'].upper()} · A LUXURIOUS LITTLE EXTRA")
+            para(c,escape(offer["description"]),colx[1]+10,214,colw-20,styles["small"],40)
         c.showPage()
     # Seasonal feature and current limited deals.
-    chrome(c,5,"November seasonal table")
+    chrome(c,6,"November seasonal table")
     c.setFillColor(JADE); c.setFont("Times-Bold",22); c.drawCentredString(W/2,H-75,"Christmas Lantern Feast")
     para(c,"A festive table of mandarin, ginger, crisp roast duck, winter seafood, and steaming hot pot - made for sharing through the holiday season.",72,H-93,W-144,styles["center"],45)
     nov_specials=[

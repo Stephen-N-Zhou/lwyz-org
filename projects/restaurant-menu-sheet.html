@@ -33,10 +33,12 @@
     .item-name{color:#292820;font-size:.81rem;font-weight:700}
     .item-price{flex:none;color:#76591e;font:750 .77rem Inter,system-ui,sans-serif;white-space:nowrap}
     .item-description{margin:.04rem 0 0;color:#69645a;font-size:.68rem;line-height:1.25}
+    .item-options{margin:.06rem 0 0;color:#80672e;font-size:.65rem;font-style:italic;line-height:1.25}
     .menu-section.is-featured{border-top:2px solid var(--gold);background:linear-gradient(90deg,#f8f1df66,transparent);}
     .menu-section.is-featured .section-heading{color:#8c3f32}
     .footer{display:flex;justify-content:space-between;gap:1rem;margin:.5rem .5rem 0;padding-top:.5rem;border-top:1px solid var(--line);color:#686257;font-size:.65rem;line-height:1.35}
     .footer strong{color:var(--jade)}
+    .guest-offer{display:flex;align-items:center;gap:.75rem;margin:.45rem 0 .3rem;padding:.45rem .7rem;border:1px solid #cbb66f;border-radius:9px;background:linear-gradient(100deg,#fbf3d9,#fffdf7);color:#3b4938}.guest-offer strong{color:#805e20;font:800 .73rem Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}.guest-offer span{font-size:.73rem}
     .activity-sheet{width:min(980px,calc(100% - 2rem));margin:0 auto 2rem;padding:1.4rem 1.6rem;border:1px solid #d7cba9;border-radius:15px;background:var(--paper);box-shadow:0 18px 45px #312c1c18}
     .activity-sheet h2{margin:.15rem 0;color:var(--jade);font:small-caps 1.7rem/1.1 Georgia,serif;letter-spacing:.05em}
     .activity-sheet>p{margin:.25rem 0 1rem;color:var(--muted);font-style:italic;text-align:center}
@@ -76,7 +78,9 @@
       .item-name{font-size:7.3pt}
       .item-price{font-size:7pt}
       .item-description{margin-top:.01in;font-size:6.35pt;line-height:1.15}
+      .item-options{margin-top:.01in;font-size:6pt;line-height:1.1}
       .footer{margin:.06in .05in 0;padding-top:.06in;font-size:6.3pt}
+      .guest-offer{margin:.025in 0;padding:.035in .07in;border-radius:4px}.guest-offer strong,.guest-offer span{font-size:6.3pt}
     }
   </style>
 </head>
@@ -84,6 +88,7 @@
   <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end"><a class="pdf-link" href="/assets/forbidden_bite/forbidden-bite-print-menu.pdf" download>Download the PDF</a><button type="button" onclick="window.print()">Print menu + table games</button></div></nav>
   <main class="sheet">
     <header class="masthead"><p class="eyebrow">Chinese comfort · warm hospitality</p><h1>Forbidden Bite</h1><p class="tagline">Big flavors, best shared.</p></header>
+    <aside class="guest-offer"><strong id="guest-offer-title">The Forbidden Bite</strong><span id="guest-offer-copy">Each guest spending more than $10 receives one complimentary luxurious bite.</span></aside>
     <div class="menu-columns" id="menu-columns" aria-live="polite"><p class="loading">Loading the current menu…</p></div>
     <footer class="footer"><span><strong>Fictional restaurant concept.</strong> Illustrative prices shown in USD.</span><span>Tell your server about allergies. Shared preparation areas are used. Full dish descriptions are on the website.</span></footer>
   </main>
@@ -106,10 +111,10 @@
         const node=document.createElement('section');node.className='menu-section'+(section.featured?' is-featured':'');
         const heading=document.createElement('h2');heading.className='section-heading';heading.textContent=section.name;node.append(heading);
         if(section.description){const note=document.createElement('p');note.className='section-note';note.textContent=section.description;node.append(note)}
-        for(const dish of section.items){const item=document.createElement('article');item.className='menu-item';const top=document.createElement('div');top.className='item-top';const name=document.createElement('span');name.className='item-name';name.textContent=dish.name;const price=document.createElement('span');price.className='item-price';price.textContent=money(dish.price);top.append(name,price);item.append(top);if(dish.description){const description=document.createElement('p');description.className='item-description';description.textContent=dish.description;item.append(description)}node.append(item)}return node;
+        for(const dish of section.items){const item=document.createElement('article');item.className='menu-item';const top=document.createElement('div');top.className='item-top';const name=document.createElement('span');name.className='item-name';name.textContent=dish.name;const price=document.createElement('span');price.className='item-price';price.textContent=money(dish.price);top.append(name,price);item.append(top);if(dish.description){const description=document.createElement('p');description.className='item-description';description.textContent=dish.description;item.append(description)}if(dish.options?.length){const options=document.createElement('p');options.className='item-options';options.textContent=`Choices: ${dish.options.join(' · ')}`;item.append(options)}node.append(item)}return node;
       };
       try{
-        const response=await fetch('/assets/forbidden_bite/menu.json');if(!response.ok)throw Error('Menu unavailable');const menu=await response.json();
+        const response=await fetch('/assets/forbidden_bite/menu.json');if(!response.ok)throw Error('Menu unavailable');const menu=await response.json();if(menu.guest_offer){document.getElementById('guest-offer-title').textContent=menu.guest_offer.title;document.getElementById('guest-offer-copy').textContent=menu.guest_offer.description;}
         const rotating=window.ForbiddenBiteMonthlyMenu?.current();const sections=menu.sections.filter(section=>section.name!=='Limited-Time Deals');
         if(rotating?.monthlySpecialties?.length)sections.push({name:`This Month · ${rotating.title}`,description:rotating.intro,items:rotating.monthlySpecialties,featured:true});
         if(rotating?.limitedTimeDeals?.length)sections.push({name:'Limited-Time Deals',description:'Here for a short time.',items:rotating.limitedTimeDeals,featured:true});
@@ -119,6 +124,6 @@
       }catch{host.innerHTML='<p class="loading">The menu could not load. Please return to the full menu and try again.</p>'}
     })();
   </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=82').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=84').catch(()=>{}));}</script>
 </body>
 </html>
