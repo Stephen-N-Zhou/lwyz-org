@@ -54,33 +54,34 @@
 
     .loading{grid-column:1/-1;padding:2rem;text-align:center;color:var(--muted)}
     @media(max-width:620px){.toolbar{width:calc(100% - 1rem)}.sheet{width:calc(100% - 1rem);padding:1rem .65rem;border-radius:11px}.menu-columns{grid-template-columns:1fr;gap:0}.masthead::before{left:.2rem}.masthead::after{right:.2rem}h1{font-size:1.75rem}.footer{flex-direction:column;gap:.3rem}}
-    @page{size:letter portrait;margin:.35in}
+    @page{size:letter portrait;margin:.42in .46in .44in}
     @media print{
       body{background:#fff;font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
       .toolbar{display:none!important}
-      .sheet{width:100%;margin:0;padding:.08in .1in .02in;border:0;border-radius:0;box-shadow:none}
+      .sheet{width:100%;margin:0;padding:.04in .08in .02in;border:0;border-radius:0;box-shadow:none}
       .activity-sheet{break-before:page;page-break-before:always;width:100%;margin:0;padding:.1in;border:0;border-radius:0;box-shadow:none}
       .activity-grid{grid-template-columns:1fr 1fr;gap:.12in}
       .activity-card{padding:.1in;border-radius:5px}
       .activity-card h3{font-size:9pt}.activity-card p{font-size:7.5pt}
       .bingo-grid{gap:2px}.bingo-grid span{min-height:.48in;font-size:6.5pt}.tic-grid{width:1.9in}.scramble-list{gap:.02in}.scramble-list li{padding:.04in;font-size:7pt}
       .activity-foot{font-size:6.5pt}.answer-key{transform:rotate(180deg)}
-      .masthead{padding:0 0 .1in}
+      .masthead{padding:0 0 .12in;border-bottom:4px double #b8984b}
       .masthead::before,.masthead::after{font-size:12pt}
       .eyebrow{font-size:6.5pt}
       h1{margin:.06in 0;font-size:23pt}
       .tagline{margin:0;font-size:8pt}
-      .menu-columns{grid-template-columns:1fr 1fr;gap:.2in;padding-top:.04in}
-      .menu-section{margin:.06in 0 .09in;padding:.03in .05in .01in}
-      .section-heading{margin-bottom:.015in;font-size:8pt}
-      .section-note{margin-bottom:.025in;font-size:6.5pt}
-      .menu-item{padding:.025in 0 .035in}
-      .item-name{font-size:7.3pt}
-      .item-price{font-size:7pt}
-      .item-description{margin-top:.01in;font-size:6.35pt;line-height:1.15}
-      .item-options{margin-top:.01in;font-size:6pt;line-height:1.1}
-      .footer{margin:.06in .05in 0;padding-top:.06in;font-size:6.3pt}
-      .guest-offer{margin:.025in 0;padding:.035in .07in;border-radius:4px}.guest-offer strong,.guest-offer span{font-size:6.3pt}
+      .menu-columns{grid-template-columns:1fr 1fr;gap:.26in;padding-top:.08in}
+      .menu-column:first-child{padding-right:.12in;border-right:1px solid #ded4bd}
+      .menu-section{break-inside:avoid;margin:.08in 0 .11in;padding:.045in .06in .02in}
+      .section-heading{margin-bottom:.03in;padding-bottom:.025in;border-bottom:1px solid #e8dfca;font-size:8.4pt;letter-spacing:.09em}
+      .section-note{margin-bottom:.04in;font-size:6.8pt;line-height:1.25}
+      .menu-item{padding:.035in 0 .045in}
+      .item-name{font-size:7.6pt}
+      .item-price{font-size:7.2pt}
+      .item-description{margin-top:.015in;font-size:6.7pt;line-height:1.22}
+      .item-options{margin-top:.015in;font-size:6.2pt;line-height:1.18}
+      .footer{margin:.08in .05in 0;padding-top:.07in;font-size:6.5pt}
+      .guest-offer{margin:.04in 0;padding:.045in .08in;border-radius:4px}.guest-offer strong,.guest-offer span{font-size:6.6pt}
     }
   </style>
 </head>
@@ -103,6 +104,7 @@
     <p class="activity-foot"><span class="answer-key">Answers: Dumpling · Crab · Noodles · Tea · Pork Belly</span><br>Fictional menu concept · sample prices · tell your server about allergies</p>
   </section>
   <script src="/assets/forbidden_bite/monthly-menu.js?v=3"></script>
+  <script src="/assets/forbidden_bite/dish-info.js?v=4"></script>
   <script>
     (async()=>{
       const host=document.getElementById('menu-columns');
@@ -111,7 +113,7 @@
         const node=document.createElement('section');node.className='menu-section'+(section.featured?' is-featured':'');
         const heading=document.createElement('h2');heading.className='section-heading';heading.textContent=section.name;node.append(heading);
         if(section.description){const note=document.createElement('p');note.className='section-note';note.textContent=section.description;node.append(note)}
-        for(const dish of section.items){const item=document.createElement('article');item.className='menu-item';const top=document.createElement('div');top.className='item-top';const name=document.createElement('span');name.className='item-name';name.textContent=dish.name;const price=document.createElement('span');price.className='item-price';price.textContent=money(dish.price);top.append(name,price);item.append(top);if(dish.description){const description=document.createElement('p');description.className='item-description';description.textContent=dish.description;item.append(description)}if(dish.options?.length){const options=document.createElement('p');options.className='item-options';options.textContent=`Choices: ${dish.options.join(' · ')}`;item.append(options)}node.append(item)}return node;
+        for(const dish of section.items){const item=document.createElement('article');item.className='menu-item';const top=document.createElement('div');top.className='item-top';const name=document.createElement('button');name.type='button';name.className='item-name dish-detail-trigger';name.textContent=dish.name;name.dataset.dishDetails=JSON.stringify({dish,section:section.name});name.setAttribute('aria-haspopup','dialog');const price=document.createElement('span');price.className='item-price';price.textContent=money(dish.price);top.append(name,price);item.append(top);if(dish.description){const description=document.createElement('p');description.className='item-description';description.textContent=dish.description;item.append(description)}if(dish.options?.length){const options=document.createElement('p');options.className='item-options';options.textContent=`Choices: ${dish.options.join(' · ')}`;item.append(options)}node.append(item)}return node;
       };
       try{
         const response=await fetch('/assets/forbidden_bite/menu.json');if(!response.ok)throw Error('Menu unavailable');const menu=await response.json();if(menu.guest_offer){document.getElementById('guest-offer-title').textContent=menu.guest_offer.title;document.getElementById('guest-offer-copy').textContent=menu.guest_offer.description;document.getElementById('guest-offer-choices').textContent='Choose a '+(menu.guest_offer.choices||[]).map(choice=>choice.name).join(', ').replace(/, ([^,]*)$/, ', or $1')+'.';}
@@ -124,6 +126,6 @@
       }catch{host.innerHTML='<p class="loading">The menu could not load. Please return to the full menu and try again.</p>'}
     })();
   </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=89').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=90').catch(()=>{}));}</script>
 </body>
 </html>

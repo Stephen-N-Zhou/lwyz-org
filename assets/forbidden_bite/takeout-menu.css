@@ -24,8 +24,11 @@
   body.restaurant-page #menu-grid>.card{border-top:2px solid #c5a146!important}
   body.restaurant-page #menu-grid>.card li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.08in}
   body.restaurant-page #menu-grid>.card li strong{grid-column:1;grid-row:1}
+  body.restaurant-page #menu-grid>.card li .dish-name-trigger{grid-column:1;grid-row:1;color:#12483d!important;font:700 8.4pt/1.25 Georgia,serif!important;text-decoration:none!important;pointer-events:none}
   body.restaurant-page #menu-grid>.card li .price-group{grid-column:2;grid-row:1}
   body.restaurant-page #menu-grid>.card li .detail,body.restaurant-page #menu-grid>.card li .meta,body.restaurant-page #menu-grid>.card li .options{grid-column:1/-1}
+  body.restaurant-page #menu-grid>.card li .detail{orphans:2;widows:2}
+  body.restaurant-page #menu-grid>.card li .price{font-variant-numeric:tabular-nums}
   body.restaurant-page #menu-grid::after{content:"A fictional restaurant concept · Prices shown in USD · Please tell your server about allergies and dietary needs. Shared preparation areas are used."}
   body.restaurant-page .dish-vote,body.restaurant-page .recipe-school{display:none!important}
 }
