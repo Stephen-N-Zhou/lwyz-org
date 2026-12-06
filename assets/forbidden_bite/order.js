@@ -80,8 +80,15 @@
   const checkoutForm=dialog.querySelector('.checkout-form');
   const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch{}};
   const subtotal=()=>cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+  const luxuryBiteMinimum=25;
+  const luxuryBiteNames=new Set(['Peking Duck Crisp','Lobster & Ginger Dumpling','Black Truffle Shiitake Toast','Golden Crab Wonton','Wagyu & Black Garlic Bao']);
+  const isLuxuryBite=item=>item?.complimentaryType==='luxury-bite'||luxuryBiteNames.has(item?.name);
+  const paidSubtotal=()=>cart.reduce((sum,item)=>sum+(isLuxuryBite(item)?0:Number(item.price||0)*Number(item.quantity||0)),0);
+  const claimedLuxuryBite=()=>cart.some(isLuxuryBite);
+  const normalizeLuxuryBites=()=>{let kept=false;const eligible=paidSubtotal()>=luxuryBiteMinimum;cart=cart.filter(item=>{if(!isLuxuryBite(item))return true;if(!eligible||kept)return false;kept=true;item.price=0;item.quantity=1;item.complimentaryType='luxury-bite';return true})};
+  const updateLuxuryBiteOffer=()=>{const status=document.getElementById('luxury-bite-status'),buttons=document.querySelectorAll('.luxury-bite-add'),remaining=Math.max(0,luxuryBiteMinimum-paidSubtotal()),claimed=claimedLuxuryBite();if(status)status.textContent=claimed?'One complimentary bite is in your pretend cart. Add no more than one per order.':remaining?`Add ${money(remaining)} more in menu items to unlock one free bite. Nothing is charged automatically.`:'Your $25 menu subtotal qualifies. Choose one free bite below; it will be added at $0.';buttons.forEach(button=>{button.disabled=claimed;button.dataset.orderItem=button.dataset.orderItem||'{}';button.textContent=claimed?'Free bite added · one per order':remaining?`Unlock at $25 · ${money(remaining)} to go`:'Add free bite · $0';button.setAttribute('aria-label',claimed?'One complimentary bite is already in your pretend cart':remaining?`Add ${money(remaining)} more of menu items to unlock this free bite`:`Add ${button.closest('.luxury-bite-choice')?.querySelector('strong')?.textContent||'this'} to your pretend cart for free`)})};
   const discountFor=(code,amount)=>{if(code==='DEMO10')return amount*.1;const rule=spinPromoRules[code];return rule&&amount>=rule.min?rule.percent?amount*rule.percent/100:rule.amount:0};
-  const saveAndRender=()=>{persist();render();window.dispatchEvent(new CustomEvent('forbidden-bite:cart-updated',{detail:{items:cart.map(item=>({...item}))}}))};
+  const saveAndRender=()=>{normalizeLuxuryBites();persist();render();window.dispatchEvent(new CustomEvent('forbidden-bite:cart-updated',{detail:{items:cart.map(item=>({...item}))}}))};
   const render=()=>{
     const quantity=cart.reduce((sum,item)=>sum+item.quantity,0);
     cartCount.textContent=String(quantity);cartButton.classList.toggle('has-items',quantity>0);cartButton.setAttribute('aria-label',`Open your demo cart, ${quantity} ${quantity===1?'item':'items'}`);document.querySelectorAll('[data-cart-shortcut-count]').forEach(count=>count.textContent=String(quantity));
@@ -103,6 +110,7 @@
     }
     cartTotal.textContent=money(subtotal());
     dialog.querySelector('.checkout-start').disabled=cart.length===0;
+    updateLuxuryBiteOffer();
     updateReview();
   };
   const changeQty=(name,delta)=>{const item=cart.find(entry=>entry.name===name);if(!item)return;item.quantity+=delta;if(item.quantity<1)cart=cart.filter(entry=>entry!==item);saveAndRender()};
@@ -154,9 +162,15 @@
     const add=event.target.closest('[data-order-item]');if(!add)return;
     let selectedItem;try{selectedItem=JSON.parse(add.dataset.orderItem)}catch{return}
     if(!selectedItem||typeof selectedItem.name!=='string'||!Number.isFinite(Number(selectedItem.price))||Number(selectedItem.price)<0)return;
+    if(add.classList.contains('luxury-bite-add')||selectedItem.complimentaryType==='luxury-bite'){
+      const remaining=Math.max(0,luxuryBiteMinimum-paidSubtotal()),offerStatus=document.getElementById('luxury-bite-status');
+      if(remaining>0){if(offerStatus)offerStatus.textContent=`Add ${money(remaining)} more in menu items first. This bite will then be free; nothing else is added automatically.`;celebrate('Free bite unlocks at $25',money(remaining)+' more in menu items',`Then tap one complimentary bite. The bite costs $0 and no other item is added.`);return}
+      if(claimedLuxuryBite()){if(offerStatus)offerStatus.textContent='One complimentary bite is already in your pretend cart. Remove it first if you want to choose another.';return}
+      selectedItem.price=0;selectedItem.complimentaryType='luxury-bite';
+    }
     add.classList.remove('cart-added');void add.offsetWidth;add.classList.add('cart-added');clearTimeout(orderTimers.get(add));orderTimers.set(add,setTimeout(()=>add.classList.remove('cart-added'),900));
     const existing=cart.find(item=>item.name===selectedItem.name);
-    if(existing)existing.quantity+=1;else cart.push({name:selectedItem.name,price:Number(selectedItem.price),quantity:1});
+    if(existing)existing.quantity+=1;else cart.push({name:selectedItem.name,price:Number(selectedItem.price),quantity:1,...(selectedItem.complimentaryType?{complimentaryType:selectedItem.complimentaryType}:{})});
     saveAndRender();const count=cartButton.querySelector('.cart-count'),quantity=cart.reduce((sum,item)=>sum+item.quantity,0);count.classList.remove('cart-count-pop');void count.offsetWidth;count.classList.add('cart-count-pop');cartButton.classList.remove('cart-open-pop');void cartButton.offsetWidth;cartButton.classList.add('cart-open-pop');setTimeout(()=>{count.classList.remove('cart-count-pop');cartButton.classList.remove('cart-open-pop')},800);celebrate('Added to your demo cart',selectedItem.name,`${money(Number(selectedItem.price))} · ${quantity} ${quantity===1?'item':'items'} in your cart · No order has been sent.`);window.dispatchEvent(new CustomEvent('forbidden-bite:item-added',{detail:{name:selectedItem.name,flavorStop:add.dataset.flavorStopOrder||''}}));
   });
   const openCart=()=>{setView('cart');if(!dialog.open)dialog.showModal();dialog.querySelectorAll('.cart-line').forEach((line,index)=>{line.style.setProperty('--line-order',String(Math.min(index,8)));line.classList.remove('cart-line-enter');void line.offsetWidth;line.classList.add('cart-line-enter');setTimeout(()=>line.classList.remove('cart-line-enter'),650)})};
@@ -182,5 +196,6 @@
   });
   dialog.addEventListener('close',()=>{if(successView.hidden===false){checkoutForm.reset();promoApplied=''}setView('cart')});
   window.addEventListener('storage',event=>{if(event.key===storageKey){cart=readCart();render()}});
-  render();updateDelivery();
+  window.addEventListener('forbidden-bite:luxury-bites-ready',updateLuxuryBiteOffer);
+  normalizeLuxuryBites();persist();render();updateDelivery();
 })();

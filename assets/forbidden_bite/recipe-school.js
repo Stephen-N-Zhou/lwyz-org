@@ -4,6 +4,7 @@
   const cover = document.getElementById('recipe-book-cover');
   const inside = document.getElementById('recipe-book-inside');
   const closeBook = document.getElementById('recipe-book-close');
+  const openShortcut = document.getElementById('recipe-open-shortcut');
   const previousPage = document.getElementById('recipe-book-previous');
   const nextPage = document.getElementById('recipe-book-next');
   const pageLabel = document.getElementById('recipe-book-page-label');
@@ -293,13 +294,21 @@
   nextPage?.addEventListener('click',()=>renderSelected(selectedRecipe+1,'next'));
   cover.addEventListener('click',()=>{
     inside.hidden=false;
+    if(openShortcut)openShortcut.innerHTML='Close the cookbook <span aria-hidden="true">×</span>';
     cover.setAttribute('aria-expanded','true');
     cover.classList.add('is-opening');
     window.setTimeout(()=>{cover.hidden=true;cover.classList.remove('is-opening');choices.querySelector('.recipe-choice')?.focus();},620);
   });
+  openShortcut?.addEventListener('click',()=>{
+    if(inside.hidden)cover.click();else closeBook?.click();
+  });
+  document.querySelectorAll('[data-open-cookbook]').forEach(link=>link.addEventListener('click',()=>{
+    if(inside.hidden)window.setTimeout(()=>{if(inside.hidden)cover.click()},0);
+  }));
   closeBook?.addEventListener('click',()=>{
     cover.hidden=false;
     inside.hidden=true;
+    if(openShortcut)openShortcut.innerHTML='Open the cookbook <span aria-hidden="true">→</span>';
     cover.setAttribute('aria-expanded','false');
     cover.focus();
   });
