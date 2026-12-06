@@ -81,7 +81,7 @@
   const persist=()=>{try{localStorage.setItem(storageKey,JSON.stringify(cart))}catch{}};
   const subtotal=()=>cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
   const discountFor=(code,amount)=>{if(code==='DEMO10')return amount*.1;const rule=spinPromoRules[code];return rule&&amount>=rule.min?rule.percent?amount*rule.percent/100:rule.amount:0};
-  const saveAndRender=()=>{persist();render()};
+  const saveAndRender=()=>{persist();render();window.dispatchEvent(new CustomEvent('forbidden-bite:cart-updated',{detail:{items:cart.map(item=>({...item}))}}))};
   const render=()=>{
     const quantity=cart.reduce((sum,item)=>sum+item.quantity,0);
     cartCount.textContent=String(quantity);cartButton.classList.toggle('has-items',quantity>0);cartButton.setAttribute('aria-label',`Open your demo cart, ${quantity} ${quantity===1?'item':'items'}`);document.querySelectorAll('[data-cart-shortcut-count]').forEach(count=>count.textContent=String(quantity));
@@ -149,6 +149,7 @@
     control.append(layer);activeTapLayers.set(control,layer);void control.offsetWidth;control.classList.add(effect);activeTapEffects.set(control,effect);
     clearTimeout(tapTimers.get(control));tapTimers.set(control,setTimeout(()=>{control.classList.remove(effect);activeTapEffects.delete(control);activeTapLayers.delete(control);layer.remove()},1100));
   },true);
+  window.addEventListener('forbidden-bite:hotpot-built',event=>{const item=event.detail;if(!item||typeof item.name!=='string'||!Number.isFinite(Number(item.price)))return;const existing=cart.find(entry=>entry.name===item.name);if(existing)existing.quantity++;else cart.push({name:item.name,price:Number(item.price),quantity:1});saveAndRender();celebrate('Hot pot added to your table',item.name,`${money(Number(item.price))} sample estimate · Pretend cart only`)});
   document.addEventListener('click',event=>{
     const add=event.target.closest('[data-order-item]');if(!add)return;
     let selectedItem;try{selectedItem=JSON.parse(add.dataset.orderItem)}catch{return}
