@@ -730,6 +730,6 @@
 <script>(()=>{const tabs=[...document.querySelectorAll('.quick-jump[href^="#"]')];if(!('IntersectionObserver'in window)||!tabs.length)return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;tabs.forEach(tab=>tab.removeAttribute('aria-current'));tabs.find(tab=>tab.hash===`#${visible.target.id}`)?.setAttribute('aria-current','location')},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.35,.6]});tabs.forEach(tab=>{const section=document.querySelector(tab.hash);if(section)observer.observe(section)})})();</script>
 <script src="/assets/forbidden_bite/dining-room.js?v=1" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=92').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v87.js').catch(()=>{}));}</script>
 </body>
 </html>
