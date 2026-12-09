@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forbidden-bite-offline-v89';
+const CACHE_NAME = 'forbidden-bite-offline-v90';
 const SHELL = [
   '/projects/restaurant.html',
   '/projects/restaurant-arcade.html',
