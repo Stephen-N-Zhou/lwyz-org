@@ -19,6 +19,7 @@
     <section class="cart-view" aria-label="Shopping cart">
       <div class="cart-items"></div>
       <div class="cart-summary"><span>Demo total</span><span class="cart-total">$0.00</span></div>
+      <section class="cart-offer-progress" aria-label="Progress toward a complimentary bite"><div><strong>Complimentary bite</strong><span class="cart-offer-progress-copy">Add $25.00 in menu dishes</span></div><div class="cart-offer-track" role="progressbar" aria-label="Progress toward the $25 complimentary bite" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><span></span></div></section>
       <p class="cart-demo-note"><strong>Demo only:</strong> Browse the checkout preview, but no real order or payment will be processed.</p>
       <button class="checkout-start" type="button">Continue to checkout</button>
     </section>
@@ -109,6 +110,7 @@
       actions.append(qty,remove);line.append(name,price,desc,actions);cartItems.append(line);
     }
     cartTotal.textContent=money(subtotal());
+    const offerProgress=dialog.querySelector('.cart-offer-progress'),offerCopy=offerProgress?.querySelector('.cart-offer-progress-copy'),offerTrack=offerProgress?.querySelector('.cart-offer-track'),offerFill=offerTrack?.querySelector('span'),paid=paidSubtotal();if(offerProgress&&offerTrack&&offerFill){const value=Math.min(25,paid);offerTrack.setAttribute('aria-valuenow',String(value));offerFill.style.width=`${value/25*100}%`;offerCopy.textContent=paid>=25?'Ready · choose one free bite below':`${money(Math.max(0,25-paid))} more to unlock one free bite`;offerProgress.classList.toggle('is-qualified',paid>=25)}
     dialog.querySelector('.checkout-start').disabled=cart.length===0;
     updateLuxuryBiteOffer();
     updateReview();

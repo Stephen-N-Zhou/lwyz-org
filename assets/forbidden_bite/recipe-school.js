@@ -10,6 +10,8 @@
   const pageLabel = document.getElementById('recipe-book-page-label');
   const tocPageNumber = document.getElementById('recipe-book-page-number');
   const searchInput = document.getElementById('recipe-contents-search');
+  const bookmarkList = document.getElementById('recipe-bookmarks-list');
+  const cookNextList = document.getElementById('recipe-cook-next-list');
   if (!choices || !lesson || !cover || !inside) return;
   const stepDialog=document.createElement('dialog');stepDialog.className='recipe-step-dialog';stepDialog.setAttribute('aria-labelledby','recipe-step-dialog-title');
   const stepDialogClose=document.createElement('button');stepDialogClose.type='button';stepDialogClose.className='recipe-step-dialog-close';stepDialogClose.textContent='Close';stepDialogClose.setAttribute('aria-label','Close detailed recipe step');
@@ -221,6 +223,16 @@
   });
   const expectedCounts = {Easy:20,Medium:20,Hard:10};
   const ratingsKey = 'forbidden-bite-cookbook-ratings-v1';
+  const bookmarksKey = 'forbidden-bite-cookbook-bookmarks-v1';
+  const cookNextKey = 'forbidden-bite-cook-next-v1';
+  const readRecipeList = key => { try { const value=JSON.parse(localStorage.getItem(key)||'[]'); return Array.isArray(value)?value.filter(id=>recipes.some(recipe=>recipe.id===id)):[]; } catch { return []; } };
+  const saveRecipeList = (key, ids) => { try { localStorage.setItem(key,JSON.stringify(ids)); } catch {} };
+  function renderPersonalLists() {
+    [[bookmarkList,bookmarksKey,'No bookmarks yet.'],[cookNextList,cookNextKey,'Your cooking queue is empty.']].forEach(([host,key,empty])=>{
+      if(!host)return;host.replaceChildren();const ids=readRecipeList(key);if(!ids.length){const note=document.createElement('p');note.textContent=empty;host.append(note);return;}
+      ids.forEach(id=>{const recipe=recipes.find(item=>item.id===id);if(!recipe)return;const item=document.createElement('div');item.className='recipe-saved-row';const open=document.createElement('button');open.type='button';open.className='recipe-saved-open';open.textContent=recipe.name;open.addEventListener('click',()=>{const index=recipes.findIndex(entry=>entry.id===id);renderSelected(index);inside.hidden=false;cover.hidden=true;});const remove=document.createElement('button');remove.type='button';remove.className='recipe-saved-remove';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${recipe.name} from this list`);remove.addEventListener('click',()=>{saveRecipeList(key,readRecipeList(key).filter(entry=>entry!==id));renderPersonalLists();});item.append(open,remove);host.append(item);});
+    });
+  }
   const loadRatings = () => { try { return JSON.parse(localStorage.getItem(ratingsKey) || '{}'); } catch { return {}; } };
   const saveRating = (id, value) => { const ratings=loadRatings(); ratings[id]=value; try { localStorage.setItem(ratingsKey,JSON.stringify(ratings)); } catch {} };
   const levelOrder = {Easy:0,Medium:1,Hard:2};
@@ -237,11 +249,15 @@
     const ratingLabel=document.createElement('span');ratingLabel.className='recipe-rating-label';ratingLabel.textContent='Rate this recipe';
     const stars=document.createElement('div');stars.className='recipe-rating-stars';stars.setAttribute('role','group');stars.setAttribute('aria-label',`Rate ${recipe.name} from one to five stars`);
     const savedRating=loadRatings()[recipe.id] || 0;
+    const personalActions=document.createElement('div');personalActions.className='recipe-personal-actions';
+    const bookmark=document.createElement('button');bookmark.type='button';bookmark.className='recipe-personal-action';const bookmarkIds=readRecipeList(bookmarksKey);bookmark.textContent=bookmarkIds.includes(recipe.id)?'Bookmarked':'Bookmark recipe';bookmark.setAttribute('aria-pressed',String(bookmarkIds.includes(recipe.id)));bookmark.addEventListener('click',()=>{const ids=readRecipeList(bookmarksKey),next=ids.includes(recipe.id)?ids.filter(id=>id!==recipe.id):[recipe.id,...ids];saveRecipeList(bookmarksKey,next);bookmark.textContent=next.includes(recipe.id)?'Bookmarked':'Bookmark recipe';bookmark.setAttribute('aria-pressed',String(next.includes(recipe.id)));renderPersonalLists();});
+    const queueButton=document.createElement('button');queueButton.type='button';queueButton.className='recipe-personal-action recipe-queue-action';const queueIds=readRecipeList(cookNextKey);queueButton.textContent=queueIds.includes(recipe.id)?'In cook-next list':'Cook this next';queueButton.setAttribute('aria-pressed',String(queueIds.includes(recipe.id)));queueButton.addEventListener('click',()=>{const ids=readRecipeList(cookNextKey),next=ids.includes(recipe.id)?ids.filter(id=>id!==recipe.id):[...ids,recipe.id];saveRecipeList(cookNextKey,next);queueButton.textContent=next.includes(recipe.id)?'In cook-next list':'Cook this next';queueButton.setAttribute('aria-pressed',String(next.includes(recipe.id)));renderPersonalLists();});
+    personalActions.append(bookmark,queueButton);
     const ratingStatus=document.createElement('small');ratingStatus.className='recipe-rating-status';ratingStatus.setAttribute('aria-live','polite');ratingStatus.textContent=savedRating?`Your rating: ${savedRating} of 5 · saved on this device`:'Your cookbook rating';
     const drawStars=selected=>{stars.replaceChildren();for(let value=1;value<=5;value++){const star=document.createElement('button');star.type='button';star.className='recipe-rating-star';star.textContent=value<=selected?'★':'☆';star.setAttribute('aria-label',`${value} ${value===1?'star':'stars'}`);star.setAttribute('aria-pressed',String(value===selected));star.addEventListener('click',()=>{saveRating(recipe.id,value);drawStars(value);ratingStatus.textContent=`Your rating: ${value} of 5 · saved on this device`;});stars.append(star);}};
     drawStars(savedRating);
     rating.append(ratingLabel,stars,ratingStatus);
-    const headSide=document.createElement('div');headSide.className='recipe-page-mark';headSide.append(folio,rating);head.append(titleWrap,headSide);
+    const headSide=document.createElement('div');headSide.className='recipe-page-mark';headSide.append(folio,rating,personalActions);head.append(titleWrap,headSide);
     const essentials=document.createElement('section');essentials.className='recipe-essentials';essentials.setAttribute('aria-label',`Ingredients and tools for ${recipe.name}`);
     const yieldCard=document.createElement('div');yieldCard.className='recipe-yield';const yieldLabel=document.createElement('span');yieldLabel.textContent='MAKES';const yieldValue=document.createElement('strong');yieldValue.textContent=recipe.serves;yieldCard.append(yieldLabel,yieldValue);
     const ingredientCard=document.createElement('section');ingredientCard.className='recipe-list-card';const ingredientHeading=document.createElement('h4');ingredientHeading.textContent='Ingredients';const ingredients=document.createElement('ul');recipe.ingredients.forEach(item=>{const li=document.createElement('li');li.textContent=item;ingredients.append(li)});ingredientCard.append(ingredientHeading,ingredients);
@@ -282,6 +298,7 @@
     selectedRecipe = (index + recipes.length) % recipes.length;
     renderRecipe(recipes[selectedRecipe],selectedRecipe,direction);
   };
+  renderPersonalLists();
   // Every contents entry turns to the selected recipe page.
   choices.querySelectorAll('.recipe-choice').forEach((button,index)=>{
     button.addEventListener('click',()=>renderSelected(index,index===selectedRecipe?'':index>selectedRecipe?'next':'previous'));

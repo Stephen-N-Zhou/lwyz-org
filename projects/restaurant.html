@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="/assets/forbidden_bite/order.css?v=checkout-18">
   <link rel="stylesheet" href="/assets/forbidden_bite/fun.css?v=fun-19">
   <link rel="stylesheet" href="/assets/forbidden_bite/game-collection.css?v=1">
-  <link rel="stylesheet" href="/assets/forbidden_bite/restaurant-upgrades.css?v=hotpot-11">
+  <link rel="stylesheet" href="/assets/forbidden_bite/restaurant-upgrades.css?v=features-1">
+  <link rel="stylesheet" href="/assets/forbidden_bite/restaurant-features.css?v=1">
   <link rel="stylesheet" href="/assets/forbidden_bite/room-tour.css?v=1">
   <link rel="stylesheet" href="/assets/forbidden_bite/recipe-challenges.css?v=1">
   <style>
@@ -182,7 +183,7 @@
       <ol class="story-timeline" aria-label="Forbidden Bite story highlights"><li><strong>The notebook</strong><span>Mei learns her family’s ginger broth and keeps the recipe close.</span></li><li><strong>The first supper</strong><span>Dumplings, tea, and one extra chair turn a kitchen meal into a tradition.</span></li><li><strong>The shared table</strong><span>Friends add their specialties until a small supper grows into a whole menu.</span></li><li><strong>The promise</strong><span>Every dish brings comfort, a little surprise, and something worth sharing.</span></li></ol>
     </section>
     <section class="room-tour" id="dining-room" aria-labelledby="dining-room-title">
-      <header class="room-tour-heading"><div><p class="section-label">Walk through the Forbidden Bite concept</p><h2 id="dining-room-title">The Tour</h2><p>Choose a room, pick a table, and look all the way around. The full turn brings you back to the view where you began.</p></div><span class="room-tour-mark" aria-hidden="true">360°</span></header>
+      <header class="room-tour-heading"><div><p class="section-label">Walk through the Forbidden Bite concept</p><h2 id="dining-room-title">The Tour</h2><p>Walk stop by stop from the entrance to four dining tables, the hot pot room, and the open kitchen. At any stop, you can also look all the way around and return to your starting view.</p></div><span class="room-tour-mark" aria-hidden="true">THE<br>TOUR</span></header>
       <nav class="tour-room-picker" aria-label="Choose a room to enter">
         <button type="button" class="tour-room-tab is-active" aria-pressed="true" data-tour-room="dining"><span>01</span><strong>Main dining room</strong><small>Five seats to explore</small></button>
         <button type="button" class="tour-room-tab" aria-pressed="false" data-tour-room="hotpot"><span>02</span><strong>Hot pot room</strong><small>A room built around the simmer</small></button>
@@ -198,7 +199,8 @@
           <button type="button" class="tour-table-stop" aria-pressed="false" data-tour-table="Hot pot table" data-tour-room="hotpot" data-tour-angle="0"><span>05</span>Hot pot</button>
         </div>
       </div>
-      <div class="tour-viewer" id="tour-viewer" tabindex="0" role="region" aria-label="Interactive 360 degree restaurant tour. Drag or use the slider to look around.">
+      <div class="tour-route-controls" aria-label="Walk through the restaurant"><button type="button" id="tour-walk-back" class="tour-walk-button" disabled>Previous stop</button><div><span id="tour-route-count">Stop 1 of 7</span><strong id="tour-route-name">Entrance foyer</strong><small id="tour-route-description">Step through the front doors into the lantern-lit entry.</small></div><button type="button" id="tour-walk-next" class="tour-walk-button">Walk to next stop</button></div>
+      <div class="tour-viewer" id="tour-viewer" tabindex="0" role="region" aria-label="Interactive restaurant tour. Use the walk controls to travel between places, or drag to look around.">
         <div class="tour-panorama" id="tour-panorama" aria-hidden="true"></div><div class="tour-shade" aria-hidden="true"></div>
         <div class="tour-view-label"><span id="tour-room-title">Main dining room</span><span id="tour-table-title">Window table</span></div>
       </div>
@@ -262,6 +264,7 @@
           <p>Choose a table size and mood for a suggested spread. Add it as one pretend cart item.</p><div class="tool-fields planner-fields"><label for="planner-guests">Guests<select id="planner-guests"><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="6">6 guests</option><option value="8">8 guests</option></select></label><label for="planner-style">Menu mood<select id="planner-style"><option value="balanced">A little of everything</option><option value="vegetarian">Vegetarian table</option><option value="seafood">Seafood celebration</option><option value="spicy">Spicy favorites</option><option value="harvest">Harvest table</option></select></label><button class="tool-button" id="planner-build" type="button">Build my plan</button></div><div id="planner-result" class="planner-result" aria-live="polite" hidden><h3 id="planner-title"></h3><ul id="planner-dishes"></ul><p class="planner-total">Sample total: <strong id="planner-total"></strong></p><button class="tool-button" id="planner-add" type="button">Add plan to pretend cart</button></div>
         </div></details>
       </div>
+      <section id="dish-favorites" class="dish-favorites" aria-labelledby="dish-favorites-title"><div><p class="section-label">Saved on this device</p><h3 id="dish-favorites-title">Your favorite dishes</h3><p>Save dishes as you browse, then open details or add one to your pretend cart.</p></div><div id="dish-favorites-list" class="dish-favorites-list"><p>No favorites saved yet. Tap “Save favorite” on a menu dish to keep it here.</p></div></section>
       <div id="menu-grid" class="grid" aria-live="polite"><p>Loading the menu…</p></div>
       <noscript><p>Please open the <a href="/projects/restaurant-full-menu.html">full menu</a> to see all menu options.</p></noscript>
     </section>
@@ -276,8 +279,8 @@
         <div class="recipe-book-inside" id="recipe-book-inside" hidden>
           <div class="recipe-book-toolbar"><span class="recipe-book-open-label"><span aria-hidden="true">📖</span> FORBIDDEN BITE · FIRST EDITION</span><button class="recipe-book-close" id="recipe-book-close" type="button">Close book</button></div>
           <div class="recipe-book-spread">
-            <aside class="recipe-book-contents" aria-label="Cookbook contents"><p class="recipe-book-page-kicker">FIRST EDITION · 50 RECIPES</p><h3>Recipe index</h3><p>Browse by difficulty. Each entry opens its own illustrated recipe page.</p><label class="recipe-book-search-label" for="recipe-contents-search">Find a dish</label><input class="recipe-book-search" id="recipe-contents-search" type="search" placeholder="Search the cookbook"><div class="recipe-choices" id="recipe-choices" role="group" aria-label="Choose a cooking lesson"></div><span class="recipe-book-page-number" id="recipe-book-page-number">01</span></aside>
-            <div class="recipe-book-recipe-page"><div class="recipe-lesson" id="recipe-lesson" aria-live="polite"></div><div class="recipe-book-pagination"><button class="recipe-book-page-button" id="recipe-book-previous" type="button" aria-label="Previous recipe">← Previous</button><span id="recipe-book-page-label">Page 1 of 50</span><button class="recipe-book-page-button" id="recipe-book-next" type="button" aria-label="Next recipe">Next →</button></div></div>
+            <aside class="recipe-book-contents" aria-label="Cookbook contents"><p class="recipe-book-page-kicker">FIRST EDITION · 50 RECIPES</p><h3>Recipe index</h3><p>Browse by difficulty. Each entry opens its own illustrated recipe page.</p><label class="recipe-book-search-label" for="recipe-contents-search">Find a dish</label><input class="recipe-book-search" id="recipe-contents-search" type="search" placeholder="Search the cookbook"><div class="recipe-personal-lists"><section><h4>Bookmarked recipes</h4><div id="recipe-bookmarks-list"><p>No bookmarks yet.</p></div></section><section><h4>Cook this next</h4><div id="recipe-cook-next-list"><p>Your cooking queue is empty.</p></div></section></div><div class="recipe-choices" id="recipe-choices" role="group" aria-label="Choose a cooking lesson"></div><span class="recipe-book-page-number" id="recipe-book-page-number">01</span></aside>
+            <div class="recipe-book-recipe-page"><div class="recipe-lesson" id="recipe-lesson" aria-live="polite"></div><div class="recipe-book-pagination"><button class="recipe-book-page-button" id="recipe-book-previous" type="button" aria-label="Previous recipe">← Previous</button><span id="recipe-book-page-label">Page 1 of 50</span><button class="recipe-book-page-button" id="recipe-book-next" type="button" aria-label="Next recipe">Next →</button></div><a class="kids-activity-print-link" href="/projects/restaurant-kids-activity.html">Print a kids’ menu activity sheet</a></div>
           </div>
         </div>
       </div>
@@ -509,7 +512,7 @@
         window.setTimeout(()=>{isSpinning=false;syncSpinState();result.classList.remove('is-winner');void result.offsetWidth;result.classList.add('is-winner')},reduced?30:5500);
       });
     })();
-    const monthlyMenu=window.ForbiddenBiteMonthlyMenu.current(),seasonalDishes=monthlyMenu.monthlySpecialties;
+    const monthlyMenu=window.ForbiddenBiteMonthlyMenu.current(),seasonalDishes=monthlyMenu.monthlySpecialties;document.body.dataset.seasonalTheme=monthlyMenu.theme;document.querySelector('.seasonal-menu')?.setAttribute('data-seasonal-theme',monthlyMenu.theme);
     document.getElementById('seasonal-menu-title').textContent=`Forbidden Bite · ${monthlyMenu.title}`;
     document.getElementById('monthly-menu-kicker').textContent=monthlyMenu.holidaySeason?`Christmas menu · ${monthlyMenu.monthLabel} holiday edition`:`Monthly specialties · ${monthlyMenu.monthLabel} 1–${new Date(monthlyMenu.year,new Date().getMonth()+1,0).getDate()}`;
     document.getElementById('monthly-menu-intro').textContent=monthlyMenu.intro;
@@ -734,11 +737,12 @@
   <script src="/assets/forbidden_bite/chefs.js?v=10" defer></script>
   <script src="/assets/forbidden_bite/restaurant-music.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/hotpot-builder.js?v=8" defer></script>
-  <script src="/assets/forbidden_bite/recipe-school.js?v=9" defer></script>
+  <script src="/assets/forbidden_bite/recipe-school.js?v=10" defer></script>
   <script src="/assets/forbidden_bite/menu-language.js?v=7" defer></script>
 <script>(()=>{const tabs=[...document.querySelectorAll('.quick-jump[href^="#"]')];if(!('IntersectionObserver'in window)||!tabs.length)return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;tabs.forEach(tab=>tab.removeAttribute('aria-current'));tabs.find(tab=>tab.hash===`#${visible.target.id}`)?.setAttribute('aria-current','location')},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.35,.6]});tabs.forEach(tab=>{const section=document.querySelector(tab.hash);if(section)observer.observe(section)})})();</script>
-<script src="/assets/forbidden_bite/room-tour.js?v=1" defer></script>
+<script src="/assets/forbidden_bite/room-tour.js?v=2" defer></script>
+<script src="/assets/forbidden_bite/restaurant-features.js?v=1" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v88.js?v=88').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v89.js?v=89').catch(()=>{}));}</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'forbidden-bite-offline-v88';
+const CACHE_NAME = 'forbidden-bite-offline-v89';
 const SHELL = [
   '/projects/restaurant.html',
   '/projects/restaurant-arcade.html',
@@ -6,6 +6,7 @@ const SHELL = [
   '/projects/restaurant-gallery.html',
   '/projects/restaurant-full-menu.html',
   '/projects/restaurant-menu-sheet.html',
+  '/projects/restaurant-kids-activity.html',
   '/projects/restaurant-rooms.html'
 ];
 const OFFLINE_ASSETS = [
@@ -16,6 +17,8 @@ const OFFLINE_ASSETS = [
   '/assets/forbidden_bite/recipe-challenges.js',
   '/assets/forbidden_bite/room-tour.css',
   '/assets/forbidden_bite/room-tour.js',
+  '/assets/forbidden_bite/restaurant-features.js',
+  '/assets/forbidden_bite/restaurant-features.css',
   '/assets/forbidden_bite/tour-hotpot-ai.webp',
   '/assets/forbidden_bite/tour-kitchen-ai.webp',
   '/assets/forbidden_bite/recipe-book-cover-ai-v3.webp',
