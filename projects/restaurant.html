@@ -126,6 +126,7 @@
 </style><style>
 .menu-finder-banner{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 1.2rem;margin:.8rem 0 1.2rem;border:1px solid #d6c5a1;border-radius:14px;background:#f4ecda;color:#17483b}.menu-finder-banner>div{flex:1 1 220px}.menu-finder-banner strong{font:400 1.5rem Georgia,serif}.menu-finder-banner p{margin:.15rem 0;color:#52594f;font-size:.88rem}.menu-finder-banner form{flex:1 1 260px}.menu-finder-banner-label{display:block;font-weight:700;font-size:.78rem;margin-bottom:.25rem}.menu-finder-banner form div{display:flex;gap:.35rem}.menu-finder-banner input{min-width:0;flex:1;border:1px solid #b6aa91;border-radius:8px;padding:.55rem;font:inherit;background:white}.menu-finder-banner button,.menu-finder-banner>a{border:1px solid #155447;border-radius:8px;padding:.55rem .75rem;background:#155447;color:white;font:700 .85rem system-ui;text-decoration:none;cursor:pointer}.menu-finder-banner>a{background:transparent;color:#155447}.menu-finder-banner button:focus-visible,.menu-finder-banner a:focus-visible{outline:3px solid #a37b31;outline-offset:3px}
 </style>
+<link rel="stylesheet" href="/assets/forbidden_bite/recommendation-poll.css?v=1">
 </head>
 <body class="restaurant-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -228,7 +229,7 @@
           <div class="avatar-unlock-celebration" id="profile-avatar-celebration" hidden role="status" aria-live="polite"></div>
           <button type="button" id="profile-avatar-upgrade" class="profile-avatar-upgrade">Upgrade selected dish</button>
           <section class="profile-game-launcher" aria-labelledby="profile-game-title"><div class="profile-game-heading"><span aria-hidden="true">🎮</span><div><h3 id="profile-game-title">Choose a game to play</h3><p>Pick from all ten arcade games, or jump straight into Dumpling Dash. Each arcade choice opens that game directly.</p></div></div><div class="profile-game-grid"><a class="profile-game-link profile-game-featured" href="/projects/restaurant-dumpling-game.html"><span aria-hidden="true">🥟</span><strong>Go to Dumpling Dash</strong><small>100 levels · collection book</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=noodle"><span aria-hidden="true">🍜</span><strong>Noodle Pal</strong><small>Catch ingredients</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=match"><span aria-hidden="true">🥟</span><strong>Dish Match</strong><small>Find the pairs</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=roadster"><span aria-hidden="true">🏎️</span><strong>Flavor Roadster</strong><small>Race through the lanes</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=trailblazer"><span aria-hidden="true">🌿</span><strong>Trailblazer</strong><small>Remember the route</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=ace"><span aria-hidden="true">🥢</span><strong>Arcade Ace</strong><small>Time your strikes</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=wok"><span aria-hidden="true">🏮</span><strong>Wok Flyer</strong><small>Fly through lantern gates</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=lantern"><span aria-hidden="true">🐍</span><strong>Lantern Snake</strong><small>Collect dumplings and find the gate</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=teatoss"><span aria-hidden="true">🧱</span><strong>Tea Breaker</strong><small>Bounce tea through the blocks</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=sugar"><span aria-hidden="true">🍰</span><strong>Sugar Sprint</strong><small>Jump the bakery rooftops</small></a><a class="profile-game-link" href="/projects/restaurant-arcade.html?game=mooncake"><span aria-hidden="true">🥮</span><strong>Mooncake Stack</strong><small>Stack layers with good timing</small></a></div></section>
-          <p class="profile-note">This profile is a demo: orders are not sent and payments are not taken. Profile details and progress stay in this browser. Reviews appear publicly only if you choose to submit one through the review section.</p>
+          <p class="profile-note">This profile is a demo: order summaries can be shared with the owner and payments are not taken. Profile details and progress stay in this browser. Reviews appear publicly only if you choose to submit one through the review section.</p>
         </article>
         <div class="profile-history">
           <section class="profile-history-card" aria-labelledby="profile-orders-title"><div class="profile-history-head"><h3 id="profile-orders-title">Recent demo orders</h3><span aria-hidden="true">🧾</span></div><div id="profile-orders" class="profile-history-list" aria-live="polite"><p>No pretend checkouts yet. Your completed demo orders will appear here.</p></div></section>
@@ -469,6 +470,23 @@
 
     <section class="experience" aria-labelledby="experience-title"><div><p class="section-label">The experience</p><h2 id="experience-title">Comfort, with a golden touch</h2><p>Picture a relaxed dining room with jade accents, warm lantern light, welcoming tables, and a tea list for lingering after dinner. The imagined space is designed for family meals, cozy dates, and lively groups sharing dishes at the center of the table.</p></div><ul><li>Comforting classics and playful specials</li><li>Shareable dishes for families and friends</li><li>Fresh, vivid flavors from first sip to sweet finish</li><li>A calm corner for tea and conversation</li></ul></section>
 
+    <details class="community-poll" id="recommendation-poll">
+  <summary>Recommendation poll · Share your favorite dish</summary>
+  <div class="community-poll-content">
+    <form>
+      <p>Recommend a dish directly to the Forbidden Bite owner. No GitHub account is needed.</p>
+      <label for="poll-dish">Which dish would you recommend?</label>
+      <select id="poll-dish" name="dish" required><option value="">Open the poll to load dishes</option></select>
+      <label for="poll-note">Why do you recommend it? (optional)</label>
+      <textarea id="poll-note" name="note" maxlength="240" rows="3" placeholder="Please leave out personal information."></textarea>
+      <button type="submit" disabled>Send recommendation</button>
+      <p class="poll-status" role="status" aria-live="polite">Loading when opened.</p>
+      <small>Your vote contributes to public totals. Your written suggestion is visible only to the owner. You can update your vote in this browser.</small>
+    </form>
+    <div class="poll-results" aria-label="Public recommendation totals"></div>
+    <a class="owner-link" href="https://forbidden-bite-orders.localmonkey1.chatgpt.site/owner">Owner dashboard · Private sign-in</a>
+  </div>
+</details>
     <section class="editorial-section" aria-labelledby="reviews-title">
       <div class="section-head"><div><p class="section-label">Real visitor feedback</p><h2 id="reviews-title" class="section-heading">Share an honest review</h2></div><p>Tell us what you really think of the Forbidden Bite website, menu, and restaurant concept.</p></div>
       <details class="review-disclosure" id="review-disclosure"><summary>Read reviews or write yours</summary><div class="review-disclosure-content">
@@ -725,7 +743,7 @@
   <script src="/assets/forbidden_bite/fun.js?v=fun-6" defer></script>
   <link rel="stylesheet" href="/assets/forbidden_bite/menu-customize.css?v=1">
   <script src="/assets/forbidden_bite/menu-catalog.js?v=1"></script>
-  <script src="/assets/forbidden_bite/order.js?v=checkout-22" defer></script>
+  <script src="/assets/forbidden_bite/order.js?v=checkout-23" defer></script>
   <script src="/assets/forbidden_bite/menu-options.js?v=1"></script>
   <script src="/assets/forbidden_bite/menu-customize.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/connection-status.js?v=1" defer></script>
@@ -740,6 +758,7 @@
 <script src="/assets/forbidden_bite/room-tour.js?v=3" defer></script>
 <script src="/assets/forbidden_bite/restaurant-features.js?v=2" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v92.js?v=92').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v93.js?v=93').catch(()=>{}));}</script>
+<script src="/assets/forbidden_bite/recommendation-poll.js?v=1" defer></script>
 </body>
 </html>

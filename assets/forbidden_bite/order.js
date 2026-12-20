@@ -20,19 +20,14 @@
       <div class="cart-items"></div>
       <div class="cart-summary"><span>Demo total</span><span class="cart-total">$0.00</span></div>
       <section class="cart-offer-progress" aria-label="Progress toward a complimentary bite"><div><strong>Complimentary bite</strong><span class="cart-offer-progress-copy">Add $25.00 in menu dishes</span></div><div class="cart-offer-track" role="progressbar" aria-label="Progress toward the $25 complimentary bite" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0"><span></span></div></section>
-      <p class="cart-demo-note"><strong>Demo only:</strong> Browse the checkout preview, but no real order or payment will be processed.</p>
+      <p class="cart-demo-note"><strong>Order sharing:</strong> Send a dish summary to the owner at checkout. No payment or delivery is processed.</p>
       <button class="checkout-start" type="button">Continue to checkout</button>
     </section>
     <section class="checkout-view" aria-label="Checkout preview" hidden>
       <button class="checkout-back" type="button">← Back to cart</button>
-      <p class="checkout-kicker">Secure checkout preview · Step 2 of 2</p>
+      <p class="checkout-kicker">Order summary · Step 2 of 2</p>
       <form class="checkout-form">
-        <fieldset class="checkout-group">
-          <legend>Contact details</legend>
-          <label>Full name<input name="customerName" autocomplete="name" placeholder="Taylor Example" required></label>
-          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="taylor@example.com" required></label>
-          <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0100"></label>
-        </fieldset>
+        <p class="checkout-demo-note"><strong>Share an order summary:</strong> The dishes and quantities will be sent to the restaurant owner. No name, address or payment is collected.</p>
         <fieldset class="checkout-group">
           <legend>How would you like your food?</legend>
           <div class="choice-row">
@@ -40,10 +35,7 @@
             <label class="choice-card"><input type="radio" name="fulfillment" value="Delivery"> Delivery</label>
           </div>
           <label class="pickup-time-label">Pickup time<select name="pickupTime"><option>As soon as possible</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option></select></label>
-          <div class="delivery-address" hidden>
-            <label>Street address<input name="address" autocomplete="street-address" placeholder="123 Example Street"></label>
-            <div class="address-row"><label>City<input name="city" autocomplete="address-level2" placeholder="Charlotte"></label><label>ZIP code<input name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="28202"></label></div>
-          </div>
+          <div class="delivery-address" hidden><small>Delivery is a preference for this summary. No address is collected.</small></div>
         </fieldset>
         <fieldset class="checkout-group">
           <legend>Payment choice</legend>
@@ -59,12 +51,12 @@
           <p class="promo-status" role="status" aria-live="polite"></p>
         </fieldset>
         <div class="review-box"><h3>Order review</h3><div class="review-items"></div><div class="review-totals"><p><span>Subtotal</span><strong class="review-subtotal"></strong></p><p class="delivery-fee-row" hidden><span>Delivery</span><strong>$4.99</strong></p><p class="discount-row" hidden><span>Demo discount</span><strong class="discount-amount"></strong></p><p class="review-grand-total"><span>Estimated total</span><strong class="review-total"></strong></p></div></div>
-        <p class="checkout-demo-note"><strong>Preview only:</strong> Your entries stay in this browser and are not sent anywhere. Completing this step will not place an actual order or take payment.</p>
-        <button class="checkout-submit" type="submit">Complete demo checkout</button>
+        <p class="checkout-demo-note">Your dish summary goes to the owner when you select Send order summary. No payment is taken.</p><p class="submission-status" role="status" aria-live="polite"></p>
+        <button class="checkout-submit" type="submit">Send order summary</button>
       </form>
     </section>
     <section class="checkout-success" aria-live="polite" hidden>
-      <div class="success-mark" aria-hidden="true">✓</div><p class="checkout-kicker">Demo checkout complete</p><h3>Your pretend order is ready.</h3><p class="success-message"></p><p class="checkout-demo-note"><strong>No real order was sent. No payment was taken.</strong> This is only a website preview.</p><button class="success-done" type="button">Done</button>
+      <div class="success-mark" aria-hidden="true">✓</div><p class="checkout-kicker">Order summary sent</p><h3>Your summary was shared.</h3><p class="success-message"></p><p class="checkout-demo-note">The owner can see your dish summary. No payment was taken and no fulfillment was scheduled.</p><button class="success-done" type="button">Done</button>
     </section>`;
   document.body.append(dialog);
   const celebration=document.createElement('dialog');celebration.className='order-celebration';celebration.setAttribute('aria-labelledby','order-celebration-title');celebration.setAttribute('aria-describedby','order-celebration-item order-celebration-detail');celebration.innerHTML='<div class="order-celebration-card"><div class="order-confetti" aria-hidden="true"></div><span class="order-celebration-check" aria-hidden="true">✓</span><p class="order-celebration-kicker">FORBIDDEN BITE · DEMO</p><h2 class="order-celebration-title" id="order-celebration-title">Added to your cart</h2><p class="order-celebration-item" id="order-celebration-item"></p><p class="order-celebration-detail" id="order-celebration-detail"></p><span class="order-celebration-progress" aria-hidden="true"></span></div>';document.body.append(celebration);
@@ -116,7 +108,7 @@
     updateReview();
   };
   const changeQty=(item,delta)=>{if(!cart.includes(item))return;item.quantity+=delta;if(item.quantity<1)cart=cart.filter(entry=>entry!==item);saveAndRender()};
-  const setView=view=>{cartView.hidden=view!=='cart';checkoutView.hidden=view!=='checkout';successView.hidden=view!=='success';dialog.querySelector('#cart-title').textContent=view==='checkout'?'Checkout preview':view==='success'?'Thank you':'Your order';dialog.classList.toggle('order-complete',view==='success')};
+  const setView=view=>{cartView.hidden=view!=='cart';checkoutView.hidden=view!=='checkout';successView.hidden=view!=='success';dialog.querySelector('#cart-title').textContent=view==='checkout'?'Order summary':view==='success'?'Thank you':'Your order';dialog.classList.toggle('order-complete',view==='success')};
   const selected=name=>checkoutForm.querySelector(`input[name="${name}"]:checked`)?.value;
   const updateDelivery=()=>{const delivery=selected('fulfillment')==='Delivery';const address=dialog.querySelector('.delivery-address');address.hidden=!delivery;for(const input of address.querySelectorAll('input'))input.required=delivery;dialog.querySelector('.pickup-time-label').hidden=delivery;dialog.querySelector('[name="pickupTime"]').required=!delivery;dialog.querySelector('.delivery-fee-row').hidden=!delivery;updateReview()};
   const updateReview=()=>{
@@ -204,15 +196,33 @@
   dialog.querySelector('.success-done').addEventListener('click',()=>dialog.close());
   checkoutForm.addEventListener('change',event=>{if(event.target.name==='fulfillment')updateDelivery();else updateReview()});
   dialog.querySelector('.promo-apply').addEventListener('click',applyPromoCode);
-  checkoutForm.addEventListener('submit',event=>{
+  let pendingSubmission=null;
+  const submissionUuid=()=>{if(globalThis.crypto?.randomUUID)return crypto.randomUUID();const b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;const h=Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
+  checkoutForm.addEventListener('submit',async event=>{
     event.preventDefault();if(!cart.length)return;
-    const formData=new FormData(checkoutForm);const fulfillment=formData.get('fulfillment');
-    const detail=fulfillment==='Delivery'?'Delivery details are shown for the preview.':`Pickup time: ${formData.get('pickupTime')}.`;
-    const demoNumber=`DEMO-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
-    const subtotalAmount=subtotal(),discount=discountFor(promoApplied,subtotalAmount),total=Math.max(0,subtotalAmount+(fulfillment==='Delivery'?4.99:0)-discount);
-    window.dispatchEvent(new CustomEvent('forbidden-bite:demo-order-completed',{detail:{id:demoNumber,total,items:cart.map(item=>({...item})),promo:promoApplied||''}}));
-    dialog.querySelector('.success-message').textContent=`Reference ${demoNumber}. ${detail} No order was sent and no payment was processed.`;
-    cart=[];const completedPromo=promoApplied;promoApplied='';try{const saved=JSON.parse(localStorage.getItem(spinCouponKey)||'[]'),coupons=Array.isArray(saved)?saved:saved?.code?[saved]:[];localStorage.setItem(spinCouponKey,JSON.stringify(coupons.filter(item=>item.code!==completedPromo)))}catch{};saveAndRender();setView('success');dialog.querySelector('.success-done').focus({preventScroll:true});celebrate('Demo order complete',demoNumber,`${money(total)} demo total · No payment was taken.`);
+    const submit=checkoutForm.querySelector('.checkout-submit'),status=checkoutForm.querySelector('.submission-status');
+    if(submit.disabled)return;
+    const formData=new FormData(checkoutForm),fulfillment=formData.get('fulfillment')||'Pickup';
+    const items=cart.map(item=>({name:String(item.name).slice(0,220),price:Number(item.price),quantity:Number(item.quantity)}));
+    if(items.length>40||items.some(item=>item.quantity>20)){status.textContent='Please adjust the cart to at most 40 different dishes and 20 of each.';return}
+    const fingerprint=JSON.stringify({items,fulfillment});
+    if(!pendingSubmission||pendingSubmission.fingerprint!==fingerprint)pendingSubmission={id:submissionUuid(),fingerprint};
+    submit.disabled=true;status.textContent='Sending your summary to the owner…';
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch('https://forbidden-bite-orders.localmonkey1.chatgpt.site/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pendingSubmission.id,items,fulfillment}),signal:controller.signal});
+      const result=await response.json();if(!response.ok)throw Error(result.error||'Could not send the summary.');
+      const total=Math.max(0,subtotal()-discountFor(promoApplied,subtotal()));
+      const reference=pendingSubmission.id.slice(0,8).toUpperCase();
+      window.dispatchEvent(new CustomEvent('forbidden-bite:demo-order-completed',{detail:{id:reference,total,items:cart.map(item=>({...item})),promo:promoApplied||''}}));
+      dialog.querySelector('.success-message').textContent='Reference '+reference+'. Your '+fulfillment.toLowerCase()+' preference and dish summary were sent.';
+      cart=[];pendingSubmission=null;const completedPromo=promoApplied;promoApplied='';
+      try{const saved=JSON.parse(localStorage.getItem(spinCouponKey)||'[]'),coupons=Array.isArray(saved)?saved:saved?.code?[saved]:[];localStorage.setItem(spinCouponKey,JSON.stringify(coupons.filter(item=>item.code!==completedPromo)))}catch{};
+      saveAndRender();setView('success');dialog.querySelector('.success-done').focus({preventScroll:true});celebrate('Summary sent',reference,'No payment was taken.');
+      status.textContent='';
+    }catch{
+      status.textContent='Could not confirm delivery. Your cart is saved. Retry to send the same summary without creating a duplicate.';
+    }finally{clearTimeout(timer);submit.disabled=false}
   });
   dialog.addEventListener('close',()=>{if(successView.hidden===false){checkoutForm.reset();promoApplied=''}setView('cart')});
   window.addEventListener('storage',event=>{if(event.key===storageKey){cart=readCart();render()}});

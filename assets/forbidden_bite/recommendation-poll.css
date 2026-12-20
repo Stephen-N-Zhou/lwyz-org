@@ -1,0 +1,18 @@
+.community-poll{margin:1.4rem 0;border:1px solid #d9cba9;border-radius:14px;background:linear-gradient(135deg,#fffdf6,#f4eddb);color:#213d32;overflow:hidden}
+.community-poll>summary{cursor:pointer;display:flex;align-items:center;gap:.8rem;list-style:none;padding:1rem 1.2rem;font-weight:750;color:#124635}
+.community-poll>summary::-webkit-details-marker{display:none}
+.community-poll>summary::before{content:'+';display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17543e;color:#fff0c7;font-size:1.2rem}
+.community-poll[open]>summary::before{content:'−'}
+.community-poll-content{padding:0 1.2rem 1.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.community-poll form,.community-poll .poll-results{display:grid;align-content:start;gap:.65rem;min-width:0}
+.community-poll label{font-weight:700;font-size:.92rem}
+.community-poll select,.community-poll textarea{width:100%;border:1px solid #c6b995;border-radius:8px;background:#fffdf7;color:#203a31;padding:.65rem;font:inherit}
+.community-poll button{justify-self:start;border:0;border-radius:8px;background:#17543e;color:#fff;padding:.7rem 1rem;font:700 .95rem system-ui;cursor:pointer}
+.community-poll button:disabled{opacity:.55;cursor:wait}
+.community-poll .poll-status,.community-poll small{color:#50645a;font-size:.86rem}
+.community-poll .poll-result{display:grid;gap:.3rem;font-size:.9rem}
+.community-poll .poll-track{height:8px;border-radius:8px;background:#e3d9bf;overflow:hidden}
+.community-poll .poll-track i{display:block;height:100%;background:linear-gradient(90deg,#237453,#d1a445)}
+.community-poll .poll-total{font-weight:750;margin:0}
+.community-poll .owner-link{grid-column:1/-1;font-size:.82rem;color:#315a47}
+@media(max-width:650px){.community-poll-content{grid-template-columns:1fr}}
