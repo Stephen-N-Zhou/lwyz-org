@@ -11,12 +11,12 @@
   <meta property="og:description" content="Chinese flavors, warm hospitality, and a little imagination, served with a touch of elegance.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.lwyz.org/projects/restaurant.html">
-  <link rel="stylesheet" href="/assets/forbidden_bite/order.css?v=checkout-18">
+  <link rel="stylesheet" href="/assets/forbidden_bite/order.css?v=checkout-19">
   <link rel="stylesheet" href="/assets/forbidden_bite/fun.css?v=fun-19">
   <link rel="stylesheet" href="/assets/forbidden_bite/game-collection.css?v=1">
   <link rel="stylesheet" href="/assets/forbidden_bite/restaurant-upgrades.css?v=features-1">
   <link rel="stylesheet" href="/assets/forbidden_bite/restaurant-features.css?v=2">
-  <link rel="stylesheet" href="/assets/forbidden_bite/room-tour.css?v=1">
+  <link rel="stylesheet" href="/assets/forbidden_bite/room-tour.css?v=2">
   <link rel="stylesheet" href="/assets/forbidden_bite/recipe-challenges.css?v=1">
   <style>
     :root{color-scheme:light;--jade:#0d5c4b;--jade-dark:#093d33;--gold:#c5a146;--wine:#741e25;--paper:#faf7f2;--ink:#24231f;--muted:#66645e;--line:#e8e0d3;--white:#fff;--shadow:0 12px 32px #17251b12}
@@ -123,7 +123,10 @@
 @media(prefers-reduced-motion:reduce){.quick-jump,.quick-thumb img{transition:none}.quick-jump:hover .quick-thumb img{transform:none}}
 </style><style>
 .luxury-bite-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.65rem}.luxury-bite-choice{display:grid;gap:.35rem;padding:.7rem;border:1px solid #d9c584;border-radius:9px;background:#fffdf7}.luxury-bite-choice strong{color:#174d3d}.luxury-bite-choice span{color:#615d52;font-size:.78rem;line-height:1.4}.luxury-bite-add{min-height:38px;padding:.45rem .6rem;border:1px solid #9d7b2c;border-radius:7px;background:#d9bd63;color:#27392e;font-weight:800;cursor:pointer}.luxury-bite-add:hover{background:#efd889;transform:translateY(-1px)}@media(max-width:650px){.luxury-bite-options{grid-template-columns:1fr}}
-</style></head>
+</style><style>
+.menu-finder-banner{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 1.2rem;margin:.8rem 0 1.2rem;border:1px solid #d6c5a1;border-radius:14px;background:#f4ecda;color:#17483b}.menu-finder-banner>div{flex:1 1 220px}.menu-finder-banner strong{font:400 1.5rem Georgia,serif}.menu-finder-banner p{margin:.15rem 0;color:#52594f;font-size:.88rem}.menu-finder-banner form{flex:1 1 260px}.menu-finder-banner-label{display:block;font-weight:700;font-size:.78rem;margin-bottom:.25rem}.menu-finder-banner form div{display:flex;gap:.35rem}.menu-finder-banner input{min-width:0;flex:1;border:1px solid #b6aa91;border-radius:8px;padding:.55rem;font:inherit;background:white}.menu-finder-banner button,.menu-finder-banner>a{border:1px solid #155447;border-radius:8px;padding:.55rem .75rem;background:#155447;color:white;font:700 .85rem system-ui;text-decoration:none;cursor:pointer}.menu-finder-banner>a{background:transparent;color:#155447}.menu-finder-banner button:focus-visible,.menu-finder-banner a:focus-visible{outline:3px solid #a37b31;outline-offset:3px}
+</style>
+</head>
 <body class="restaurant-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/">LWYZ<span>.</span></a><a href="/#projects">Projects</a><button class="cart-nav-shortcut" type="button" data-cart-shortcut><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 9H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart <span class="cart-shortcut-count" data-cart-shortcut-count>0</span></button></nav></header>
@@ -158,7 +161,7 @@
         <span class="badge">An imagined restaurant &amp; menu</span>
         <div class="actions" aria-label="Menu resources">
           <a class="button" href="/projects/restaurant-rooms.html?filter=food#rooms-gallery">View food photos</a>
-          <a class="button secondary" href="#menu-title">Takeout menu · Print</a>
+          <a class="button secondary" href="/projects/restaurant-menu-sheet.html">Takeout menu · Print</a>
           <a class="button secondary" href="/projects/restaurant-full-menu.html">View full menu</a>
           <a class="button secondary" href="#limited-time-deals">See limited-time deals</a>
           <a class="button secondary" href="#hotpot-builder">Build your hot pot · 96 choices</a>
@@ -247,6 +250,14 @@
       <div class="hotpot-panel"><h3>Build your perfect hot pot</h3><p>Every step offers eight illustrated choices. Shape the broth, choose your ingredients, set the table mood, compare the live sample estimate, and get menu pairings tailored to your selections.</p><p class="hotpot-allergen-note">Ingredient tags are a guide, not an allergy guarantee. Recipes and kitchen cross-contact can vary; please confirm serious allergies before ordering.</p><div class="hotpot-progress" id="hotpot-progress" role="progressbar" aria-label="Hot pot survey progress" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><span></span></div><p class="hotpot-step-label" id="hotpot-step-label" aria-live="polite">Question 1 of 12</p><div class="hotpot-question" id="hotpot-question"></div><p class="hotpot-selection-live" id="hotpot-selection-live" aria-live="polite"></p><div class="hotpot-controls"><button type="button" id="hotpot-back" disabled>Back</button><button type="button" id="hotpot-next">Next question</button></div><section class="hotpot-result" id="hotpot-result" hidden aria-live="polite"><h4 id="hotpot-result-title"></h4><p id="hotpot-result-copy"></p><p>Estimated total: <strong id="hotpot-price"></strong></p><button type="button" id="hotpot-add">Add this hot pot to pretend cart</button><div id="hotpot-recommendations" class="hotpot-recommendations"></div><p class="hotpot-note">A pretend order only. This fictional restaurant does not receive orders or payment.</p></section><aside class="hotpot-price-preview" aria-live="polite"><strong id="hotpot-live-price">$59.00</strong><span><strong>YOUR POT ESTIMATE</strong><small>Updates with each choice · sample USD price</small></span></aside><section class="hotpot-timer" id="hotpot-timer" aria-labelledby="hotpot-timer-title"><div><p class="section-label">WHILE THE BROTH SIMMERS</p><h4 id="hotpot-timer-title">Hot pot cooking timer</h4><p>Choose a time and keep an eye on the pot.</p></div><div class="hotpot-timer-controls"><label for="hotpot-timer-minutes">Timer length<select id="hotpot-timer-minutes"><option value="5">5 minutes</option><option value="8">8 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><strong id="hotpot-timer-display" role="timer" aria-label="Time remaining">15:00</strong><button type="button" id="hotpot-timer-start">Start timer</button><button type="button" id="hotpot-timer-reset">Reset</button></div><p class="hotpot-timer-status" id="hotpot-timer-status" aria-live="polite">Ready when your pot is.</p></section></div>
     </section>
     <section class="menu-section" aria-labelledby="menu-title">
+      <div class="menu-finder-banner">
+        <div><p class="section-label">Menu finder</p><strong>Find your next favorite</strong><p>Search the complete menu, browse categories, and choose dish options.</p></div>
+        <form action="/projects/restaurant-full-menu.html" method="get" role="search">
+          <label class="menu-finder-banner-label" for="home-menu-search">Search the full menu</label>
+          <div><input id="home-menu-search" name="q" type="search" placeholder="Try crab or noodles"><button type="submit">Search menu</button></div>
+        </form>
+        <a href="/projects/restaurant-full-menu.html">Browse all dishes →</a>
+      </div>
       <div class="section-head"><div><p class="section-label">Full menu · ingredients, flavor notes &amp; choices</p><h2 id="menu-title" class="section-heading">Explore the menu</h2></div><div class="menu-heading-tools"><p>Dish descriptions and customization options.</p><div class="menu-language-toggle" role="group" aria-label="Menu language"><button type="button" data-menu-language="en" aria-pressed="true">English</button><button type="button" data-menu-language="zh" aria-pressed="false">中文</button></div><a class="print-menu-button" href="/projects/restaurant-menu-sheet.html">Printable menu + games</a><button type="button" class="print-menu-button" onclick="window.print()" aria-label="Open print preview or save the complete takeout menu as a PDF">Preview / Print takeout menu</button></div></div>
       <aside id="menu-guest-offer" aria-label="Complimentary guest offer" style="margin:.8rem 0;padding:.85rem 1rem;border:1px solid #cbb66f;border-radius:12px;background:linear-gradient(110deg,#f8f0d8,#fffdf8);color:#34443a"><strong id="menu-guest-offer-title" style="display:block;color:#805e20;letter-spacing:.08em;text-transform:uppercase">The Forbidden Bite · A luxurious little extra</strong><span id="menu-guest-offer-copy">Add at least $25 of menu items to your pretend cart, then choose one free luxurious bite. The bite is $0; nothing else is added or charged automatically.</span><div id="menu-guest-offer-choices" class="luxury-bite-options"><article class="luxury-bite-choice"><strong>Peking Duck Crisp</strong><span>A crisp golden wonton cup with lacquered roast duck, cool cucumber, scallion, and plum glaze.</span><button class="luxury-bite-add" type="button" data-order-item="{&quot;name&quot;:&quot;Peking Duck Crisp&quot;,&quot;price&quot;:0,&quot;complimentaryType&quot;:&quot;luxury-bite&quot;}">Add free bite · $0</button></article><article class="luxury-bite-choice"><strong>Lobster &amp; Ginger Dumpling</strong><span>A tender hand-folded dumpling with lobster, ginger, and a bright black-vinegar dip.</span><button class="luxury-bite-add" type="button" data-order-item="{&quot;name&quot;:&quot;Lobster &amp; Ginger Dumpling&quot;,&quot;price&quot;:0,&quot;complimentaryType&quot;:&quot;luxury-bite&quot;}">Add free bite · $0</button></article><article class="luxury-bite-choice"><strong>Black Truffle Shiitake Toast</strong><span>Warm sesame toast topped with buttery shiitake, scallion, and fragrant black truffle.</span><button class="luxury-bite-add" type="button" data-order-item="{&quot;name&quot;:&quot;Black Truffle Shiitake Toast&quot;,&quot;price&quot;:0,&quot;complimentaryType&quot;:&quot;luxury-bite&quot;}">Add free bite · $0</button></article><article class="luxury-bite-choice"><strong>Golden Crab Wonton</strong><span>A delicate crisp wonton filled with sweet crab and cream cheese, finished with ginger-lime sauce.</span><button class="luxury-bite-add" type="button" data-order-item="{&quot;name&quot;:&quot;Golden Crab Wonton&quot;,&quot;price&quot;:0,&quot;complimentaryType&quot;:&quot;luxury-bite&quot;}">Add free bite · $0</button></article><article class="luxury-bite-choice"><strong>Wagyu &amp; Black Garlic Bao</strong><span>A soft steamed bao with seared wagyu, mellow black-garlic glaze, and quick-pickled daikon.</span><button class="luxury-bite-add" type="button" data-order-item="{&quot;name&quot;:&quot;Wagyu &amp; Black Garlic Bao&quot;,&quot;price&quot;:0,&quot;complimentaryType&quot;:&quot;luxury-bite&quot;}">Add free bite · $0</button></article></div><p id="luxury-bite-status" class="luxury-bite-status" role="status" aria-live="polite">Spend $25 on menu items in your pretend cart to unlock one complimentary bite.</p></aside>
       <div class="menu-discovery" aria-label="Menu shortcuts">
@@ -490,30 +501,9 @@
     </section>
   </main>
   <footer><div class="wrap footer"><p>© LWYZ · Forbidden Bite, a fictional food &amp; design concept</p><a href="/#projects">Back to projects</a></div></footer>
-  <script src="/assets/forbidden_bite/dish-info.js?v=4"></script>
+  <script src="/assets/forbidden_bite/dish-info.js?v=5"></script>
   <script src="/assets/forbidden_bite/monthly-menu.js?v=5"></script>
   <script>
-    (function setupPrizeSpinner(){
-      const wheel=document.getElementById('prize-wheel'),button=document.getElementById('spin-button'),claim=document.getElementById('spin-claim-button'),result=document.getElementById('spin-result'),history=document.getElementById('spin-history'),remaining=document.getElementById('spin-remaining');
-      if(!wheel||!button||!result||!history||!remaining)return;
-      const key='forbidden-bite-prize-spin-daily-v1',prizes=['Free Smashed Cucumbers appetizer','$10 off a $40 pretend order','Complimentary tea','Sweet Sin dessert','$5 off a pretend order','Dumpling trio','Crispy Spring Rolls appetizer','$8 off a $35 pretend order','Lychee Sparkler','Wonton soup','Popcorn Chicken appetizer','$12 off a $60 pretend order','Scallion Pancake','Wolfberry Chrysanthemum Tea','15% off a pretend order','Mango Cloud Pudding','Shrimp Toast','$7 off a $30 pretend order','Steamed bao bun','Red Bean Sesame Balls','Garlic Butter Noodles','$10 off a $50 pretend order','Mini Popcorn Chicken','Jade Pillows dessert','$25 off a $100 pretend order'];
-      const rewards={0:{kind:'item',name:'Smashed Cucumbers'},1:{kind:'coupon',code:'SPIN10-40'},2:{kind:'item',name:'Jasmine Tea'},3:{kind:'item',name:'Sweet Sin Dessert'},4:{kind:'coupon',code:'SPIN5'},5:{kind:'item',name:'Dumpling Trio'},6:{kind:'item',name:'Crispy Spring Rolls'},7:{kind:'coupon',code:'SPIN8-35'},8:{kind:'item',name:'Lychee Sparkler'},9:{kind:'item',name:'Wonton Soup'},10:{kind:'item',name:'Popcorn Chicken'},11:{kind:'coupon',code:'SPIN12-60'},12:{kind:'item',name:'Scallion Pancake'},13:{kind:'item',name:'Wolfberry Chrysanthemum Tea'},14:{kind:'coupon',code:'SPIN15'},15:{kind:'item',name:'Mango Cloud Pudding'},16:{kind:'item',name:'Shrimp Toast'},17:{kind:'coupon',code:'SPIN7-30'},18:{kind:'item',name:'Steamed Bao Bun'},19:{kind:'item',name:'Red Bean Sesame Balls'},20:{kind:'item',name:'Garlic Butter Noodles'},21:{kind:'coupon',code:'SPIN10-50'},22:{kind:'item',name:'Mini Popcorn Chicken'},23:{kind:'item',name:'Jade Pillows Dessert'},24:{kind:'coupon',code:'SPIN25-100'}};
-      const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-      let saved=null,rotation=0,isSpinning=false;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch{}
-      const colors=['#0d5c4b','#c5a146','#741e25','#e4bd54','#17483e','#aa6a40'],wedge=360/prizes.length,marks=[];wheel.style.background=`conic-gradient(${prizes.map((_,index)=>`${colors[index%colors.length]} ${index*wedge}deg ${(index+1)*wedge}deg`).join(',')})`;
-      const prizeList=document.getElementById('spinner-prize-list');prizes.forEach((prize,index)=>{const item=document.createElement('li');item.textContent=prize.trim();prizeList.append(item);const mark=document.createElement('span');mark.className='wheel-mark';mark.textContent=String(index+1).padStart(2,'0');mark.setAttribute('aria-hidden','true');const angle=(index+.5)*wedge*Math.PI/180,radius=38;mark.style.setProperty('--wheel-x',`${50+Math.sin(angle)*radius}%`);mark.style.setProperty('--wheel-y',`${50-Math.cos(angle)*radius}%`);mark.style.left='var(--wheel-x)';mark.style.top='var(--wheel-y)';marks.push(mark)});wheel.prepend(...marks);
-      function syncSpinState(){const used=saved?.day===today()&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<prizes.length;history.replaceChildren();if(used){const item=document.createElement('li');item.textContent=`Today's prize: ${prizes[saved.index]}`;history.append(item);result.textContent=saved.claimed?`Claimed: ${prizes[saved.index]}`:`You won: ${prizes[saved.index]}`;claim.hidden=Boolean(saved.claimed||isSpinning);claim.disabled=isSpinning;claim.textContent=rewards[saved.index]?.kind==='coupon'?'Save prize for pretend checkout':'Add your free prize to cart';remaining.textContent=saved.claimed?'Prize claimed! A fresh spin unlocks tomorrow.':'Tap Claim to collect the prize you landed on. One spin unlocks tomorrow.';button.disabled=true;button.textContent=isSpinning?'Spinning…':'Come back tomorrow';const offset=(360-(saved.index*wedge+wedge/2)+360)%360;rotation=offset;wheel.style.transition='none';wheel.style.transform=`rotate(${rotation}deg)`;requestAnimationFrame(()=>wheel.style.transition='transform 5.4s cubic-bezier(.12,.78,.12,1)')}else{claim.hidden=true;result.textContent='Your daily prize will appear here.';remaining.textContent='One spin is available each local calendar day.';button.disabled=isSpinning;button.textContent=isSpinning?'Spinning…':'Spin today · 1 try'}}
-      syncSpinState();
-      claim.addEventListener('click',()=>{if(!saved||saved.day!==today()||saved.claimed||isSpinning)return;const reward=rewards[saved.index];if(!reward)return;saved.claimed=true;try{localStorage.setItem(key,JSON.stringify(saved))}catch{};window.dispatchEvent(new CustomEvent('forbidden-bite:spinner-prize-claimed',{detail:{...reward,prize:prizes[saved.index],day:saved.day}}));syncSpinState();result.classList.remove('is-winner');void result.offsetWidth;result.classList.add('is-winner')});
-      button.addEventListener('click',()=>{
-        if(isSpinning||saved?.day===today())return;isSpinning=true;button.disabled=true;button.textContent='Spinning…';
-        const random=new Uint32Array(1);let index;if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(random);index=random[0]%prizes.length}else index=Math.floor(Math.random()*prizes.length);
-        saved={day:today(),index};try{localStorage.setItem(key,JSON.stringify(saved))}catch{}
-        const turns=6+Math.floor(Math.random()*3),offset=(360-(index*wedge+wedge/2)+360)%360,current=((rotation%360)+360)%360,alignment=(offset-current+360)%360,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;rotation+=turns*360+alignment;
-        if(reduced)wheel.style.transition='transform .01s linear';wheel.style.transform=`rotate(${rotation}deg)`;
-        window.setTimeout(()=>{isSpinning=false;syncSpinState();result.classList.remove('is-winner');void result.offsetWidth;result.classList.add('is-winner')},reduced?30:5500);
-      });
-    })();
     const monthlyMenu=window.ForbiddenBiteMonthlyMenu.current(),seasonalDishes=monthlyMenu.monthlySpecialties;document.body.dataset.seasonalTheme=monthlyMenu.theme;document.querySelector('.seasonal-menu')?.setAttribute('data-seasonal-theme',monthlyMenu.theme);
     document.getElementById('seasonal-menu-title').textContent=`Forbidden Bite · ${monthlyMenu.title}`;
     document.getElementById('monthly-menu-kicker').textContent=monthlyMenu.holidaySeason?`Christmas menu · ${monthlyMenu.monthLabel} holiday edition`:`Monthly specialties · ${monthlyMenu.monthLabel} 1–${new Date(monthlyMenu.year,new Date().getMonth()+1,0).getDate()}`;
@@ -614,7 +604,7 @@
           card.append(list);destination.append(card);
         }
         populateDishSelects();updateMenuTools();renderMenuDiscovery();if('IntersectionObserver' in window){const recentObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){recentObserver.unobserve(entry.target);rememberDishView(entry.target.dataset.recentName||'')}}),{threshold:.55});document.querySelectorAll('#menu-grid li[data-menu-dish],#deal-grid li[data-menu-dish]').forEach(row=>recentObserver.observe(row))}else host.addEventListener('click',event=>{const row=event.target.closest('li[data-menu-dish]');if(row)rememberDishView(row.dataset.recentName||'')})
-      }catch(error){host.innerHTML='<p>The menu could not be loaded. Please use the full menu image above.</p>';dealHost.innerHTML='<p>Limited-time offers could not be loaded. Please use the full menu image above.</p>';}
+      }catch(error){host.innerHTML='<p>The menu could not be loaded. Open the full menu or try again when connected.</p>';dealHost.innerHTML='<p>Limited-time offers could not be loaded. Please try again when connected.</p>';}
     })();
     const reservationForm=document.getElementById('reservation-form');
     const reservationDate=document.getElementById('reservation-date');
@@ -733,18 +723,23 @@
     })();
   </script>
   <script src="/assets/forbidden_bite/fun.js?v=fun-6" defer></script>
-  <script src="/assets/forbidden_bite/order.js?v=checkout-21" defer></script>
+  <link rel="stylesheet" href="/assets/forbidden_bite/menu-customize.css?v=1">
+  <script src="/assets/forbidden_bite/menu-catalog.js?v=1"></script>
+  <script src="/assets/forbidden_bite/order.js?v=checkout-22" defer></script>
+  <script src="/assets/forbidden_bite/menu-options.js?v=1"></script>
+  <script src="/assets/forbidden_bite/menu-customize.js?v=1" defer></script>
+  <script src="/assets/forbidden_bite/connection-status.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/game-collection.js?v=2" defer></script>
   <script src="/assets/forbidden_bite/profile.js?v=profile-8" defer></script>
   <script src="/assets/forbidden_bite/chefs.js?v=10" defer></script>
   <script src="/assets/forbidden_bite/restaurant-music.js?v=1" defer></script>
-  <script src="/assets/forbidden_bite/hotpot-builder.js?v=8" defer></script>
+  <script src="/assets/forbidden_bite/hotpot-builder.js?v=9" defer></script>
   <script src="/assets/forbidden_bite/recipe-school.js?v=11" defer></script>
   <script src="/assets/forbidden_bite/menu-language.js?v=7" defer></script>
 <script>(()=>{const tabs=[...document.querySelectorAll('.quick-jump[href^="#"]')];if(!('IntersectionObserver'in window)||!tabs.length)return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;tabs.forEach(tab=>tab.removeAttribute('aria-current'));tabs.find(tab=>tab.hash===`#${visible.target.id}`)?.setAttribute('aria-current','location')},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.35,.6]});tabs.forEach(tab=>{const section=document.querySelector(tab.hash);if(section)observer.observe(section)})})();</script>
-<script src="/assets/forbidden_bite/room-tour.js?v=2" defer></script>
+<script src="/assets/forbidden_bite/room-tour.js?v=3" defer></script>
 <script src="/assets/forbidden_bite/restaurant-features.js?v=2" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v90.js?v=90').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v91.js?v=91').catch(()=>{}));}</script>
 </body>
 </html>

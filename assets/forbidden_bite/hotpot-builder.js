@@ -18,7 +18,7 @@
   ];
   const answers=questions.map(question=>question.options[0][0]);answers[9]=questions[9].options[1][0];
   const progress=document.getElementById('hotpot-progress'),stepLabel=document.getElementById('hotpot-step-label'),back=document.getElementById('hotpot-back'),next=document.getElementById('hotpot-next'),result=document.getElementById('hotpot-result'),resultTitle=document.getElementById('hotpot-result-title'),resultCopy=document.getElementById('hotpot-result-copy'),priceLabel=document.getElementById('hotpot-price'),livePrice=document.getElementById('hotpot-live-price'),selectionLive=document.getElementById('hotpot-selection-live'),add=document.getElementById('hotpot-add');
-  let step=0;
+  let step=0,builtItem=null,recommendationVersion=0;
   const money=value=>`$${value.toFixed(2)}`;
   const imageFor=(key,name)=>{
     const lower=name.toLowerCase();
@@ -58,7 +58,7 @@
     stepLabel.textContent=`Question ${step+1} of ${questions.length}`;
     progress.setAttribute('aria-valuemax',String(questions.length));
     progress.setAttribute('aria-valuenow',String(step+1));
-    progress.querySelector('span').style.width=`${(step+1)*10}%`;
+    progress.querySelector('span').style.width=`${100*(step+1)/questions.length}%`;
     host.replaceChildren();
     const heading=document.createElement('h4');heading.className='hotpot-question-title';heading.id='hotpot-choice-title';heading.tabIndex=-1;heading.textContent=question.title;
     const note=document.createElement('p');note.className='hotpot-question-note';note.textContent=question.note;
@@ -81,19 +81,50 @@
     back.disabled=step===0;next.textContent=step===questions.length-1?'Build my hot pot':'Next question';
     if(moveFocus)host.querySelector('.hotpot-question-title')?.focus({preventScroll:true});
   };
+  async function renderRecommendations(){
+    const host=document.getElementById('hotpot-recommendations');if(!host)return;
+    const version=++recommendationVersion;
+    host.replaceChildren();
+    const title=document.createElement('h5');title.textContent='Pairings for your pot';
+    const intro=document.createElement('p');intro.textContent='Explore dishes from the current menu that complement your selections.';
+    host.append(title,intro);
+    const seafood=answers[2].match(/shrimp|lobster|fish/i)||answers[3].match(/shrimp|lobster|fish/i);
+    const spicy=/hot|mala/i.test(answers[1])||/mala/i.test(answers[0]);
+    const plant=/plant/i.test(answers[11]);
+    const names=seafood?['Smashed Cucumbers','Scallion Pancake','Lychee Sparkler']:
+      spicy?['Smashed Cucumbers','Crispy Spring Rolls','Wolfberry Chrysanthemum Tea']:
+      plant?['Smashed Cucumbers','Ginger Bok Choy','Sesame Snap Peas']:
+      ['Pork & Chive Dumplings','Smashed Cucumbers','Lychee Sparkler'];
+    try{
+      const catalog=await window.ForbiddenBiteCatalog.load();if(version!==recommendationVersion)return;
+      const grid=document.createElement('div');grid.className='hotpot-recommendation-grid';
+      for(const name of names){
+        const dish=catalog.dishes.find(item=>item.name===name);if(!dish)continue;
+        const card=document.createElement('article');card.className='hotpot-recommendation';
+        const photo=document.createElement('img');photo.src=window.ForbiddenBiteDishInfo.imageUrl(dish,dish.section);photo.alt='Illustrative photo of '+dish.name;photo.loading='lazy';
+        const heading=document.createElement('h6');heading.textContent=dish.name;
+        const copy=document.createElement('p');copy.textContent=dish.description;
+        const button=document.createElement('button');button.type='button';button.textContent='Add · $'+Number(dish.price).toFixed(2);
+        button.dataset.orderItem=JSON.stringify({name:dish.name,price:dish.price});
+        card.append(photo,heading,copy,button);grid.append(card);
+      }
+      host.append(grid);
+    }catch{if(version===recommendationVersion){const note=document.createElement('p');note.textContent='Pairings are unavailable until the menu loads.';host.append(note)}}
+  }
   const build=()=>{
     const total=estimate();
     const guestCount=answers[9].split(' · ')[0];
     resultTitle.textContent=`Your ${answers[0]} hot pot`;
-    resultCopy.textContent=`Sized for ${guestCount}: ${answers[2]}${answers[3]==='No second protein'?'':` and ${answers[3]}`}, ${answers[4]}, ${answers[5]}, ${answers[6]}, ${answers[7]}, ${answers[1].split(' · ')[0].toLowerCase()} heat, with ${answers[8]}; finished with ${answers[10]}. Table mood: ${answers[11]}.`;
+    resultCopy.textContent=`In ${answers[0].toLowerCase()}, sized for ${guestCount}: ${answers[2]}${answers[3]==='No second protein'?'':` and ${answers[3]}`}, ${answers[4]}, ${answers[5]}, ${answers[6]}, ${answers[7]}, ${answers[1].split(' · ')[0].toLowerCase()} heat, with ${answers[8]}; finished with ${answers[10]}. Table mood: ${answers[11]}.`;
     priceLabel.textContent=money(total);
-    add.dataset.orderItem=JSON.stringify({name:`Custom Hot Pot for ${guestCount} · ${answers[2]}${answers[3]==='No second protein'?'':` + ${answers[3]}`}`,price:total,description:resultCopy.textContent});
-    const recoHost=document.getElementById('hotpot-recommendations');if(recoHost){recoHost.replaceChildren();const heading=document.createElement('h5');heading.textContent='Thoughtful pairings for your pot';const intro=document.createElement('p');intro.textContent='A few menu favorites selected to balance the broth and round out the table.';const cards=document.createElement('div');cards.className='hotpot-recommendation-grid';const spicy=answers[1].toLowerCase().includes('hot')||answers[1].toLowerCase().includes('chili'),seafood=answers[2].match(/shrimp|lobster|fish/i)||answers[3].match(/shrimp|lobster|fish/i),mood=answers[11].toLowerCase();const picks=seafood?[['Smashed Cucumbers','Cool cucumber, rice vinegar, garlic, and sesame bring a crisp counterpoint.','recipe-cucumbers-01.webp',8],['Scallion Pancake','Flaky layers make an easy shareable side for seafood broth.','recipe-scallion-pancake-01.webp',9],['Lychee Sparkler','A bright, lightly floral finish between savory bites.','food-photo-24.jpg',6]]:spicy?[['Smashed Cucumbers','Cool, tangy crunch refreshes the palate after mala heat.','recipe-cucumbers-01.webp',8],['Jade Bao Bun','Soft, gently sweet bread balances a boldly spiced broth.','recipe-seasonal-bao-01.webp',7],['Chrysanthemum Tea','A soothing floral cup for the end of a lively meal.','food-photo-24.jpg',5]]:mood.includes('plant')?[['Smashed Cucumbers','Bright vinegar and sesame add a crisp vegetable course.','recipe-cucumbers-01.webp',8],['Charred Seasonal Greens','A warm, savory green dish adds another garden note.','recipe-charred-seasonal-greens-01.webp',10],['Scallion Pancake','A flaky table share that pairs with any broth.','recipe-scallion-pancake-01.webp',9]]:[['Pork & Chive Dumplings','Golden seared wrappers echo the cozy ginger and mushroom flavors.','recipe-pan-seared-01.webp',11],['Smashed Cucumbers','A cool, crunchy contrast to warm broth.','recipe-cucumbers-01.webp',8],['Lychee Sparkler','A fruit-bright drink to finish a longer shared meal.','food-photo-24.jpg',6]];picks.forEach(([name,description,image,price])=>{const card=document.createElement('article');card.className='hotpot-recommendation';const photo=document.createElement('img');photo.src=`/assets/forbidden_bite/${image}`;photo.alt=name;photo.loading='lazy';const title=document.createElement('h6');title.textContent=name;const copy=document.createElement('p');copy.textContent=description;const button=document.createElement('button');button.type='button';button.textContent=`Add · $${price.toFixed(2)}`;button.dataset.orderItem=JSON.stringify({name,price,description});card.append(photo,title,copy,button);cards.append(card)});recoHost.append(heading,intro,cards)}
+    const notes=resultCopy.textContent;
+    builtItem={name:'Custom Hot Pot for '+guestCount,price:total,notes};
+    renderRecommendations();
     result.hidden=false;result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   };
   back.addEventListener('click',()=>{if(step>0){step--;draw(true)}});
   next.addEventListener('click',()=>{if(step<questions.length-1){step++;draw(true)}else build()});
-  add.addEventListener('click',()=>{if(!add.dataset.orderItem)return;window.dispatchEvent(new CustomEvent('forbidden-bite:hotpot-built',{detail:JSON.parse(add.dataset.orderItem)}))});
+  add.addEventListener('click',()=>{if(builtItem)window.dispatchEvent(new CustomEvent('forbidden-bite:hotpot-built',{detail:builtItem}))});
   const timer=document.getElementById('hotpot-timer'),timerDisplay=document.getElementById('hotpot-timer-display'),timerSelect=document.getElementById('hotpot-timer-minutes'),timerStatus=document.getElementById('hotpot-timer-status'),timerStart=document.getElementById('hotpot-timer-start'),timerReset=document.getElementById('hotpot-timer-reset');
   if(timer&&timerDisplay&&timerSelect&&timerStatus&&timerStart&&timerReset){
     let remaining=Number(timerSelect.value)*60,deadline=0,interval=null;

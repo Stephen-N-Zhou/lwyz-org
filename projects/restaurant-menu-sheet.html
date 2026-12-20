@@ -83,13 +83,34 @@
       .footer{margin:.08in .05in 0;padding-top:.07in;font-size:6.5pt}
       .guest-offer{margin:.04in 0;padding:.045in .08in;border-radius:4px}.guest-offer strong,.guest-offer span{font-size:6.6pt}
     }
+
+    @media print{
+      @page{size:letter;margin:.55in}
+      body{font:10pt/1.35 Georgia,serif!important}
+      .sheet{padding:0!important}
+      .masthead{padding:0 0 .12in!important}
+      .masthead h1{font-size:27pt!important}
+      .menu-columns{display:block!important;columns:2;column-gap:.32in;column-rule:1px solid #ded4bd;padding-top:.12in!important}
+      .menu-column{display:contents!important;border:0!important;padding:0!important}
+      .menu-section{break-inside:auto!important;page-break-inside:auto!important;margin:.1in 0 .14in!important;padding:0!important;border:0!important}
+      .section-heading{break-after:avoid;page-break-after:avoid;font-size:11pt!important;letter-spacing:.05em!important}
+      .section-note{font-size:9pt!important;line-height:1.3!important}
+      .menu-item{break-inside:avoid;page-break-inside:avoid;padding:.055in 0 .065in!important}
+      .item-name{font-size:10pt!important;line-height:1.2!important}
+      .item-price{font-size:9pt!important}
+      .item-description{font-size:9pt!important;line-height:1.3!important;margin-top:.025in!important}
+      .item-options{font-size:8pt!important;line-height:1.25!important;margin-top:.025in!important}
+      .guest-offer strong,.guest-offer span,.footer{font-size:8.5pt!important}
+      .activity-card h3{font-size:12pt!important}.activity-card p{font-size:9pt!important}
+      .activity-foot{font-size:8pt!important}
+    }
   </style>
 </head>
 <body>
-  <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end"><a class="pdf-link" href="/assets/forbidden_bite/forbidden-bite-print-menu.pdf" download>Download the PDF</a><button type="button" onclick="window.print()">Print menu + table games</button></div></nav>
+  <nav class="toolbar" aria-label="Menu sheet actions"><a href="/projects/restaurant-full-menu.html">← Back to the illustrated full menu</a><div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end"><a class="pdf-link" href="/assets/forbidden_bite/forbidden-bite-print-menu.pdf?v=2026-12" download>Download PDF snapshot</a><button type="button" onclick="window.print()">Print or save current menu + games</button></div></nav>
   <main class="sheet">
     <header class="masthead"><p class="eyebrow">Chinese comfort · warm hospitality</p><h1>Forbidden Bite</h1><p class="tagline">Big flavors, best shared.</p></header>
-    <aside class="guest-offer"><strong id="guest-offer-title">The Forbidden Bite</strong><span id="guest-offer-copy">Each guest whose individual food subtotal is over $10 may choose one complimentary luxury bite.</span><span id="guest-offer-choices">Choose a Peking Duck Crisp, Lobster Dumpling, or Truffle Shiitake Toast.</span></aside>
+    <aside class="guest-offer"><strong id="guest-offer-title">The Forbidden Bite</strong><span id="guest-offer-copy">Add at least $25 of menu items to your pretend cart, then choose one complimentary luxury bite.</span><span id="guest-offer-choices">Choose one of five complimentary bites on the full menu.</span></aside>
     <div class="menu-columns" id="menu-columns" aria-live="polite"><p class="loading">Loading the current menu…</p></div>
     <footer class="footer"><span><strong>Fictional restaurant concept.</strong> Illustrative prices shown in USD.</span><span>Tell your server about allergies. Shared preparation areas are used. Full dish descriptions are on the website.</span></footer>
   </main>
@@ -103,8 +124,8 @@
     </div>
     <p class="activity-foot"><span class="answer-key">Answers: Dumpling · Crab · Noodles · Tea · Pork Belly</span><br>Fictional menu concept · sample prices · tell your server about allergies</p>
   </section>
-  <script src="/assets/forbidden_bite/monthly-menu.js?v=3"></script>
-  <script src="/assets/forbidden_bite/dish-info.js?v=4"></script>
+  <script src="/assets/forbidden_bite/monthly-menu.js?v=4"></script>
+  <script src="/assets/forbidden_bite/dish-info.js?v=5"></script>
   <script>
     (async()=>{
       const host=document.getElementById('menu-columns');
@@ -126,6 +147,6 @@
       }catch{host.innerHTML='<p class="loading">The menu could not load. Please return to the full menu and try again.</p>'}
     })();
   </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js?v=90').catch(()=>{}));}</script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v91.js?v=91').catch(()=>{}));}</script>
 </body>
 </html>

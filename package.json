@@ -1,0 +1,1 @@
+{"name":"forbidden-bite-site","private":true,"scripts":{"test":"node --test tests/*.test.cjs"},"devDependencies":{"jsdom":"^31.3.0"},"engines":{"node":">=24"}}
