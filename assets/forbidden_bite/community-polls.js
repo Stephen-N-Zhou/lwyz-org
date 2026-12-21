@@ -3,6 +3,15 @@
   const host=document.getElementById('community-polls');if(!host)return;
   const api='https://forbidden-bite-orders.localmonkey1.chatgpt.site';
   const cards=host.querySelector('.poll-cards'),status=host.querySelector('[role="status"]'),key='forbidden-bite-community-polls-v1';
+  const retry=host.querySelector('.poll-retry');
+  const questions=[
+    ['broth','Which hot pot broth would you choose?',['Ginger-scallion','Tomato and ginger','Mushroom','Mala chili','Seafood']],
+    ['sauce','Which dipping sauce sounds best?',['Garlic and soy','Sesame and scallion','Black vinegar and ginger','Chili oil','Peanut and sesame']],
+    ['seasonal','What should be on the next seasonal menu?',['Winter seafood feast','Golden dumpling basket','Roast duck tasting','Mushroom noodle special','Fruit and sesame desserts']],
+    ['table','How would you celebrate at Forbidden Bite?',['Family hot pot','Chef’s tasting menu','Dim sum brunch','Celebration banquet','A quick noodle lunch']]
+  ];
+  const preview=questions.map(([id,question,options])=>({id,question,options:options.map((label,choice)=>({label,choice,votes:0}))}));
+  let connected=false;
   let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
   function uuid(){
     if(globalThis.crypto?.randomUUID)return crypto.randomUUID();
@@ -33,6 +42,7 @@
       }
       form.addEventListener('submit',async event=>{
         event.preventDefault();const selected=form.querySelector('input:checked');if(!selected)return;
+        if(!connected){message.textContent='Connect to live polls before sending your vote.';return}
         button.disabled=true;message.textContent='Sending vote…';
         try{
           const response=await fetch(api+'/api/polls/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:saved.clientId,pollId:poll.id,choice:Number(selected.value)})});
@@ -47,10 +57,10 @@
   }
   let loading=false;
   async function load(){
-    if(loading)return;loading=true;status.textContent='Loading polls…';
-    try{const response=await fetch(api+'/api/polls',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();render(data.polls);status.textContent='No sign-in needed. Votes can be updated in this browser.'}
-    catch{status.textContent='Polls are unavailable right now. Close and reopen to retry.'}
+    if(loading)return;loading=true;retry.hidden=true;status.textContent='Loading live results…';
+    try{const response=await fetch(api+'/api/polls',{cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();connected=true;render(data.polls);status.textContent='Live polls are ready. Choose an answer and tap Send vote.'}
+    catch{connected=false;status.textContent='Live voting is temporarily unavailable. Please retry.';retry.hidden=false}
     finally{loading=false}
   }
-  host.addEventListener('toggle',()=>{if(host.open)load()});
+  render(preview);retry.addEventListener('click',load);load();
 })();

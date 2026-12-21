@@ -35,3 +35,10 @@
 @media(max-width:760px){.sauce-layout,.poll-cards{grid-template-columns:1fr}.sauce-ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.sauce-ingredients{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.sauce-ingredient.is-selected .sauce-art{animation:sauce-tap .25s ease-out}@keyframes sauce-tap{50%{transform:scale(1.06) rotate(-2deg)}}}
+
+.community-polls{scroll-margin-top:105px;border:2px solid #b99a49;box-shadow:0 8px 24px #4a38221a}
+.community-polls h2{margin:.2rem 0 .45rem;color:#15503b;font:500 clamp(1.8rem,4vw,2.6rem) Georgia,serif}
+.community-polls .poll-card h4{font-size:1.25rem}
+.community-polls .poll-card label{min-height:32px;cursor:pointer}
+.community-polls .poll-card input{accent-color:#17543e;width:18px;height:18px}
+.poll-retry{border:1px solid #17543e;border-radius:7px;padding:.5rem .8rem;color:#17543e;background:#fffdf5;cursor:pointer}

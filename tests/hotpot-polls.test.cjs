@@ -43,11 +43,26 @@ test('community polls load and submit independent votes',async t=>{
   let posted;
   w.fetch=async (_,opts)=>{if(opts?.method==='POST')posted=JSON.parse(opts.body);return {ok:true,json:async()=>({polls})}};
   w.eval(asset('community-polls.js'));
-  const host=d.getElementById('community-polls');host.open=true;host.dispatchEvent(new w.Event('toggle'));
-  await until(()=>host.querySelector('.poll-card'));
+  const host=d.getElementById('community-polls');
+  assert.equal(host.tagName,'SECTION');
+  assert.ok(d.querySelector('.quick-jump[href="#community-polls"]'));
+  await until(()=>host.querySelector('[role="status"]').textContent.includes('ready'));
   const input=host.querySelectorAll('input')[1];input.checked=true;
   host.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   await until(()=>!!posted);
   assert.equal(posted.pollId,'broth');assert.equal(posted.choice,1);
   await until(()=>host.querySelector('input[value="1"]').checked);
+});
+
+test('polls remain discoverable when offline and can retry',async t=>{
+  const {dom,w,d}=setup();t.after(()=>dom.window.close());
+  let online=false;
+  w.fetch=async()=>{if(!online)throw Error('offline');return {ok:true,json:async()=>({polls:[{id:'broth',question:'Which broth?',options:[{label:'Ginger',choice:0,votes:1}]}]})}};
+  w.eval(asset('community-polls.js'));
+  const host=d.getElementById('community-polls');
+  await until(()=>!host.querySelector('.poll-retry').hidden);
+  assert.equal(host.querySelectorAll('.poll-card').length,4);
+  online=true;host.querySelector('.poll-retry').click();
+  await until(()=>host.querySelector('[role="status"]').textContent.includes('ready'));
+  assert.equal(host.querySelectorAll('.poll-card').length,1);
 });

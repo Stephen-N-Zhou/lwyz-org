@@ -8,12 +8,12 @@
     button.disabled=true;status.textContent='Preparing the menu for offline use…';
     try {
       const catalog=await window.ForbiddenBiteCatalog.load();
-      const registration=await navigator.serviceWorker.register('/service-worker-v94.js?v=94');
+      const registration=await navigator.serviceWorker.register('/service-worker-v95.js?v=95');
       const worker=await new Promise((resolve,reject)=>{
         const started=Date.now();
         const poll=setInterval(()=>{
           const active=registration.active;
-          if(active?.state==='activated'&&active.scriptURL.includes('/service-worker-v94.js')){
+          if(active?.state==='activated'&&active.scriptURL.includes('/service-worker-v95.js')){
             clearInterval(poll);resolve(active);
           }else if(Date.now()-started>90000){
             clearInterval(poll);reject(new Error('Offline worker did not activate'));
