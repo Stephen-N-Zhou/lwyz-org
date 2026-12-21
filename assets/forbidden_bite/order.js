@@ -214,7 +214,7 @@
       const result=await response.json();if(!response.ok)throw Error(result.error||'Could not send the summary.');
       const total=Math.max(0,subtotal()-discountFor(promoApplied,subtotal()));
       const reference=pendingSubmission.id.slice(0,8).toUpperCase();
-      window.dispatchEvent(new CustomEvent('forbidden-bite:demo-order-completed',{detail:{id:reference,total,items:cart.map(item=>({...item})),promo:promoApplied||''}}));
+      window.dispatchEvent(new CustomEvent('forbidden-bite:demo-order-completed',{detail:{id:reference,submissionId:pendingSubmission.id,total,items:cart.map(item=>({...item})),promo:promoApplied||''}}));
       dialog.querySelector('.success-message').textContent='Reference '+reference+'. Your '+fulfillment.toLowerCase()+' preference and dish summary were sent.';
       cart=[];pendingSubmission=null;const completedPromo=promoApplied;promoApplied='';
       try{const saved=JSON.parse(localStorage.getItem(spinCouponKey)||'[]'),coupons=Array.isArray(saved)?saved:saved?.code?[saved]:[];localStorage.setItem(spinCouponKey,JSON.stringify(coupons.filter(item=>item.code!==completedPromo)))}catch{};

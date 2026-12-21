@@ -44,7 +44,7 @@ test('community polls load and submit independent votes',async t=>{
   w.fetch=async (_,opts)=>{if(opts?.method==='POST')posted=JSON.parse(opts.body);return {ok:true,json:async()=>({polls})}};
   w.eval(asset('community-polls.js'));
   const host=d.getElementById('community-polls');
-  assert.equal(host.tagName,'SECTION');
+  assert.equal(host.tagName,'DETAILS');assert.equal(host.open,false);
   assert.ok(d.querySelector('.quick-jump[href="#community-polls"]'));
   await until(()=>host.querySelector('[role="status"]').textContent.includes('ready'));
   assert.ok(host.querySelector('.poll-hero-art'));

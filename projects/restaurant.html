@@ -128,6 +128,7 @@
 </style>
 <link rel="stylesheet" href="/assets/forbidden_bite/recommendation-poll.css?v=1">
 <link rel="stylesheet" href="/assets/forbidden_bite/community-polls.css?v=3">
+<link rel="stylesheet" href="/assets/forbidden_bite/restaurant-achievements.css?v=1">
 </head>
 <body class="restaurant-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -135,6 +136,7 @@
   <nav class="quick-scroller" aria-label="Quick section links">
     <div class="quick-scroller-inner"><span class="quick-scroller-title">Explore</span><div class="quick-scroller-track">
       <a class="quick-jump" href="#community-polls"><span class="quick-thumb"><img src="/assets/forbidden_bite/poll-ballot-thumb.svg" alt=""><b aria-hidden="true">📊</b></span><span>Vote · Polls</span></a>
+      <a class="quick-jump" href="#achievement-book"><span class="quick-thumb achievement-thumb"><b aria-hidden="true">🏆</b></span><span>Achievements</span></a>
       <a class="quick-jump" href="#hotpot-builder"><span class="quick-thumb"><img src="/assets/forbidden_bite/recipe-seafood-boil-01.webp" loading="lazy" decoding="async" alt=""><b aria-hidden="true">🍲</b></span><span>Hot pot</span></a>
       <a class="quick-jump" href="#restaurant-story"><span class="quick-thumb"><img src="/assets/forbidden_bite/chef-mei-lin.jpg" loading="lazy" decoding="async" alt=""><b aria-hidden="true">📜</b></span><span>Our story</span></a>
       <a class="quick-jump" href="#dining-room"><span class="quick-thumb"><img src="/assets/forbidden_bite/dining-room-360-generated.webp" loading="lazy" decoding="async" alt=""><b aria-hidden="true">360°</b></span><span>The Tour</span></a>
@@ -171,6 +173,7 @@
           <a class="button secondary" href="#restaurant-story">Read our story</a>
           <a class="button secondary" href="#chef-picks-title">See chef’s picks</a>
           <a class="button secondary" href="#recipe-school" data-open-cookbook>Open the 50-recipe cookbook</a>
+          <a class="button secondary" href="#achievement-book">View achievements</a>
           <a class="button secondary" href="#community-polls">Vote in restaurant polls</a>
           <a class="button secondary" href="#review-disclosure">Share a real review</a>
           <a class="button secondary" href="#build-your-own">Build your own</a>
@@ -182,7 +185,8 @@
     </div>
   </section>
   <main id="main" class="wrap">
-    <section class="community-polls" id="community-polls" aria-labelledby="community-polls-title">
+    <details class="community-polls" id="community-polls">
+      <summary><span aria-hidden="true">📊</span> Restaurant polls <small>Tap to vote</small></summary>
       <div class="community-polls-body">
         <header class="poll-hero">
           <div><p class="section-label">Forbidden Bite · Guest ballot</p>
@@ -209,7 +213,22 @@
         <button class="poll-retry" type="button" hidden>Retry connecting</button>
         <noscript>Please enable JavaScript to vote in the restaurant polls.</noscript>
       </div>
-    </section>
+    </details>
+    <details class="achievement-book" id="achievement-book">
+      <summary><span aria-hidden="true">🏆</span> Achievements <small>30 collectible badges</small></summary>
+      <div class="achievement-body">
+        <p class="section-label">Forbidden Bite · Badge collection</p>
+        <h2>Achievement hall</h2>
+        <p>Share demo order summaries to unlock restaurant badges. Your collection stays in this browser.</p>
+        <div class="achievement-progress">0 of 30 unlocked</div>
+        <div class="achievement-meter" aria-hidden="true"><i></i></div>
+        <div class="achievement-filters" role="group" aria-label="Filter achievements">
+          <button type="button" data-achievement-filter="all" aria-pressed="true">All badges</button>
+          <button type="button" data-achievement-filter="earned" aria-pressed="false">Unlocked</button>
+        </div>
+        <div class="achievement-grid"></div>
+      </div>
+    </details>
     <section class="restaurant-story" id="restaurant-story" aria-labelledby="restaurant-story-title">
       <div><p class="section-label">Our fictional beginning</p><h2 id="restaurant-story-title">One handwritten broth recipe brought everyone to the same table.</h2>
         <p>In the Forbidden Bite story, Lucas learned to cook beside his grandmother, who kept her best soup recipes in a worn notebook. One cold evening, Lucas shared a ginger broth from those pages with Daniel, a dumpling maker who had just come back from the market. Anya brought a pot of chrysanthemum tea. Friends stayed long after dinner, and the first little supper club was born.</p>
@@ -789,7 +808,7 @@
   <script src="/assets/forbidden_bite/fun.js?v=fun-6" defer></script>
   <link rel="stylesheet" href="/assets/forbidden_bite/menu-customize.css?v=1">
   <script src="/assets/forbidden_bite/menu-catalog.js?v=1"></script>
-  <script src="/assets/forbidden_bite/order.js?v=checkout-24" defer></script>
+  <script src="/assets/forbidden_bite/order.js?v=checkout-25" defer></script>
   <script src="/assets/forbidden_bite/menu-options.js?v=1"></script>
   <script src="/assets/forbidden_bite/menu-customize.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/connection-status.js?v=1" defer></script>
@@ -804,9 +823,10 @@
 <script src="/assets/forbidden_bite/room-tour.js?v=3" defer></script>
 <script src="/assets/forbidden_bite/restaurant-features.js?v=2" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v96.js?v=96').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v97.js?v=97').catch(()=>{}));}</script>
 <script src="/assets/forbidden_bite/recommendation-poll.js?v=1" defer></script>
 <script src="/assets/forbidden_bite/sauce-builder.js?v=1" defer></script>
 <script src="/assets/forbidden_bite/community-polls.js?v=3" defer></script>
+<script src="/assets/forbidden_bite/restaurant-achievements.js?v=1" defer></script>
 </body>
 </html>
