@@ -6,6 +6,7 @@
 <main><div class="toolbar"><div id="status" role="status">Loading orders and recommendations…</div><button id="refresh">Refresh now</button></div>
 <div class="stats"><div class="stat"><strong id="order-count">—</strong><span>Recent orders</span></div><div class="stat"><strong id="vote-count">—</strong><span>Votes</span></div><div class="stat"><strong id="top-dish">—</strong><span>Leading dish</span></div></div>
 <div class="panels"><section><h2>Incoming orders</h2><small>Latest 100 shared summaries. Totals are estimates. No payments or contact details are collected.</small><div id="orders"></div></section><section><h2>Recommendation poll</h2><div id="votes"></div></section></div>
+<section class="notes"><h2>Community polls</h2><div id="community-polls"></div></section>
 <section class="notes"><h2>Private suggestions</h2><div id="notes"></div></section></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -26,12 +27,14 @@ async function refresh(){
       const card=el('article',undefined,'entry'),head=el('div',undefined,'entry-head');
       head.append(el('strong','$'+Number(order.total).toFixed(2)),el('small',date(order.created_at)));card.append(head);
       card.append(el('small',order.fulfillment+' · '+order.id.slice(0,8)));
-      for(const item of order.items)card.append(el('p',item.quantity+' × '+item.name));
+      for(const item of order.items){card.append(el('p',item.quantity+' × '+item.name));if(item.notes)card.append(el('small',item.notes))}
       orders.append(card);
     }
     if(!data.votes.length)empty(votes,'No recommendations yet.');
     const max=Math.max(1,...data.votes.map(v=>Number(v.votes)));
     for(const vote of data.votes){const card=el('div',undefined,'entry'),head=el('div',undefined,'entry-head');head.append(el('strong',vote.dish),el('small',vote.votes+' votes'));const bar=el('div',undefined,'bar'),fill=el('i');fill.style.width=(vote.votes/max*100)+'%';bar.append(fill);card.append(head,bar);votes.append(card)}
+    const polls=$('community-polls');polls.replaceChildren();
+    for(const poll of data.polls||[]){const card=el('article',undefined,'entry');card.append(el('strong',poll.question));for(const option of poll.options)card.append(el('p',option.label+' · '+option.votes));polls.append(card)}
     if(!data.notes.length)empty(notes,'No written suggestions yet.');
     for(const note of data.notes){const card=el('article',undefined,'entry');card.append(el('strong',note.dish),el('p',note.note),el('small',date(note.updated_at)));notes.append(card)}
     $('status').textContent='Updated '+new Date().toLocaleTimeString()+' · refreshes every 15 seconds';

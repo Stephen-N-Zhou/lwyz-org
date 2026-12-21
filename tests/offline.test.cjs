@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),origin='https://www.lwyz.org';
-const source=fs.readFileSync(path.join(root,'service-worker-v93.js'),'utf8');
+const source=fs.readFileSync(path.join(root,'service-worker-v94.js'),'utf8');
 function setup(){
   const handlers={},stores=new Map(),calls=[];
   let network='online',claimed=false,skipped=false;

@@ -18,7 +18,7 @@
   ];
   const answers=questions.map(question=>question.options[0][0]);answers[9]=questions[9].options[1][0];
   const progress=document.getElementById('hotpot-progress'),stepLabel=document.getElementById('hotpot-step-label'),back=document.getElementById('hotpot-back'),next=document.getElementById('hotpot-next'),result=document.getElementById('hotpot-result'),resultTitle=document.getElementById('hotpot-result-title'),resultCopy=document.getElementById('hotpot-result-copy'),priceLabel=document.getElementById('hotpot-price'),livePrice=document.getElementById('hotpot-live-price'),selectionLive=document.getElementById('hotpot-selection-live'),add=document.getElementById('hotpot-add');
-  let step=0,builtItem=null,recommendationVersion=0;
+  let step=0,builtItem=null,recommendationVersion=0,customSauce=null;
   const money=value=>`$${value.toFixed(2)}`;
   const imageFor=(key,name)=>{
     const lower=name.toLowerCase();
@@ -63,7 +63,8 @@
     const heading=document.createElement('h4');heading.className='hotpot-question-title';heading.id='hotpot-choice-title';heading.tabIndex=-1;heading.textContent=question.title;
     const note=document.createElement('p');note.className='hotpot-question-note';note.textContent=question.note;
     const grid=document.createElement('div');grid.className='hotpot-choice-grid';grid.setAttribute('role','group');grid.setAttribute('aria-labelledby','hotpot-choice-title');
-    question.options.forEach(([name,extra])=>{
+    const options=question.key==='sauce'&&customSauce?[...question.options,[customSauce,0]]:question.options;
+    options.forEach(([name,extra])=>{
       const choice=document.createElement('button');choice.type='button';choice.className='hotpot-choice'+(answers[step]===name?' is-selected':'');choice.setAttribute('aria-pressed',String(answers[step]===name));
       const image=document.createElement('img'),picture=imageFor(question.key,name);image.src=picture.endsWith('.webp')||picture.endsWith('.jpg')?`/assets/forbidden_bite/${picture}`:`${photoRoot}${picture}.webp`;image.alt=`${name} for a hot pot`;image.loading='lazy';image.decoding='async';
       const copy=document.createElement('span');copy.className='hotpot-choice-copy';const title=document.createElement('strong');title.textContent=name;const price=document.createElement('small');price.textContent=extra<0?`−$${Math.abs(extra)} solo serving adjustment`:extra?`+$${extra} sample add-on`:'Included';copy.append(title,price);const tags=document.createElement('span');tags.className='hotpot-choice-tags';tagsFor(question.key,name).forEach(label=>{const badge=document.createElement('span');badge.textContent=label;tags.append(badge)});copy.append(tags);
@@ -135,5 +136,11 @@
     timerReset.addEventListener('click',()=>{stopTimer();remaining=Number(timerSelect.value)*60;timer.classList.remove('is-finished');timerStart.textContent='Start timer';timerStatus.textContent='Ready when your pot is.';showTime()});
     showTime();
   }
+  window.addEventListener('forbidden-bite:sauce-selected',event=>{
+    if(typeof event.detail?.label!=='string')return;
+    customSauce=event.detail.label;answers[8]=customSauce;builtItem=null;result.hidden=true;
+    if(step===8)draw();
+    selectionLive.textContent='Your custom dipping sauce is selected for the hot pot.';
+  });
   updatePrice();draw();
 })();

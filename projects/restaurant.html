@@ -127,6 +127,7 @@
 .menu-finder-banner{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;padding:1rem 1.2rem;margin:.8rem 0 1.2rem;border:1px solid #d6c5a1;border-radius:14px;background:#f4ecda;color:#17483b}.menu-finder-banner>div{flex:1 1 220px}.menu-finder-banner strong{font:400 1.5rem Georgia,serif}.menu-finder-banner p{margin:.15rem 0;color:#52594f;font-size:.88rem}.menu-finder-banner form{flex:1 1 260px}.menu-finder-banner-label{display:block;font-weight:700;font-size:.78rem;margin-bottom:.25rem}.menu-finder-banner form div{display:flex;gap:.35rem}.menu-finder-banner input{min-width:0;flex:1;border:1px solid #b6aa91;border-radius:8px;padding:.55rem;font:inherit;background:white}.menu-finder-banner button,.menu-finder-banner>a{border:1px solid #155447;border-radius:8px;padding:.55rem .75rem;background:#155447;color:white;font:700 .85rem system-ui;text-decoration:none;cursor:pointer}.menu-finder-banner>a{background:transparent;color:#155447}.menu-finder-banner button:focus-visible,.menu-finder-banner a:focus-visible{outline:3px solid #a37b31;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="/assets/forbidden_bite/recommendation-poll.css?v=1">
+<link rel="stylesheet" href="/assets/forbidden_bite/community-polls.css?v=1">
 </head>
 <body class="restaurant-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -248,7 +249,21 @@
     </section>
     <section class="hotpot-feature" id="hotpot-builder" aria-labelledby="hotpot-title">
       <div class="hotpot-story"><p class="section-label">The centerpiece of the Forbidden Bite table</p><h2 id="hotpot-title">Gather round the hot pot.</h2><p>Start with a simmering broth, then build your pot one choice at a time. Pick the proteins, greens, noodles, and dipping sauce your table actually wants.</p><p>Choose from eight illustrated options at every step, then set a timer while your pot simmers. A longer 12-step tasting journey tunes the finish and the feel of your table, then suggests thoughtful dishes to go with your pot.</p><div class="hotpot-badges"><span>96 choices</span><span>12-step tasting journey</span><span>Built for sharing</span></div><a class="button" href="/projects/restaurant-full-menu.html#hot-pot">Browse hot pot on the full menu</a></div>
-      <div class="hotpot-panel"><h3>Build your perfect hot pot</h3><p>Every step offers eight illustrated choices. Shape the broth, choose your ingredients, set the table mood, compare the live sample estimate, and get menu pairings tailored to your selections.</p><p class="hotpot-allergen-note">Ingredient tags are a guide, not an allergy guarantee. Recipes and kitchen cross-contact can vary; please confirm serious allergies before ordering.</p><div class="hotpot-progress" id="hotpot-progress" role="progressbar" aria-label="Hot pot survey progress" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><span></span></div><p class="hotpot-step-label" id="hotpot-step-label" aria-live="polite">Question 1 of 12</p><div class="hotpot-question" id="hotpot-question"></div><p class="hotpot-selection-live" id="hotpot-selection-live" aria-live="polite"></p><div class="hotpot-controls"><button type="button" id="hotpot-back" disabled>Back</button><button type="button" id="hotpot-next">Next question</button></div><section class="hotpot-result" id="hotpot-result" hidden aria-live="polite"><h4 id="hotpot-result-title"></h4><p id="hotpot-result-copy"></p><p>Estimated total: <strong id="hotpot-price"></strong></p><button type="button" id="hotpot-add">Add this hot pot to pretend cart</button><div id="hotpot-recommendations" class="hotpot-recommendations"></div><p class="hotpot-note">A pretend order only. This fictional restaurant does not receive orders or payment.</p></section><aside class="hotpot-price-preview" aria-live="polite"><strong id="hotpot-live-price">$59.00</strong><span><strong>YOUR POT ESTIMATE</strong><small>Updates with each choice · sample USD price</small></span></aside><section class="hotpot-timer" id="hotpot-timer" aria-labelledby="hotpot-timer-title"><div><p class="section-label">WHILE THE BROTH SIMMERS</p><h4 id="hotpot-timer-title">Hot pot cooking timer</h4><p>Choose a time and keep an eye on the pot.</p></div><div class="hotpot-timer-controls"><label for="hotpot-timer-minutes">Timer length<select id="hotpot-timer-minutes"><option value="5">5 minutes</option><option value="8">8 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><strong id="hotpot-timer-display" role="timer" aria-label="Time remaining">15:00</strong><button type="button" id="hotpot-timer-start">Start timer</button><button type="button" id="hotpot-timer-reset">Reset</button></div><p class="hotpot-timer-status" id="hotpot-timer-status" aria-live="polite">Ready when your pot is.</p></section></div>
+      <div class="hotpot-panel"><h3>Build your perfect hot pot</h3><p>Every step offers eight illustrated choices. Shape the broth, choose your ingredients, set the table mood, compare the live sample estimate, and get menu pairings tailored to your selections.</p><p class="hotpot-allergen-note">Ingredient tags are a guide, not an allergy guarantee. Recipes and kitchen cross-contact can vary; please confirm serious allergies before ordering.</p><details class="sauce-builder" id="hotpot-sauce-builder">
+  <summary>Make your own dipping sauce</summary>
+  <div class="sauce-body">
+    <p>Tap ingredients to mix your own hot pot dip. Each tap adds one teaspoon. This dip is included with your pot.</p>
+    <strong>Quick mixes</strong><div class="sauce-presets"></div>
+    <div class="sauce-layout"><div class="sauce-ingredients" aria-label="Sauce ingredients"></div>
+      <aside class="sauce-mixing"><div class="sauce-preview"></div><strong>Your sauce bowl</strong>
+        <p class="sauce-total"></p><div class="sauce-selected"></div><div class="sauce-tags"></div>
+        <div class="sauce-actions"><button type="button" class="sauce-use" disabled>Use with my hot pot</button><button type="button" class="sauce-clear" disabled>Clear</button></div>
+        <p class="sauce-status" role="status" aria-live="polite"></p>
+      </aside>
+    </div><p class="sauce-total">Ingredient tags are a guide. Check ingredients and cross-contact for allergies.</p>
+  </div>
+</details>
+      <div class="hotpot-progress" id="hotpot-progress" role="progressbar" aria-label="Hot pot survey progress" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><span></span></div><p class="hotpot-step-label" id="hotpot-step-label" aria-live="polite">Question 1 of 12</p><div class="hotpot-question" id="hotpot-question"></div><p class="hotpot-selection-live" id="hotpot-selection-live" aria-live="polite"></p><div class="hotpot-controls"><button type="button" id="hotpot-back" disabled>Back</button><button type="button" id="hotpot-next">Next question</button></div><section class="hotpot-result" id="hotpot-result" hidden aria-live="polite"><h4 id="hotpot-result-title"></h4><p id="hotpot-result-copy"></p><p>Estimated total: <strong id="hotpot-price"></strong></p><button type="button" id="hotpot-add">Add this hot pot to pretend cart</button><div id="hotpot-recommendations" class="hotpot-recommendations"></div><p class="hotpot-note">Add this hot pot to your cart to share its summary with the owner at checkout. No payment is taken.</p></section><aside class="hotpot-price-preview" aria-live="polite"><strong id="hotpot-live-price">$59.00</strong><span><strong>YOUR POT ESTIMATE</strong><small>Updates with each choice · sample USD price</small></span></aside><section class="hotpot-timer" id="hotpot-timer" aria-labelledby="hotpot-timer-title"><div><p class="section-label">WHILE THE BROTH SIMMERS</p><h4 id="hotpot-timer-title">Hot pot cooking timer</h4><p>Choose a time and keep an eye on the pot.</p></div><div class="hotpot-timer-controls"><label for="hotpot-timer-minutes">Timer length<select id="hotpot-timer-minutes"><option value="5">5 minutes</option><option value="8">8 minutes</option><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="25">25 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><strong id="hotpot-timer-display" role="timer" aria-label="Time remaining">15:00</strong><button type="button" id="hotpot-timer-start">Start timer</button><button type="button" id="hotpot-timer-reset">Reset</button></div><p class="hotpot-timer-status" id="hotpot-timer-status" aria-live="polite">Ready when your pot is.</p></section></div>
     </section>
     <section class="menu-section" aria-labelledby="menu-title">
       <div class="menu-finder-banner">
@@ -485,6 +500,13 @@
     </form>
     <div class="poll-results" aria-label="Public recommendation totals"></div>
     <a class="owner-link" href="https://forbidden-bite-orders.localmonkey1.chatgpt.site/owner">Owner dashboard · Private sign-in</a>
+  </div>
+</details>
+    <details class="community-polls" id="community-polls">
+  <summary>Community polls · Vote on the restaurant</summary>
+  <div class="community-polls-body"><p>Help shape the menu. Each poll accepts one vote per browser, and you can change it later.</p>
+    <p role="status" aria-live="polite">Open to see the polls.</p><div class="poll-cards"></div>
+    <p><a href="https://forbidden-bite-orders.localmonkey1.chatgpt.site/owner">Owner dashboard</a></p>
   </div>
 </details>
     <section class="editorial-section" aria-labelledby="reviews-title">
@@ -743,7 +765,7 @@
   <script src="/assets/forbidden_bite/fun.js?v=fun-6" defer></script>
   <link rel="stylesheet" href="/assets/forbidden_bite/menu-customize.css?v=1">
   <script src="/assets/forbidden_bite/menu-catalog.js?v=1"></script>
-  <script src="/assets/forbidden_bite/order.js?v=checkout-23" defer></script>
+  <script src="/assets/forbidden_bite/order.js?v=checkout-24" defer></script>
   <script src="/assets/forbidden_bite/menu-options.js?v=1"></script>
   <script src="/assets/forbidden_bite/menu-customize.js?v=1" defer></script>
   <script src="/assets/forbidden_bite/connection-status.js?v=1" defer></script>
@@ -751,14 +773,16 @@
   <script src="/assets/forbidden_bite/profile.js?v=profile-8" defer></script>
   <script src="/assets/forbidden_bite/chefs.js?v=10" defer></script>
   <script src="/assets/forbidden_bite/restaurant-music.js?v=1" defer></script>
-  <script src="/assets/forbidden_bite/hotpot-builder.js?v=9" defer></script>
-  <script src="/assets/forbidden_bite/recipe-school.js?v=11" defer></script>
+  <script src="/assets/forbidden_bite/hotpot-builder.js?v=10" defer></script>
+  <script src="/assets/forbidden_bite/recipe-school.js?v=12" defer></script>
   <script src="/assets/forbidden_bite/menu-language.js?v=7" defer></script>
 <script>(()=>{const tabs=[...document.querySelectorAll('.quick-jump[href^="#"]')];if(!('IntersectionObserver'in window)||!tabs.length)return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(!visible)return;tabs.forEach(tab=>tab.removeAttribute('aria-current'));tabs.find(tab=>tab.hash===`#${visible.target.id}`)?.setAttribute('aria-current','location')},{rootMargin:'-18% 0px -68% 0px',threshold:[0,.15,.35,.6]});tabs.forEach(tab=>{const section=document.querySelector(tab.hash);if(section)observer.observe(section)})})();</script>
 <script src="/assets/forbidden_bite/room-tour.js?v=3" defer></script>
 <script src="/assets/forbidden_bite/restaurant-features.js?v=2" defer></script>
 <script src="/assets/forbidden_bite/recipe-challenges.js?v=1" defer></script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v93.js?v=93').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker-v94.js?v=94').catch(()=>{}));}</script>
 <script src="/assets/forbidden_bite/recommendation-poll.js?v=1" defer></script>
+<script src="/assets/forbidden_bite/sauce-builder.js?v=1" defer></script>
+<script src="/assets/forbidden_bite/community-polls.js?v=1" defer></script>
 </body>
 </html>

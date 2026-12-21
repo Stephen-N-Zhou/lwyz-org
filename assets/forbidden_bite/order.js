@@ -203,7 +203,7 @@
     const submit=checkoutForm.querySelector('.checkout-submit'),status=checkoutForm.querySelector('.submission-status');
     if(submit.disabled)return;
     const formData=new FormData(checkoutForm),fulfillment=formData.get('fulfillment')||'Pickup';
-    const items=cart.map(item=>({name:String(item.name).slice(0,220),price:Number(item.price),quantity:Number(item.quantity)}));
+    const items=cart.map(item=>({name:String(item.name).slice(0,220),price:Number(item.price),quantity:Number(item.quantity),...(item.notes?{notes:String(item.notes).slice(0,700)}:{})}));
     if(items.length>40||items.some(item=>item.quantity>20)){status.textContent='Please adjust the cart to at most 40 different dishes and 20 of each.';return}
     const fingerprint=JSON.stringify({items,fulfillment});
     if(!pendingSubmission||pendingSubmission.fingerprint!==fingerprint)pendingSubmission={id:submissionUuid(),fingerprint};

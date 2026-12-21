@@ -6,6 +6,8 @@ The restaurant site sends dish summaries and recommendation votes to the public 
 
 Order summaries contain dish names, quantities, estimated prices and a pickup or delivery preference. No contact details, payment credentials or fulfillment requests are collected. Votes are editable in the same browser. Optional suggestions are visible only to the authorized owner. The dashboard refreshes every 15 seconds.
 
+Community polls cover hot pot broth, dipping sauce, seasonal specials and table experiences. Each browser can update one vote per poll. Custom hot pot selections, including sauce ingredients, are included in the shared order summary.
+
 ## Maintenance
 
 This directory is a source snapshot of the deployed Sites Worker. Changes here do not automatically deploy to Sites. Publish changes through the Sites project identified in `.openai/hosting.json`. Configure `OWNER_EMAIL` and `RATE_SECRET` as secret environment variables in Sites. Never commit their values.

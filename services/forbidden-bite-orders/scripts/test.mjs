@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 const sqlite=new DatabaseSync(':memory:');
 sqlite.exec(await readFile('drizzle/0000_initial.sql','utf8'));
+sqlite.exec(await readFile('drizzle/0001_community_polls.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return {first:async()=>sqlite.prepare(sql).get(...args),all:async()=>({results:sqlite.prepare(sql).all(...args)}),run:async()=>sqlite.prepare(sql).run(...args)}},all:async()=>({results:sqlite.prepare(sql).all()})}}};
 const source=await readFile('dist/server/index.js','utf8');
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
@@ -27,4 +28,10 @@ assert.equal((await call('/api/votes','POST',{clientId,dish:poll.options[1].name
 data=await (await call('/api/owner','GET',undefined,auth)).json();
 assert.equal(data.votes.length,1);assert.equal(data.notes[0].note,'Updated');
 assert.equal((await call('/api/votes','POST',{clientId,dish:'Unknown'})).status,400);
+const polls=await (await call('/api/polls')).json();assert.equal(polls.polls.length,4);
+assert.equal((await call('/api/polls/vote','POST',{clientId,pollId:'broth',choice:2})).status,200);
+assert.equal((await call('/api/polls/vote','POST',{clientId,pollId:'broth',choice:1})).status,200);
+assert.equal((await call('/api/polls/vote','POST',{clientId,pollId:'sauce',choice:99})).status,400);
+data=await (await call('/api/owner','GET',undefined,auth)).json();
+assert.equal(data.polls[0].options[1].votes,1);assert.equal(data.polls[0].options[2].votes,0);
 console.log('Worker order, privacy, CORS, idempotency and voting checks passed');

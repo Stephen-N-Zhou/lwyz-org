@@ -1,4 +1,14 @@
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const COMMUNITY_POLLS=[
+  {id:'broth',question:'Which hot pot broth would you choose?',options:['Ginger-scallion','Tomato and ginger','Mushroom','Mala chili','Seafood']},
+  {id:'sauce',question:'Which dipping sauce sounds best?',options:['Garlic and soy','Sesame and scallion','Black vinegar and ginger','Chili oil','Peanut and sesame']},
+  {id:'seasonal',question:'What should be on the next seasonal menu?',options:['Winter seafood feast','Golden dumpling basket','Roast duck tasting','Mushroom noodle special','Fruit and sesame desserts']},
+  {id:'table',question:'How would you celebrate at Forbidden Bite?',options:['Family hot pot','Chef’s tasting menu','Dim sum brunch','Celebration banquet','A quick noodle lunch']}
+];
+async function communityPolls(db){
+  const rows=await db.prepare('SELECT poll_id,choice,COUNT(*) AS votes FROM poll_votes GROUP BY poll_id,choice').all();
+  return COMMUNITY_POLLS.map(p=>({...p,options:p.options.map((label,index)=>({label,choice:index,votes:Number((rows.results||[]).find(r=>r.poll_id===p.id&&r.choice===index)?.votes||0)}))}));
+}
 const allowedOrigins=new Set(['https://www.lwyz.org','https://lwyz.org']);
 const responseHeaders={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'};
 function json(data,status=200,origin=''){
@@ -36,7 +46,9 @@ function validateOrder(data){
   const items=[];
   for(const item of data.items){
     if(!item||typeof item.name!=='string'||!item.name.trim()||item.name.length>220||!Number.isInteger(item.quantity)||item.quantity<1||item.quantity>20||typeof item.price!=='number'||!Number.isFinite(item.price)||item.price<0||item.price>1000)return null;
-    items.push({name:item.name.trim(),quantity:item.quantity,price:Math.round(item.price*100)/100});
+    const notes=typeof item.notes==='string'?item.notes.trim():'';
+    if(notes.length>700)return null;
+    items.push({name:item.name.trim(),quantity:item.quantity,price:Math.round(item.price*100)/100,...(notes?{notes}:{})});
   }
   const total=Math.round(items.reduce((sum,item)=>sum+item.price*item.quantity,0)*100)/100;
   if(total>20000)return null;
@@ -68,8 +80,23 @@ export default {async fetch(request,env){
         const orders=await env.DB.prepare('SELECT id,created_at,items,total,fulfillment FROM orders ORDER BY created_at DESC LIMIT 100').all();
         const votes=await pollResults(env.DB);
         const notes=await env.DB.prepare("SELECT dish,note,updated_at FROM votes WHERE note <> '' ORDER BY updated_at DESC LIMIT 100").all();
-        return json({orders:(orders.results||[]).map(row=>({...row,items:JSON.parse(row.items)})),votes,notes:notes.results||[]},200,origin);
+        return json({orders:(orders.results||[]).map(row=>({...row,items:JSON.parse(row.items)})),votes,notes:notes.results||[],polls:await communityPolls(env.DB)},200,origin);
       }catch{return json({error:'Dashboard temporarily unavailable'},503,origin)}
+    }
+    if(path==='/api/polls'&&request.method==='GET'){
+      try{return json({polls:await communityPolls(env.DB)},200,origin)}
+      catch{return json({error:'Polls temporarily unavailable'},503,origin)}
+    }
+    if(path==='/api/polls/vote'&&request.method==='POST'){
+      if(!allowed||!origin)return json({error:'Origin not allowed'},403,origin);
+      let data;try{data=await body(request)}catch{return json({error:'Invalid submission'},400,origin)}
+      const poll=COMMUNITY_POLLS.find(p=>p.id===data?.pollId);
+      if(!poll||!UUID.test(data?.clientId||'')||!Number.isInteger(data.choice)||data.choice<0||data.choice>=poll.options.length)return json({error:'Invalid vote'},400,origin);
+      try{
+        if(!await rateAllowed(request,env))return json({error:'Too many submissions. Try again later.'},429,origin);
+        await env.DB.prepare('INSERT INTO poll_votes (poll_id,client_id,choice,updated_at) VALUES (?,?,?,?) ON CONFLICT(poll_id,client_id) DO UPDATE SET choice=excluded.choice,updated_at=excluded.updated_at').bind(poll.id,data.clientId,data.choice,new Date().toISOString()).run();
+        return json({ok:true,polls:await communityPolls(env.DB)},200,origin);
+      }catch{return json({error:'Vote could not be saved. Please retry.'},503,origin)}
     }
     if(path==='/api/poll'&&request.method==='GET'){
       try{return json({options:CATALOG,votes:await pollResults(env.DB)},200,origin)}
