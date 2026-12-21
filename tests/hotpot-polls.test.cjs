@@ -47,11 +47,14 @@ test('community polls load and submit independent votes',async t=>{
   assert.equal(host.tagName,'SECTION');
   assert.ok(d.querySelector('.quick-jump[href="#community-polls"]'));
   await until(()=>host.querySelector('[role="status"]').textContent.includes('ready'));
-  const input=host.querySelectorAll('input')[1];input.checked=true;
+  assert.ok(host.querySelector('.poll-hero-art'));
+  assert.ok(host.querySelector('.poll-choice-art svg'));
+  const input=host.querySelectorAll('input')[1];input.checked=true;input.dispatchEvent(new w.Event('change'));
   host.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   await until(()=>!!posted);
   assert.equal(posted.pollId,'broth');assert.equal(posted.choice,1);
   await until(()=>host.querySelector('input[value="1"]').checked);
+  assert.ok(host.querySelector('.poll-burst')||w.matchMedia('(prefers-reduced-motion: reduce)').matches);
 });
 
 test('polls remain discoverable when offline and can retry',async t=>{
