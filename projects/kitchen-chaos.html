@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen Chaos • Food Fight</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff2d6;color:#321c26;font: bold 16px/1.35 "Trebuchet MS",sans-serif}body:before,body:after{content:"";display:block;height:32px;background:repeating-conic-gradient(#d93d34 0 25%,#fff6e2 0 50%) 0/32px 32px}
+main{max-width:1040px;margin:auto;padding:16px 20px 34px;min-height:calc(100vh - 64px)}
+header,.row,.stats,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:18px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font:italic 1000 clamp(30px,5vw,54px)/1 Georgia;color:#cf3127;letter-spacing:-2px;text-shadow:1px 2px white,2px 3px #321c26;transform:rotate(-2deg)}
+button,dialog,.board,.player{border:2px solid #321c26;border-radius:14px;box-shadow:0 4px #321c26}button{cursor:pointer;font:inherit;color:inherit;background:#fffaf0;padding:9px 15px;transition:transform .13s;touch-action:manipulation}
+button:enabled:hover{transform:translateY(-4px)}button:enabled:active{transform:translateY(3px);box-shadow:none}button:focus-visible{outline:4px solid #1675ff}button:disabled{cursor:default}
+.player{background:#fffbef;padding:11px 16px;width:50%;font-size:15px}.live{background:#ffe377}.bar{background:#dfd4be;height:9px;border-radius:8px;overflow:hidden;margin-top:7px}.bar div{height:100%;background:#148364;transition:width .4s}
+.board{margin:18px 0;background:radial-gradient(#ffffff12 1px,transparent 1px) 0/14px 14px,#116356;color:#fff9df;text-align:center;padding:14px;box-shadow:inset 0 0 0 5px #ffffff25,0 5px #321c26}
+small{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.stack{display:flex;align-items:center;justify-content:center;gap:8px;min-height:104px;flex-wrap:wrap}.chip{background:#fff3d3;border:2px solid #321c26;box-shadow:0 3px #321c26;border-radius:10px;padding:4px 10px;color:#321c26;animation:pop .25s ease-out}.chip span{display:block;font-size:30px}
+@keyframes pop{from{transform:scale(.5) rotate(-15deg)}}.big{font:bold 36px Georgia;color:#ffe17a}.board p{font-size:14px;min-height:22px}.board h2{font-size:20px;margin-bottom:4px}
+#hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:12px;margin-top:16px;justify-items:center}
+.card{width:100%;max-width:188px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#ff9c79;min-height:164px;line-height:1.15}
+.card strong{align-self:flex-start;font-size:14px;background:#fff8e4;border-radius:7px;padding:3px 7px}.card i{font:normal 47px/1.3 "Segoe UI Emoji",sans-serif;filter:drop-shadow(1px 3px #321c2630)}.card em{font: bold 12px/1.2 Arial;margin-top:auto}.card:disabled{filter:grayscale(.8);opacity:.63}.power{background:#a6dcd7}.bun{background:#ffdc53}.primary{background:#ffd54b}.hit{background:#ff9378}
+#actions{display:flex;gap:8px;flex-wrap:wrap}.foot{text-align:center;font-size:14px;margin-top:20px}.row{flex-wrap:wrap}
+dialog{background:#fff4d9;color:inherit;width:min(460px,94vw);padding:24px}dialog::backdrop{background:#241721af;backdrop-filter:blur(6px)}dialog p,dialog button{margin-top:14px}dialog button{display:block;width:100%}dialog h2{font: bold italic 30px Georgia;color:#bc3029}#veil::backdrop{background:#116356}
+@media(max-width:650px){main{padding:12px 10px}body:before,body:after{height:16px}header{gap:7px;margin-bottom:12px}button{font-size:14px;padding:8px}nav{gap:6px}.player{padding:9px;font-size:13px}.player .row{gap:3px}.board{margin:13px 0;padding:11px}.stack{min-height:82px}.board h2{font-size:17px}#hand{grid-template-columns:repeat(3,1fr);gap:9px}.card{font-size:13px;padding:5px;min-height:131px}.card i{font-size:32px}.card strong,.card em{font-size:11px}.big{font-size:26px}.chip{padding:3px 6px}.chip span{font-size:22px}}
+</style>
+<main>
+<header><h1>Kitchen Chaos</h1><nav><button onclick="showRules()">Rules</button><button onclick="menu()">New game</button></nav></header>
+<div id="stats" class="stats"></div>
+<section class="board" aria-live="polite"><small id="label"></small><div id="stack" class="stack"></div><h2 id="prompt"></h2><p id="log"></p></section>
+<div class="row"><h3 id="title"></h3><div id="actions"></div></div>
+<div id="hand"></div><p class="foot">Left Bun + Right Bun = Ultimate Burger. Hold both to win instantly.</p>
+</main>
+<dialog id="popup"></dialog><dialog id="veil"></dialog>
+<script>
+const el=id=>document.getElementById(id);
+const foods=[
+ ['Apple','🍎',10,6],['Donut Drop','🍩',15,4],['Banana Slam','🍌',20,5],
+ ['Pickle Punch','🥒',25,4],['Taco Tornado','🌮',30,5],['Pizza Punch','🍕',40,4],
+ ['Left Bun','🥯',50,1],['Right Bun','🥯',50,1],['Meatball Meteor','☄️',60,2],
+ ['Cheese Shield','🧀',0,4,'Cancel the stack'],['Reverse','🔄',0,3,'Send it back'],
+ ['Ketchup Boost','🍅',0,3,'Heal 20 HP'],['Skip','⏭️',0,3,'Draw 2 and go again']
+];
+let hands,hp,turn,deck,pile,discard,names,solo,over,timer,log,round;
+const total=()=>pile.reduce((sum,c)=>sum+foods[c][2],0);
+const drawCount=()=>Math.ceil(total()/30);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function deal(p,n){while(n--){if(!deck.length){deck=shuffle(discard);discard=[]}hands[p].push(deck.pop())}}
+function burger(h){return h.includes(6)&&h.includes(7)}
+function start(cpu){
+ clearTimeout(timer);el('popup').close();el('veil').close();solo=cpu;turn=0;round=1;over=false;
+ names=solo?['You','Chef Pepper']:['Chef 1','Chef 2'];hp=[250,250];pile=[];discard=[];
+ do{deck=shuffle(foods.flatMap((f,i)=>Array(f[3]).fill(i)));hands=[[],[]];deal(0,5);deal(1,5)}
+ while(hands.some(h=>burger(h)||!h.some(c=>foods[c][2])));
+ log='Five cards each. Last chef standing wins.';render()
+}
+function valid(c){return foods[c][2]?(!pile.length||foods[c][2]>foods[pile.at(-1)][2]):c<11?!!pile.length:!pile.length&&(c===12||hp[turn]<250)}
+function clearPile(){discard.push(...pile);pile=[]}
+function finish(w,reason){
+ over=true;render();popup('<h2>'+(solo?(w?'Chef Pepper wins!':'You win!'):names[w]+' wins!')+'</h2><p>'+reason+'</p><button class="primary" onclick="start(solo)">Play again</button><button onclick="menu()">Change players</button>')
+}
+function play(i){
+ if(over)return;
+ let p=turn,h=hands[p],other=1-p,next=other,c=h[i],who=names[p];
+ if(i===-1){
+  if(pile.length){
+   let d=total(),n=drawCount();hp[p]=Math.max(0,hp[p]-d);clearPile();
+   log=who+' took '+d+' damage.';if(!hp[p])return finish(other,log+' No HP left.');
+   deal(p,n);log+=' Drew '+n+'.';next=p
+  }else{deal(p,1);log=who+' drew a card and passed.'}
+ }else{
+  if(c===undefined||!valid(c))return;
+  h.splice(i,1);log=who+' played '+foods[c][0]+'.';
+  if(foods[c][2])pile.push(c);
+  else{discard.push(c);
+   if(c===9){clearPile();next=p}
+   if(c===11){hp[p]=Math.min(250,hp[p]+20);next=p}
+   if(c===12){deal(p,2);next=p}
+  }
+ }
+ if(h.length>10)return finish(other,who+' overloaded with '+h.length+' cards!');
+ if(!h.length)return finish(other,who+' ran out of cards.');
+ if(burger(h))return finish(p,'Ultimate Burger! '+who+' collected the Left Bun and Right Bun.');
+ turn=next;round++;
+ if(!solo&&p!==next){
+  el('hand').replaceChildren();el('actions').replaceChildren();
+  el('veil').innerHTML='<h2>Pass to '+names[next]+'</h2><p>'+log+'</p><button class="primary" onclick="el(\'veil\').close();render()">Show my cards</button>';el('veil').showModal()
+ }else render()
+}
+function bot(){
+ if(over||!solo||turn!==1)return;
+ if(el('popup').open){timer=setTimeout(bot,350);return}
+ let h=hands[1],options=h.filter(valid),pick;
+ if(h.length===1)return play(!pile.length&&h[0]===12?0:-1);
+ if(pile.length&&total()>=50)pick=options.find(c=>c===10)??options.find(c=>c===9);
+ pick??=options.find(c=>c===11)??options.find(c=>c===12&&h.length<7);
+ let attacks=options.filter(c=>foods[c][2]).sort((a,b)=>a-b);
+ pick??=attacks.find(c=>total()+foods[c][2]>=hp[0])??attacks.find(c=>c!==6&&c!==7)??attacks[0]??options.find(c=>c<12);
+ play(h.indexOf(pick))
+}
+function render(){
+ let wait=solo&&turn===1,h=hands[turn],busy=wait||over,d=total();
+ el('stats').innerHTML=names.map((n,i)=>'<div class="player '+(turn===i?'live':'')+'"><div class="row"><b>'+n+'</b><span>'+hands[i].length+'/10 cards</span><span>'+hp[i]+' HP</span></div><div class="bar"><div style="width:'+hp[i]/2.5+'%"></div></div></div>').join('');
+ el('label').textContent='Move '+round+'  •  '+(over?'Game over':wait?'Chef Pepper is thinking…':solo?'Your turn':names[turn]+' to play');
+ el('stack').innerHTML=pile.length?pile.map(c=>'<div class="chip"><span>'+foods[c][1]+'</span>'+foods[c][2]+'</div>').join(' + ')+'<div class="big"> = '+d+'</div>':'<div class="big">🍽️ Food fight!</div>';
+ el('prompt').textContent=over?'Kitchen closed':wait?(d?d+' damage heading for Chef Pepper':'Chef Pepper is choosing a card'):d?(h.some(valid)?'Beat '+foods[pile.at(-1)][2]+', block, reverse or take the hit.':'No counter available. Take the hit to draw cards.'):'Pick a food to start a stack.';
+ el('log').textContent=log;el('title').textContent=solo?'Your hand':names[turn]+'’s hand';
+ el('actions').innerHTML=busy?'':'<button onclick="play(-1)" class="'+(d?'hit':'primary')+'">'+(d?'Take '+d+' HP • Draw '+drawCount():'Draw 1 & pass')+'</button>';
+ el('hand').innerHTML=hands[solo?0:turn].map((c,i)=>{
+ let [name,icon,damage,,effect]=foods[c],disabled=busy||!valid(c);
+ return '<button class="card '+(!damage?'power':damage===50?'bun':'')+'" '+(disabled?'disabled':'')+' onclick="play('+i+')"><strong>'+(damage?'+'+damage:'SPECIAL')+'</strong><i>'+icon+'</i>'+name+'<em>'+(effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
+ }).join('');
+ if(!busy&&h.length===1)el('prompt').textContent='Last card! Empty hands lose. Draw or take the hit.';
+ if(wait&&!over)timer=setTimeout(bot,1450)
+}
+function popup(html){el('popup').innerHTML=html;if(!el('popup').open)el('popup').showModal()}
+function menu(){popup('<h2>Choose your rival</h2><p>Starting a new match replaces this one.</p><button class="primary" onclick="start(true)">Play Chef Pepper</button><button onclick="start(false)">Two players • Pass and play</button><button onclick="el(\'popup\').close()">Back</button>')}
+function showRules(){popup(`<h2>How to play</h2>
+<p>Start with 250 HP and five cards. Play a food or draw one and pass.</p>
+<p>Counter an attack with a stronger food. Apple 10 → Banana 20 → Pizza 40 puts 70 damage on the next chef.</p>
+<p>Reverse sends the whole stack back. Cheese Shield clears it. Or take the damage and draw one card per 30 damage, rounded up. A 70 hit costs 70 HP and draws three cards. After blocking or taking damage, you start the next stack.</p>
+<p>On an empty table, Ketchup heals up to 20 HP. Skip makes your rival miss a turn while you draw two. Play again after either.</p>
+<p>Lose at zero HP, zero cards or over ten cards. Those losses take priority over collecting both buns for an instant win. A single bun attacks for 50. Discards reshuffle when the deck runs out.</p>
+<button class="primary" onclick="el('popup').close()">Got it</button>`)}
+el('veil').oncancel=e=>e.preventDefault();
+start(true)
+</script></html>
