@@ -62,6 +62,9 @@
       const theme=themes[poll.id]||themes.table;
       const card=el('article','poll-card'),heading=el('h3','',poll.question),form=el('form'),fieldset=el('fieldset');
       card.dataset.pollId=poll.id;card.style.setProperty('--poll-accent',theme.colors[0]);
+      const cardHead=el('header','poll-card-heading'),headCopy=el('div','poll-heading-copy');
+      const cover=el('img','poll-board-photo');cover.src='/assets/forbidden_bite/poll-photos/'+poll.id+'-5.webp';cover.alt='';cover.loading='lazy';cover.decoding='async';
+      cover.addEventListener('error',()=>cover.remove(),{once:true});
       const kicker=el('div','poll-kicker');kicker.append(el('span','poll-symbol',theme.symbol),el('span','',theme.label),el('span','poll-number','0'+(index+1)));
       const legend=el('legend','poll-legend','Pick your favorite');fieldset.append(legend);
       const options=el('div','poll-options');fieldset.append(options);
@@ -71,7 +74,9 @@
         input.checked=(drafts[poll.id]??saved[poll.id])===option.choice;input.required=true;
         const face=el('span','poll-choice-face'),picture=el('span','poll-choice-art');
         const n=option.choice%theme.colors.length;
-        picture.innerHTML=art(theme.foods[n],theme.colors[n]);
+        const photo=el('img','poll-food-photo');photo.alt='';photo.loading='lazy';photo.decoding='async';
+        photo.src='/assets/forbidden_bite/poll-photos/'+poll.id+'-'+n+'.webp';
+        photo.addEventListener('error',()=>{picture.innerHTML=art(theme.foods[n],theme.colors[n])},{once:true});picture.append(photo);
         const name=el('span','poll-choice-name',option.label);
         face.append(picture,name,el('span','poll-choice-check','✓'));label.append(input,face);options.append(label);
         input.addEventListener('change',()=>{drafts[poll.id]=option.choice});
@@ -79,7 +84,7 @@
       const button=el('button','poll-submit');button.type='submit';button.textContent=saved[poll.id]!==undefined?'Update vote':'Cast my vote';
       const message=el('p','poll-status');message.setAttribute('role','status');
       if(saved[poll.id]!==undefined)message.textContent='✓ Vote saved. Change your pick anytime.';
-      form.append(fieldset,button,message);card.append(kicker,heading,form);
+      form.append(fieldset,button,message);headCopy.append(kicker,heading);cardHead.append(headCopy,cover);card.append(cardHead,form);
       const results=el('details','poll-results'),summary=el('summary','',connected?'Live results · '+total+' vote'+(total===1?'':'s'):'Results available when connected');
       results.append(summary);
       for(const option of poll.options){

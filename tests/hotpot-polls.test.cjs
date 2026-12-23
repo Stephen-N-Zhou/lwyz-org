@@ -48,7 +48,7 @@ test('community polls load and submit independent votes',async t=>{
   assert.ok(d.querySelector('.quick-jump[href="#community-polls"]'));
   await until(()=>host.querySelector('[role="status"]').textContent.includes('ready'));
   assert.ok(host.querySelector('.poll-hero-art'));
-  assert.ok(host.querySelector('.poll-choice-art svg'));
+  assert.ok(host.querySelector('.poll-choice-art img'));
   const input=host.querySelectorAll('input')[1];input.checked=true;input.dispatchEvent(new w.Event('change'));
   host.querySelector('form').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   await until(()=>!!posted);

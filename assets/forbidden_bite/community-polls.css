@@ -86,3 +86,11 @@
 @media(max-width:420px){.poll-hero{gap:.3rem;padding:.8rem}.poll-hero-art{width:67px}.poll-choice-art{width:34px}.poll-choice-face{min-height:47px}.poll-choice-name{font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.poll-choice-face{transition:none}.poll-burst{display:none}}
 .community-polls{scroll-margin-top:145px}
+.poll-card-heading{display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin-bottom:.6rem}
+.poll-heading-copy{min-width:0}
+.poll-board-photo{display:block;width:clamp(62px,9vw,105px);aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid #c6a55f;box-shadow:0 3px 7px #62432128;flex-shrink:0}
+.poll-choice-art{overflow:hidden;border-radius:7px;aspect-ratio:1;width:clamp(42px,5.5vw,68px);border:1px solid #bdad87;background:#eadbb8}
+.poll-food-photo{width:100%;height:100%;display:block;object-fit:cover}
+.poll-choice-face{padding:.25rem;gap:.4rem;min-height:52px}
+.poll-choice-face .poll-choice-art svg{width:100%;height:100%}
+@media(max-width:420px){.poll-choice-art{width:42px}.poll-board-photo{width:62px}.poll-choice-face{gap:.25rem}}

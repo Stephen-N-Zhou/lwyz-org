@@ -10,7 +10,7 @@ function setup(){
   const dom=new JSDOM(read('projects/restaurant.html'),{url:'https://www.lwyz.org/projects/restaurant.html',runScripts:'outside-only'});
   const w=dom.window;w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
   w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
-  w.eval(script);return {dom,w,d:w.document};
+  w.eval(read('assets/forbidden_bite/restaurant-secrets.js'));w.eval(script);return {dom,w,d:w.document};
 }
 test('polls and 30 achievements stay collapsed until selected',t=>{
   const {dom,d}=setup();t.after(()=>dom.window.close());

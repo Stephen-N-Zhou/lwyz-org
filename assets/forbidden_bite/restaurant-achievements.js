@@ -48,12 +48,8 @@
     ['Grand Banquet','Share a summary totaling $150 or more.','💎',s=>s.maxTotal>=150],
     ['Forbidden Bite Champion','Share 30 order summaries.','🏮',s=>s.orders>=30]
   ];
-  // Surprise recipes are evaluated only after a successful order summary.
-  const surprises=[
-    {title:'The Jade Lantern',art:'🏮',matches:n=>['forbidden popcorn chicken','smashed cucumbers','pork chive dumplings'].every(x=>n.some(y=>y.includes(x)))},
-    {title:'Moonlit Table',art:'🌙',matches:n=>n.some(x=>/noodle|udon/.test(x))&&n.some(x=>/tea|matcha/.test(x))&&n.some(x=>/pudding|ice cream|sweet sin/.test(x))},
-    {title:'Pearl Dragon Feast',art:'🐉',matches:n=>n.some(x=>/lobster|crab/.test(x))&&n.some(x=>/shrimp|prawns|seafood/.test(x))&&n.some(x=>/greens|bok choy/.test(x))}
-  ];
+  // The archive and order checker share the same discovery definitions.
+  const surprises=window.ForbiddenBiteSecrets||[];
   const empty=()=>({orders:0,dishes:{},maxKinds:0,maxTotal:0,unlocked:{},surprises:{},receipts:[]});
   let state=empty();
   try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')state={...state,...saved}}catch{}
