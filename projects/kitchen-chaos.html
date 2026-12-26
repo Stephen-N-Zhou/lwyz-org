@@ -197,9 +197,60 @@ nav{padding:12px 10px;gap:5px}nav button,.pill{height:39px;font-size:16px;paddin
 @media(max-width:980px){.backs i{height:18px;width:12px;margin-left:-5px}}
 @media(max-width:370px){.backs{display:none}}
 @media(prefers-reduced-motion:no-preference){.fresh{animation:revealCard .3s ease-out}@keyframes revealCard{from{transform:rotateY(90deg) translateY(-20px)}to{transform:none}}}
+.foodpic{width:1.3em;height:1.3em;display:inline-block;vertical-align:middle;filter:drop-shadow(0 3px #21133024)}
+#market i .foodpic{width:100%;height:100%}
+#hand .card i{line-height:1}
+.sample{display:grid;justify-items:center;align-content:center;width:84px;min-height:102px;flex-shrink:0;background:#ff9878;border:2px solid var(--ink);border-radius:11px;box-shadow:0 3px var(--ink);padding:4px;font:14px/1 Lilita;text-align:center}
+.sample.power{background:#91efda}.sample.bun{background:#ffe05f}.sample strong{font:14px Lilita}.sample .foodpic{width:46px;height:46px}
+.booktabs,.comic,.entry{display:flex;align-items:center;justify-content:center;gap:10px}
+.booktabs{gap:5px;margin:10px 0}.booktabs button{font-size:16px;padding:10px 4px;margin:0}
+.pages{overflow:auto;max-height:54svh;padding:2px 5px 10px;scrollbar-width:thin}
+.entry,.lessonbox{margin-top:10px;text-align:left;font-size:15px;padding:12px 5px;border-top:2px dashed #c79776}
+.comic{font:20px Lilita;margin:12px 0 16px}.comic b{font-weight:400}.mystery{background:#d64337;color:white;border:2px solid var(--ink);border-radius:10px;padding:20px 13px;font-size:36px}
+.preview{background:#fff1c5;border-radius:12px;padding:16px 4px}
+.preview .sample{transform:rotate(-5deg);animation:pop .32s}
+#hand .card.dim{opacity:.72;filter:saturate(.42)}
+#hand .card.peek{opacity:.93}
+#guidebar{display:flex;align-items:center;gap:8px}
+#guidebar button{padding:6px 12px;font-size:17px;height:42px}
+#coach{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;background:#fff9df;padding:6px 12px;text-align:left;max-width:640px;font-size:15px}
+#coach svg{width:60px;height:55px;flex-shrink:0}
+#coach b{display:block;font:19px Lilita;color:#9f261b}
+#coach span{display:block}
+#match #log{line-height:1.2}
+#match #amount{font-size:28px}
+#match #arena{margin-top:14px}
+@media(max-width:650px){
+ #guidebar{gap:5px}#guidebar button{padding:6px 8px;font-size:15px;height:39px}
+ #coach{font-size:13px;line-height:1.2;padding:6px 8px;gap:6px;margin-bottom:12px}#coach b{font-size:16px}#coach svg{width:47px;height:46px}
+ #match #amount{font-size:19px}
+ #match #arena{padding:9px 6px;margin:12px 0 8px}
+ #match #moves{min-height:45px}
+ #match #hand .card{min-height:119px}
+ .comic{gap:6px;font-size:17px}.entry{font-size:14px}
+ .sample{width:76px}.pages{max-height:51svh}
+}
+@media(max-width:355px){#guidebar .icon{display:none}nav .row{gap:4px}}
+@media(min-width:836px) and (max-height:900px){
+ nav{padding:10px 4vw}
+ #coach{padding:3px 10px;margin-bottom:9px}
+ #coach svg{height:42px;width:47px}
+ .player{padding:6px 14px}
+ #match #arena{padding:7px 8px;margin-bottom:8px}
+ #match #stack{min-height:58px;padding:4px 0}
+ #match .chip{font-size:17px;padding:4px 9px}
+ #match .chip i{font-size:26px}
+ #market{margin:11px 0 4px}
+ #market button{padding:6px 10px}
+ #market i{height:44px}
+ #moves{min-height:47px}
+ #hand .card{min-height:155px;padding:6px;gap:3px;font-size:19px}
+ #hand .card i{font-size:38px}
+ #hint{margin-top:13px}
+}
 </style>
 <div id="sky"></div><div class="floor" id="floor"></div>
-<nav><button id="left"></button><div class="row"><button id="wallet" class="yellow" onclick="shop()"></button><button id="sound" onclick="mute()"></button></div></nav>
+<nav><div id="guidebar"><button id="left"></button><button class="mint" id="book" onclick="book(1)">13 cards</button></div><div class="row"><button id="wallet" class="yellow" onclick="shop()"></button><button id="sound" onclick="mute()"></button></div></nav>
 <main id="home">
 <section><div class="logo"><h1>KITCHEN<span>CHAOS</span></h1></div>
 <div class="menu"><button class="yellow big" onclick="choose()">▶ Play solo</button>
@@ -207,6 +258,7 @@ nav{padding:12px 10px;gap:5px}nav button,.pill{height:39px;font-size:16px;paddin
 <div class="row"><button class="mint" onclick="lesson()">Tutorial</button><button class="pink" onclick="shop()">Chef shop</button></div></div></section>
 <div id="art"></div></main>
 <main id="match" hidden>
+<div id="coach" class="box" hidden></div>
 <div class="row" id="stats"></div>
 <div id="arena" class="box" aria-live="polite"><small id="label"></small><div id="stack"></div><h2 id="prompt"></h2><p id="log"></p></div>
 <div id="market"><button id="blind" class="yellow" onclick="pickCard(false)"></button><button id="openCard" class="mint" onclick="pickCard(true)"></button></div>
@@ -271,7 +323,7 @@ const art=`<svg viewBox="0 0 480 440" aria-hidden="true" xmlns="http://www.w3.or
 </g></g></svg>`;
 
 const $=el, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let audio,save={levels:[0,0,0],tool:-1,coins:0,owned:[0],skin:0,sound:true,wins:0},active=false,easy=true,lessonStep=0,busy=false,epoch=0;
+let audio,save={levels:[0,0,0],tool:-1,coins:0,owned:[0],skin:0,sound:true,wins:0},active=false,easy=true,practiceMode=false,busy=false,epoch=0;
 try{Object.assign(save,JSON.parse(localStorage.getItem('kc-v2')||'{}'))}catch{}
 function persist(){try{localStorage.setItem('kc-v2',JSON.stringify(save))}catch{}}
 function tone(notes){
@@ -301,17 +353,79 @@ function clearTutorialLink(){
 }
 function home(){
  clearTutorialLink();
- epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=false;lessonStep=0;busy=false;
+ epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=false;practiceMode=false;busy=false;
  $('match').hidden=true;$('home').hidden=$('floor').hidden=false;nav()
 }
-function pause(){if(over)return home();modal('Time out',btn('Resume','closeBox()','yellow')+btn('Rules','rules()')+btn('Quit to home','home()'))}
-function rules(){modal('Six-card showdown',`<p>Start with five cards and 250 HP. Draw the visible card or take a mystery card. Play one of your six and keep five.</p>
-<p>Beat the last food with a higher number. Apple 10 + Banana 20 + Pizza 40 puts 70 damage on the next chef.</p>
-<p>Reverse sends the stack back. Cheese blocks it and grants a new turn. Take the hit to clear the stack and attack with the same six cards.</p>
-<p>On a clear table, Ketchup heals 20 and Skip gives another turn. If you have no legal opening, discard one card and pass.</p>
-<p>Win at zero rival HP or draw both buns. The face-up card stays until taken. Discards return when the deck runs out.</p>
-<p>Solo wins pay 30 coins, losses 5. Earn 2 per counter or block and 3 per hit landed, up to 20 extra per match. Two players earn 10 together. Finish to bank your coins.</p>`+btn('Got it','closeBox()','yellow'))}
-function choose(){modal('Pick a rival','<p>Draw your sixth card, then outplay your rival. '+(save.tool<0?'':'Equipped for this match: '+tools[save.tool]+'.')+'</p>'+btn('Tutorial','lesson()','mint')+btn('Easy • Rookie Red','start(true,true)','yellow')+btn('Classic • Chef Pepper','start(true,false)')+btn('Back','closeBox()'))}
+function pause(){if(over)return home();modal('Time out',btn('Resume','closeBox()','yellow')+btn('How to play','rules()')+(practiceMode?btn('Restart practice','lesson()'):btn(save.fast?'Move previews • Off':'Move previews • On','toggleFast()'))+btn('Quit to home','home()'))}
+function toggleFast(){save.fast=!save.fast;persist();pause()}
+// Original food illustrations, shared by the hand, table and card book.
+const pictures=[
+'<path fill="#fa4639" d="M40 23C9 4 0 42 22 67Q28 75 40 70Q55 78 66 56C82 24 60 10 40 23Z"/><path d="M40 25L35 9"/><path fill="#8add56" d="M40 20Q41 2 61 7Q57 21 40 20Z"/><path stroke="white" d="M20 36Q22 29 28 29"/>',
+'<circle fill="#f09a42" cx="40" cy="42" r="33"/><path fill="#ff89bf" d="M9 44Q3 13 37 8Q67 4 73 37Q72 52 62 48Q60 60 49 53Q43 66 32 54Q19 61 18 48Q10 54 9 44Z"/><ellipse fill="#733940" cx="40" cy="34" rx="13" ry="10"/><path stroke="white" d="M17 31l6-4m10-10 4 2m19 5 4 4M25 43l4 2m30-5 6-1"/>',
+'<path fill="#ffe035" d="M8 54Q53 54 55 15L53 8L63 6L65 17Q82 47 46 67Q23 76 8 61Z"/><path fill="none" stroke="#eb951f" d="M23 62Q57 61 64 32"/><path fill="#fff3af" d="M55 14l9-2 2 7-10 2Z"/>',
+'<path fill="#86d445" d="M12 49Q41 47 45 19Q51 0 66 13Q79 27 62 51Q45 75 16 70Q2 66 12 49Z"/><path stroke="#458730" d="M23 62l3-1m27-13 2-2m1-21 1-3m6 11 1-2"/>',
+'<path fill="#ff9845" d="M6 59Q5 22 40 22Q73 22 74 59Z"/><path fill="#65cf5d" d="M8 45Q0 30 15 29Q13 18 25 21Q32 6 42 19Q54 7 60 24Q74 21 72 39Z"/><path fill="#fe6343" d="M16 35l5-11 11 5-4 11Zm30-9 12-3 3 12-12 3Z"/><path fill="#ffd146" d="M7 61Q7 34 38 32Q68 29 72 61Q40 70 7 61Z"/><path stroke="#e68e36" d="M19 54l2-2m11-6 2-1m19 10 2 1"/>',
+'<path fill="#ffda45" d="M10 22L65 11L42 74L31 54Q25 65 22 46Z"/><path fill="#ef963e" d="M7 26Q1 14 16 11Q53 1 68 12Q76 23 63 24Q32 20 14 30Z"/><g fill="#f04e41"><circle cx="30" cy="36" r="7"/><circle cx="50" cy="31" r="5"/><circle cx="41" cy="53" r="6"/></g>',
+...['M67 11V69H22Q8 67 8 55Q8 46 14 42Q10 10 44 11Z','M13 11V69H58Q72 67 72 55Q72 46 66 42Q70 10 36 11Z'].map((d,i)=>'<path fill="#ffbb57" d="'+d+'"/><g transform="'+(i?'translate(80 0) scale(-1 1)':'')+'"><path fill="#7dcc40" d="M13 39H67V50H15Q6 48 13 39Z"/><path fill="#a5563b" d="M67 50H15Q8 55 15 60H67Z"/><path stroke="#fff7de" d="M28 27l3-3m12 6 2-3m11-6 2 1"/></g>'),
+'<path fill="#ff7e28" d="M9 41L32 8L33 22L72 5L60 37L73 32L48 67Z"/><circle fill="#ba5032" cx="31" cy="49" r="24"/><path stroke="#ff9e62" d="M18 39l4-4m19 13 3-1m-18 9 2 3"/>',
+'<path fill="#ffd32d" d="M40 6Q55 18 71 17Q73 58 40 74Q8 58 9 17Q26 18 40 6Z"/><path fill="#ffb019" d="M40 16L61 24Q60 50 40 63Q21 50 19 24Z"/><g fill="#ffdc50" stroke="#cb7021"><circle cx="34" cy="30" r="5"/><circle cx="46" cy="43" r="7"/></g>',
+'<path fill="#79e2fa" d="M7 36Q19 10 48 16L47 5L73 26L47 44V33Q25 27 7 36Z"/><path fill="#ff8460" d="M73 44Q61 70 32 64V75L7 54L32 36V47Q55 53 73 44Z"/>',
+'<path fill="white" d="M30 23L33 6H47L50 23Z"/><path fill="#ff5136" d="M26 21H54L61 36V68Q40 76 19 68V36Z"/><path fill="#fffce3" d="M20 37H60V62H20Z"/><path stroke="#ef4637" stroke-width="6" d="M40 43V56M33 49H47"/>',
+'<circle fill="#ffcf40" cx="40" cy="40" r="32"/><path fill="white" d="M22 23L48 40L22 57Z"/><path stroke-width="8" d="M55 25V55"/>'
+];
+function pic(c){return '<svg class="foodpic" viewBox="0 0 80 80" aria-hidden="true" stroke="#311d35" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">'+pictures[c]+'</svg>'}
+const facts=[
+'Start small and save your strong cards. Without Hot Sauce, Apple can only start an attack.',
+'Beats Apple. A 10-point Apple and a 15-point Donut put 25 damage on your rival.',
+'Beats Apple or Donut. Save it for a small attack.',
+'Beats Banana by 5. Your rival has to beat 25 next.',
+'Beats Pickle Punch. A 25 and a 30 put 55 damage at stake.',
+'Beats Taco Tornado. Save this for a big counter or lead with it.',
+'Play for 50 or hold it. Draw Right Bun while holding Left Bun to win instantly.',
+'Play for 50 or hold it. Draw Left Bun while holding Right Bun to win instantly.',
+'The strongest food without upgrades. A shield or reverse can still stop it.',
+'Erase all incoming damage. Draw again and start your own attack.',
+'Send the entire attack back, unchanged. Your rival can still counter, block or reverse.',
+'Heal up to 20 HP when the table is clear and you are hurt. Then draw again.',
+'Use on a clear table. Your rival misses a turn and you draw again.'
+];
+function tile(c){return '<div class="sample '+(c>8?'power':c===6||c===7?'bun':'')+'"><strong>'+(foods[c][2]?'+'+foods[c][2]:'Special')+'</strong>'+pic(c)+foods[c][0]+'</div>'}
+function book(tab=0){
+ let tabs=['How to play','13 cards','Coins'].map((t,i)=>btn(t,'book('+i+')',i===tab?'yellow':'')).join('');
+ let pages=[
+ '<div class="lessonbox"><h3>1. Draw one card</h3><div class="comic"><b class="mystery">?</b> or '+tile(5)+'<b>→ 6 cards</b></div>Take the face-up card or risk a mystery draw. Play one of your six and keep five.</div>'+
+ '<div class="lessonbox"><h3>2. Beat the last card</h3><div class="comic">'+tile(0)+' + '+tile(2)+' = <b>30</b></div>Red throws 10. Play 20 and Red faces 30. Red only needs to beat the last card, 20. Damage lands when someone takes the hit.</div>'+
+ '<div class="lessonbox"><h3>3. Choose your defense</h3><div class="comic">'+tile(9)+' or '+tile(10)+'</div>Cheese cancels the attack. Reverse sends it back. Or take the damage and start your own attack with the same hand.</div>'+
+ '<div class="lessonbox"><h3>4. Win the fight</h3><div class="comic">'+tile(6)+' + '+tile(7)+'</div>Get your rival to zero HP or hold both buns. Normal matches start at 250 HP each. If no card can open a clear table, discard one and pass.</div>',
+ foods.map((f,i)=>'<div class="entry">'+tile(i)+'<div>'+facts[i]+'</div></div>').join(''),
+ '<p>Finish the practice fight for 30 coins once. Play solo for 30 per win or 5 per loss. Two players share 10 coins per match.</p><p>Solo counters and blocks earn 2 each. Hits earn 3. Bank up to 20 extra coins when the match ends.</p><p>Shop for skins or equip one solo power. Use it once after drawing. Hot Sauce boosts attacks, Lunchbox heals, and Pan Lid blocks.</p>'
+ ];
+ modal('Card book','<div class="booktabs">'+tabs+'</div><div class="pages">'+pages[tab]+'</div>'+btn(active?'Back to match':'Close','closeBox()','mint'));
+ $('popup').scrollTop=0
+}
+function rules(){book()}
+function inspect(i){
+ if(!human())return;
+ let h=hands[turn],c=h[i],d=total(),n=i<0?0:strength(c),draw=phase==='draw',toss=!d&&!h.some(valid);
+ let title=i<0?'Take the hit?':foods[c][0],message='',action='',visual=i<0?'':tile(c);
+ if(i<0){
+  message=hp[turn]<=d?'This ends the match. Check your other cards first.':'Lose '+d+' HP. The table clears and you attack now, without drawing again.';
+  visual='<b>'+hp[turn]+' HP − '+d+' = '+Math.max(0,hp[turn]-d)+' HP</b>';
+  action='Take '+d+' damage'
+ }else if(draw)message='First draw a sixth card. '+facts[c];
+ else if(toss){message='No card can start an attack. Discard this one and pass.';action='Discard'}
+ else if(!valid(c)){
+  message=n?'Too low! The last attack is '+lastValue()+'. You need more than '+lastValue()+' to add to it.':c<11?'Save this for an incoming attack.':d?'Clear the attack first. '+facts[c]:'You already have full health.'
+ }else if(n){
+  visual+=(d?' + <b>'+d+'</b>':'')+' → <b>'+(d+n)+' damage</b>';
+  message=names[1-turn]+' must beat '+n+', block, reverse or take '+(d+n)+' damage.'+([6,7].includes(c)?' Playing this bun gives up your chance to pair it for now.':'');
+  action='Throw '+foods[c][0]
+ }else{
+  message=c===9?'Cancel all '+d+' damage. Draw again and attack first.':c===10?'Send '+d+' damage back. Your rival still has a chance to respond.':facts[c];action='Play '+foods[c][0]
+ }
+ modal(title,'<div class="comic preview">'+visual+'</div><p>'+message+'</p>'+(action?btn(action,'closeBox();launch('+i+')','yellow'):'')+btn(action?'Choose another move':'Back to hand','closeBox()'))
+}
+function choose(){modal('Pick a rival','<p>Reduce your rival to zero HP or collect both buns. '+(save.tool<0?'':'Equipped for this match: '+tools[save.tool]+'.')+'</p>'+btn('Tutorial','lesson()','mint')+btn('Easy • Rookie Red','start(true,true)','yellow')+btn('Classic • Chef Pepper','start(true,false)')+btn('Back','closeBox()'))}
 const skins=['Cherry Red','Berry Blast','Lime Zest','Midnight Gold'],prices=[0,30,60,100];
 function shop(skinsTab=false){
  const back=btn(active&&over?'Home':'Back',active&&over?'home()':'closeBox()','yellow');
@@ -338,7 +452,7 @@ function buy(i){
 }
 function start(cpu,rookie=true,practice=false){
  if(!practice)clearTutorialLink();
- epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=true;busy=false;easy=rookie;lessonStep=practice?1:0;
+ epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=true;busy=false;easy=rookie;practiceMode=practice;
  $('match').hidden=false;$('home').hidden=$('floor').hidden=true;nav();
  solo=cpu;turn=0;round=1;over=false;
  names=solo?['You',easy?'Rookie Red':'Chef Pepper']:['Chef 1','Chef 2'];hp=[250,250];pile=[];discard=[];
@@ -351,13 +465,14 @@ function start(cpu,rookie=true,practice=false){
  phase='draw';earned=boost=lastBoost=bonusDamage=0;used=fresh=false;
  tool=solo&&!practice?save.tool:-1;level=tool<0?0:save.levels[tool];
  if(practice){
- hands=[[4,5,9,6,1],[2,8,4,1,3]];
+ names[1]='Red';hp=[100,70];pile=[0];hands=[[2,9,1,10,11],[0,3,1,2,4]];
  deck=foods.flatMap((f,i)=>Array(f[3]).fill(i));
- for(const c of hands.flat())deck.splice(deck.indexOf(c),1);
- for(const c of [3,1,4,2,0]){deck.splice(deck.indexOf(c),1);deck.push(c)}
+ for(const c of [...hands.flat(),...pile])deck.splice(deck.indexOf(c),1);
+ deck=shuffle(deck);
+ for(const c of [3,0,4,5]){deck.splice(deck.indexOf(c),1);deck.push(c)}
  }
  face=deck.pop();
- log=practice?'Every food adds its number to the attack.':'Collect both buns for an instant win!';
+ log=practice?'Red threw an Apple! Draw one card to respond.':'Collect both buns for an instant win!';
  render();dealIn();tone([392,523,659]);scrollTo(0,0)
 }
 function lesson(){
@@ -365,11 +480,20 @@ function lesson(){
  start(true,true,true)
 }
 function finish(w,reason){
+ if(practiceMode){
+  over=true;clearTimeout(timer);render();
+  let bonus=!save.trained;
+  if(bonus){save.trained=true;save.coins+=30;persist();nav()}
+  tone(w?[392,330,262]:[523,659,784,1046]);
+  return modal(w?'Red wins this one!':'You beat Red!','<div class="trophy">'+art+'</div><p>'+reason+'</p>'+(bonus?'<h3>+30 coins for your first practice fight!</h3>':'')+'<p>A full match starts with 250 HP each. Your coins can unlock a power in the shop.</p>'+btn('Play a full match','start(true,true)','yellow')+btn('Rematch Red','lesson()','mint')+btn('Chef shop','shop()')+btn('Home','home()'))
+ }
+
  over=true;clearTimeout(timer);let coins=solo?(w?5:30)+earned:10;save.coins+=coins;if(solo&&!w)save.wins++;persist();nav();render();
  tone(solo&&w?[400,305,220]:[523,659,784,1046]);
  modal(solo?(w?'Nice try!':'Victory!'):names[w]+' wins!','<div class="trophy">'+art+'</div><p>'+reason+'</p><h3>+'+coins+' coins</h3>'+(earned?'<p>Includes '+earned+' coins for skill plays.</p>':'')+btn('Play again','start(solo,easy)','yellow')+btn('Chef shop','shop()')+btn('Home','home()'))
 }
-function valid(c){return foods[c][2]?(!pile.length||strength(c)>lastValue()):c<11?!!pile.length:!pile.length&&(c===12||hp[turn]<250)}
+function maxHP(p){return practiceMode?(p?70:100):250}
+function valid(c){return foods[c][2]?(!pile.length||strength(c)>lastValue()):c<11?!!pile.length:!pile.length&&(c===12||hp[turn]<maxHP(turn))}
 function clearPile(){discard.push(...pile);pile=[];bonusDamage=lastBoost=0}
 
 function dealIn(){
@@ -378,8 +502,9 @@ function dealIn(){
 }
 function human(){return active&&!over&&!busy&&!(solo&&turn)&&!$('curtain').open&&!$('popup').open}
 function award(n){
- if(!solo||lessonStep||earned>=20)return;
+ if(!solo||practiceMode||earned>=20)return;
  let delta=Math.min(n,20-earned);earned+=delta;
+ if(reduced)return;
  let [x,y]=center($('bank')),e=effect('points',{left:x-35+'px',top:y+'px',fontSize:'25px'},[{translate:'0 0'},{translate:'0 -64px',opacity:0}],950);
  if(e)e.textContent='+'+delta+' coins'
 }
@@ -398,14 +523,14 @@ function useTool(){
  used=true;tone([523,784,988]);render();sparks(...center($('power')))
 }
 async function pickCard(open,computer=false){
- if(phase!=='draw'||busy||over||!active||(!computer&&!human())||(!computer&&lessonStep&&open!==(lessonStep===1)))return;
+ if(phase!=='draw'||busy||over||!active||(!computer&&!human()))return;
  busy=true;let id=epoch,p=turn,h=hands[p],source=$(open?'openCard':'blind');
  if(!deck.length){deck=shuffle(discard);discard=[]}
  let c=open?face:deck.at(-1);
  if(!reduced){
  let [x,y]=center(source),[a,b]=center(computer?$('stats').children[1]:$('hand').lastElementChild);
  let f=effect('fly chip',{top:'0',left:'0'},[{transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%) rotate(-12deg)'},{transform:'translate('+(x+a)/2+'px,'+((y+b)/2-50)+'px) translate(-50%,-50%) rotateY(90deg) scale(1.5)'},{transform:'translate('+a+'px,'+b+'px) translate(-50%,-50%)'}],380);
- f.innerHTML=computer&&!open?'?':'<i>'+foods[c][1]+'</i>';tone([370,554]);await new Promise(r=>setTimeout(r,380));if(id!==epoch)return
+ f.innerHTML=computer&&!open?'?':'<i>'+pic(c)+'</i>';tone([370,554]);await new Promise(r=>setTimeout(r,380));if(id!==epoch)return
  }
  busy=false;h.push(c);if(open)face=deck.pop();else deck.pop();
  phase='play';fresh=true;
@@ -414,9 +539,11 @@ async function pickCard(open,computer=false){
  render()
 }
 function act(i){
- if(!human()||phase!=='play')return;
+ if(!human())return;
+ if(practiceMode||!save.fast||phase==='draw'||(i>=0&&!valid(hands[turn][i])&&(total()||hands[turn].some(valid))))return inspect(i);
+ if(phase!=='play')return;
  let h=hands[turn],c=h[i];
- if(lessonStep&&(i<0||c!==[0,0,5,9][lessonStep]))return;
+
  if(i<0){
   if(!total())return;
   if(hp[turn]<=total())return modal('Last chance','<p>This hit will use up your HP.</p>'+btn('Check my hand','closeBox()','yellow')+btn('Accept defeat','closeBox();launch(-1)'))
@@ -438,14 +565,14 @@ function sparks(x,y){
 async function launch(i){
  if(busy||over||!active)return;
  busy=true;let id=epoch,c=hands[turn][i],botTurn=solo&&turn===1;
- let [x,y]=center($('stack')),[sx,sy]=center($('stats').children[turn]);
  if(!reduced){
+ let [x,y]=center($('stack')),[sx,sy]=center($('stats').children[turn]);
  let [a,b]=botTurn?[sx,sy]:center(i<0?$('draw'):$('hand').children[i]);
  let hit=i<0&&total()>0;
  if(!botTurn&&i>=0)$('hand').children[i].style.opacity='.25';
  if(hit){a=x;b=y;x=sx;y=sy}
  let fly=effect('fly chip',{top:'0',left:'0'},[{transform:'translate('+a+'px,'+b+'px) translate(-50%,-50%) scale(.55) rotate(-22deg)'},{transform:'translate('+(a+x)/2+'px,'+((b+y)/2-48)+'px) translate(-50%,-50%) scale(1.4) rotate(13deg)'},{transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%)'}],390);
- fly.innerHTML=i<0?(hit?'−'+total():'Draw'):'<i>'+foods[c][1]+'</i>'+(foods[c][2]||foods[c][0]);
+ fly.innerHTML=i<0?(hit?'−'+total():'Draw'):'<i>'+pic(c)+'</i>'+(foods[c][2]||foods[c][0]);
  tone(hit?[235,140,82]:[392,587]);await new Promise(r=>setTimeout(r,390));
  if(id!==epoch)return;
  sparks(x,y);(hit?$('stats').children[turn]:$('arena')).animate([{transform:'scale(.96)'},{transform:'scale(1.025)'},{transform:'none'}],250);
@@ -461,6 +588,8 @@ function play(i){
   hp[p]=Math.max(0,hp[p]-d);clearPile();
   if(p===1)award(3);
   log=who+' took '+d+' damage. New attack!';
+  if(!reduced){let [x,y]=center($('stats').children[p]),hit=effect('points',{left:x-30+'px',top:y+'px'},[{translate:'0 0'},{translate:'0 -55px',opacity:0}],1100);
+  if(hit)hit.textContent='−'+d;}
   if(!hp[p])return finish(other,log+' No HP left.');
   render();return
  }
@@ -473,16 +602,10 @@ function play(i){
   discard.push(c);
   if((c===9||c===10)&&p===0)award(2);
   if(c===9){clearPile();next=p}
-  if(c===11){hp[p]=Math.min(250,hp[p]+20);next=p}
+  if(c===11){hp[p]=Math.min(maxHP(p),hp[p]+20);next=p}
   if(c===12)next=p
  }
  phase='draw';fresh=false;boost=0;
- if(lessonStep&&p===0&&++lessonStep===4){
-  over=true;render();tone([523,659,784,1046]);
-  let bonus=!save.trained;
-  if(bonus){save.trained=true;save.coins+=30;persist();nav()}
-  return modal('Perfect block!',(bonus?'<div class="trophy">'+art+'</div><h3>+30 coins for your first lesson!</h3>':'')+'<p>You blocked 130 damage. After a block you attack first. You can also win instantly by holding both buns.</p>'+btn('Play Rookie Red','start(true,true)','yellow')+btn('Chef shop','shop()')+btn('Home','home()'))
- }
  turn=next;round++;
  if(!solo&&p!==next){
   $('hand').replaceChildren();$('market').hidden=true;$('draw').disabled=true;
@@ -496,12 +619,12 @@ function bot(){
  let h=hands[1];
  if(phase==='draw'){
   let take=burger([...h,face])||valid(face)&&(!easy||Math.random()<.48);
-  return pickCard(!lessonStep&&take,true)
+  return pickCard(practiceMode?round>3&&take:take,true)
  }
  let opts=h.filter(valid),pick;
- if(lessonStep)return launch(h.indexOf(lessonStep===2?2:8));
- if(easy&&pile.length&&total()<85&&hp[1]>total()&&Math.random()<.45)return launch(-1);
- if(!easy&&total()>=50)pick=opts.find(c=>c===10)??opts.find(c=>c===9);
+
+ if(easy&&!practiceMode&&pile.length&&total()<85&&hp[1]>total()&&Math.random()<.45)return launch(-1);
+ if((!easy||practiceMode)&&total()>=50)pick=opts.find(c=>c===10)??opts.find(c=>c===9);
  pick??=opts.find(c=>c===11)??opts.find(c=>c===12);
  let attacks=opts.filter(c=>foods[c][2]).sort((a,b)=>a-b);
  pick??=attacks.find(c=>total()+foods[c][2]>=hp[0])??attacks.find(c=>c!==6&&c!==7)??attacks[0]??opts[0];
@@ -510,31 +633,47 @@ function bot(){
 function render(){
  $('hand').classList.remove('deal');
  let wait=solo&&turn===1,h=hands[solo?0:turn],drawing=phase==='draw',locked=wait||over,d=total(),last=lastValue();
- $('stats').innerHTML=names.map((n,i)=>'<div class="box player '+(turn===i?'active':'')+'"><div class="row"><b>'+n+(i===(solo?1:1-turn)?'<span class="backs" aria-hidden="true">'+'<i></i>'.repeat(hands[i].length)+'</span>':'')+'</b><span>'+hands[i].length+'/6 cards</span><span>'+hp[i]+' HP</span></div><div class="bar"><div style="width:'+hp[i]/2.5+'%"></div></div></div>').join('');
- $('label').textContent=(lessonStep?'Practice • '+Math.min(3,lessonStep)+'/3':'Turn '+round)+'  •  '+(over?'Round over':wait?names[1]+(drawing?' is drawing':' is choosing'):solo?'Your turn':names[turn]+' to play');
- $('stack').innerHTML=d?pile.map(c=>'<div class="chip box"><i>'+foods[c][1]+'</i>'+foods[c][2]+'</div>').join(' + ')+(bonusDamage?' + '+bonusDamage+' sauce':'')+'<div id="amount">= '+d+' HP</div>':'<div id="amount">Food fight!</div>';
- let options=h.filter(valid),toss=!d&&!options.length,tip=lessonStep?[0,0,5,9][lessonStep]:d>=50&&options.includes(10)?10:d>=40&&options.includes(9)?9:options.filter(c=>foods[c][2]).sort((a,b)=>a-b)[0]??options[0];
- let guide=d?(options.length?'Beat '+last+', block, reverse or take the hit.':tool>=0&&!used?'Take the hit or check your power.':'Take the hit, then start a new attack.'):(toss?'Discard one card to pass.':'Play one card. Keep the other five.');
- if(drawing)guide='Draw your sixth card'+(d?' to answer '+last:'')+'.';
- if(lessonStep)guide=drawing?(lessonStep===1?'Draw the face-up Apple.':'Try the mystery deck.'):(['','Play Apple for 10 damage.','Beat 20 with Pizza Punch.','Use Cheese Shield to block all 130!'][lessonStep]||'Great block!');
+ $('stats').innerHTML=names.map((n,i)=>'<div class="box player '+(turn===i?'active':'')+'"><div class="row"><b>'+n+(i===(solo?1:1-turn)?'<span class="backs" aria-hidden="true">'+'<i></i>'.repeat(hands[i].length)+'</span>':'')+'</b><span>'+hands[i].length+'/6 cards</span><span>'+hp[i]+' HP</span></div><div class="bar"><div style="width:'+hp[i]*100/maxHP(i)+'%"></div></div></div>').join('');
+ $('label').textContent=(practiceMode?'Mini fight • Turn '+round:'Turn '+round)+'  •  '+(over?'Round over':wait?names[1]+(drawing?' is drawing':' is choosing'):solo?'Your turn':names[turn]+' to play');
+ $('stack').innerHTML=d?pile.map(c=>'<div class="chip box"><i>'+pic(c)+'</i>'+foods[c][2]+'</div>').join(' + ')+(bonusDamage?' + '+bonusDamage+' sauce':'')+'<div id="amount">= '+d+' damage</div>':'<div id="amount">Clear table</div>';
+ let options=h.filter(valid),toss=!d&&!options.length;
+ let guide='Discard one card to pass.';
+ if(drawing)guide='Draw one • Mystery or '+foods[face][0]+'?';
+ $('coach').hidden=!practiceMode;
+ if(practiceMode){
+  let speech=round===1&&drawing?'I threw a 10. Can you send it back?':wait?'Let me see what I can play…':drawing?'Pick the card you see or risk a surprise.':d?'Beat my '+last+', block or reverse. Take the hit to attack first.':'Start an attack. Keep a strong card for later!';
+  if(wait&&log.startsWith('Red took'))speech='Ouch! That cost me '+log.split(' ')[2]+' HP. My turn to throw!';
+  else if(wait&&d)speech='Yikes! I need more than '+last+' or a defense to avoid '+d+' damage.';
+  else if(!wait&&drawing&&round>1&&d)speech='My last card is '+last+'. The whole pile is worth '+d+'. Draw one to respond.';
+  else if(!wait&&drawing&&!d)speech='Your table is clear! Draw one, then pick your opening move.';
+  else if(!wait&&!drawing&&d&&!options.length)speech='Nothing beats my '+last+'. Take the hit, then throw first.';
+  else if(!wait&&!drawing&&d)speech='Throw more than '+last+' to send the whole pile back at me!';
+  $('coach').innerHTML=art+'<div><b>Get Red to 0 HP or collect both buns.</b><span>'+speech+'</span></div>';
+ }
+ if(!drawing&&!toss)guide=d?(options.length?'Beat '+last+', block or reverse.':'Take the hit or use a power.'):'Choose your next card.';
+ if(practiceMode&&!drawing&&d&&options.length){
+  if(!options.some(c=>foods[c][2]))$('coach').querySelector('span').textContent='No higher food? Try a defense card instead.';
+  guide='Tap a card to see what happens.'
+ }
+ if(!drawing&&d&&!options.length&&(tool<0||used))guide='Take the hit, then attack.';
  $('prompt').textContent=over?'Round complete':wait?'Waiting for '+names[1]+'…':guide;
  $('log').textContent=log;
  $('market').hidden=!drawing||over;
  $('blind').innerHTML='<i>?</i><span>Mystery<small>'+(deck.length?deck.length+' in deck':'Reshuffle')+'</small></span>';
- let f=foods[face];$('openCard').innerHTML='<i>'+f[1]+'</i><span>'+f[0]+'<small>'+(f[2]?'+'+f[2]+' attack':f[4])+'</small></span>';
- $('openCard').disabled=!!(locked||lessonStep>1);$('blind').disabled=!!(locked||lessonStep===1);
+ let f=foods[face];$('openCard').innerHTML='<i>'+pic(face)+'</i><span>'+f[0]+'<small>'+(f[2]?'+'+f[2]+' attack':f[4])+'</small></span>';
+ $('openCard').disabled=locked;$('blind').disabled=locked;
  $('title').textContent=solo?'Your hand':names[turn]+'’s hand';
- $('bank').hidden=!solo||!!lessonStep;$('bank').textContent='+'+earned+' coins';
- $('draw').hidden=locked||drawing||!d||!!lessonStep;$('draw').className='pink';$('draw').textContent='Take '+d+' damage';
+ $('bank').hidden=!solo||!!practiceMode;$('bank').textContent='+'+earned+' coins';
+ $('draw').hidden=locked||drawing||!d;$('draw').className='pink';$('draw').textContent='Take '+d+' damage';
  $('power').hidden=locked||drawing||tool<0||used;
  $('power').textContent=tools[tool]||'';
  $('power').disabled=tool===0?!h.some(c=>foods[c][2]&&foods[c][2]+10+level*10>last):tool===1?hp[0]===250:!d||d>40+level*30;
  $('hand').innerHTML=h.map((c,i)=>{
- let [name,icon,damage,,effect]=foods[c],disabled=locked||drawing||(!toss&&!valid(c))||lessonStep&&c!==tip;
- return '<button class="card '+(!damage?'power':damage===50?'bun':'')+(!disabled&&c===tip&&i===h.indexOf(tip)?' best':'')+(!locked&&fresh&&i===5?' fresh':'')+'" '+(disabled?'disabled':'')+' onclick="act('+i+')"><strong>'+(damage?'+'+strength(c):'Special')+'</strong><i>'+icon+'</i>'+name+'<em>'+(toss&&!drawing?'Discard':effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
+ let [name,icon,damage,,effect]=foods[c],disabled=locked,dim=!drawing&&!toss&&!valid(c);
+ return '<button class="card '+(!damage?'power':damage===50?'bun':'')+(dim?' dim':drawing?' peek':'')+(!locked&&fresh&&i===5?' fresh':'')+'" '+(disabled?'disabled':'')+' onclick="act('+i+')"><strong>'+(damage?'+'+strength(c):'Special')+'</strong><i>'+pic(c)+'</i>'+name+'<em>'+(toss&&!drawing?'Discard':dim?'Why locked?':effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
  }).join('')+(h.length===5&&!locked?'<div class="slot">Draw<br>6th card</div>':'');
- $('hint').textContent=lessonStep?'Draw one, play one. Find both buns to win instantly.':tool>=0&&!used?tools[tool]+' • '+skill(tool,level):h.includes(6)||h.includes(7)?'Keep your bun! Find the other half for an instant win.':'Collect both buns or knock your rival down to zero HP.';
- clearTimeout(timer);if(wait&&!over)timer=setTimeout(bot,drawing?560:720)
+ $('hint').textContent=practiceMode?(drawing?'Tap a card in your hand to see what it does.':'Tap a card to preview your move. You can always change your mind.'):tool>=0&&!used?tools[tool]+' • '+skill(tool,level):h.includes(6)||h.includes(7)?'Keep your bun! Find the other half for an instant win.':'Collect both buns or knock your rival down to zero HP.';
+ clearTimeout(timer);if(wait&&!over)timer=setTimeout(bot,practiceMode?(drawing?950:1550):(drawing?560:720))
 }
 $('art').innerHTML=art;
 $('curtain').oncancel=e=>e.preventDefault();
