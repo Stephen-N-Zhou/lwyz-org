@@ -313,6 +313,37 @@ body{overflow-x:clip}
  #market button{flex:1 1 29%;min-width:92px}
  #market button i{width:24px;min-width:24px}
 }
+ .stockcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+.stockcard p{margin:5px 0;font-size:13px}.stockcard small{text-transform:capitalize}
+.deckrow{display:flex;align-items:center;gap:9px;padding:8px;border-bottom:1px solid #e1cbaa;text-align:left}
+.deckrow span:not(.emoji){flex:1}.deckrow button{width:auto;font-size:16px;margin:0}
+[data-skin="10"]{--sky:#5771ba;--light:#d2d6ff;--chef:#676ad6;--shade:#344a9b}
+[data-skin="11"]{--sky:#ee8247;--light:#ffe4a0;--chef:#ff8c40;--shade:#c84834}
+[data-skin="12"]{--sky:#aa80db;--light:#f0ecff;--chef:#c9a6ff;--shade:#7362bb}
+[data-skin="13"]{--sky:#8fc450;--light:#edffbd;--chef:#a4c453;--shade:#4d812e}
+[data-skin="14"]{--sky:#f37996;--light:#ffe69d;--chef:#ff8f79;--shade:#c73e65}
+[data-skin="15"]{--sky:#ef9acc;--light:#fff4ed;--chef:#fff1f4;--shade:#dba2be}
+[data-skin="16"]{--sky:#dc719d;--light:#ffcfdb;--chef:#d93773;--shade:#9b244c}
+[data-skin="17"]{--sky:#37b5ab;--light:#b0f8e4;--chef:#55dabb;--shade:#228c83}
+#printDeck{display:none}
+@media print{
+ @page{size:letter;margin:12mm}
+ body{background:white!important;color:#111;font:12pt Arial,sans-serif}
+ body>*:not(#printDeck){display:none!important}
+ #printDeck{display:block}
+ #printDeck h1,#printDeck h2{font-family:Arial,sans-serif;color:#111;text-shadow:none;-webkit-text-stroke:0;letter-spacing:0}
+ #printDeck h1{font-size:28pt}
+ .print-rules,.print-sheet{break-after:page}
+ .print-sheet:last-child{break-after:auto}
+ .print-rules h2{margin-top:12pt;font-size:14pt}
+ .print-sheet header{margin:0 0 3mm;font-size:10pt}
+ .print-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:59mm}
+ .print-card{position:relative;border:1px solid #333;padding:3mm 4mm;break-inside:avoid}
+ .print-card .foodpic{width:13mm;height:13mm;margin:2mm 0;font-size:27px}
+ .print-card h2{font-size:13pt;margin-bottom:2mm}
+ .print-card p{font-size:10pt}
+ .print-card small{position:absolute;bottom:3mm;right:4mm;font-size:8pt}
+}
 </style>
 <div id="sky"></div><div class="floor" id="floor"></div>
 <nav><div id="guidebar"><button id="left"></button><button class="mint" id="book" onclick="book(1)">Cards</button></div><div class="row"><button id="wallet" class="yellow" onclick="shop()"></button><button id="sound" onclick="mute()"></button></div></nav>
@@ -330,7 +361,7 @@ body{overflow-x:clip}
 <div id="moves" class="row"><h3 id="title"></h3><span id="bank"></span><button id="power" onclick="useTool()"></button><button id="passAttack" class="mint" onclick="passAttack()">Send attack</button><button id="draw" onclick="act(-1)"></button></div>
 <div id="hand"></div><p id="hint"></p>
 </main>
-<dialog id="popup"></dialog><dialog id="curtain"></dialog>
+<div id="printDeck"></div><dialog id="popup"></dialog><dialog id="curtain"></dialog>
 <script>
 
 const el=id=>document.getElementById(id);
@@ -349,12 +380,75 @@ const foods=[
  ['Boiling Point','♨️',0,1,'Reverse and add 20 damage'],
  ['Second Breakfast','🍳',0,1,'Heal 40 HP and draw again']
 ];
-const uniqueCard=c=>c>=17;
+// Shop cards use the same card IDs in the collection, match engine, and print layout.
+const shopCards=[
+ ['Crispy Fries','🍟',18,2,35,{hitHeal:5}],
+ ['Sizzling Corn','🌽',23,2,40,{extra:5}],
+ ['Onion Rings','🧅',27,2,45,{}],
+ ['Berry Waffle','🍓',29,2,50,{hitHeal:8}],
+ ['Citrus Slice','🍊',16,2,30,{extra:8}],
+ ['Sushi Roll','🍣',34,2,60,{}],
+ ['Bento Box','🍱',37,2,75,{hitHeal:8}],
+ ['Curry Bowl','🍛',38,2,75,{extra:8}],
+ ['Ramen Rush','🍜',42,2,95,{}],
+ ['Chili Skewer','🍢',44,2,100,{extra:5}],
+ ['Pancake Flip','🥞',24,2,55,{hitHeal:10}],
+ ['Choco Crunch','🍫',47,2,110,{}],
+ ['Pot Holder','🧤',0,2,40,{shield:60}],
+ ['Freezer Door','🚪',0,2,75,{shield:90}],
+ ['Serving Tray','🍽️',0,2,90,{shield:65,heal:10}],
+ ['Mirror Spoon','🥄',0,2,100,{reverse:5}],
+ ['Ginger Tea','🍵',0,2,45,{heal:25}],
+ ['Fruit Cup','🍇',0,2,70,{heal:30}],
+ ['Dragon Noodles','🐉',54,1,150,{extra:18}],
+ ['Midnight Sundae','🍨',35,1,125,{hitHeal:25}],
+ ['Meteor Mochi','🍡',62,1,160,{extra:8}],
+ ['Glacier Lid','❄️',0,1,170,{shield:140,heal:25}],
+ ['Backdraft','🔥',0,1,180,{reverse:30}],
+ ['Grand Brunch','🥐',0,1,160,{heal:50}]
+];
+const starterSlots=Array.from({length:foods.length},(_,i)=>i);
+const cardUpgrades=Object.fromEntries(shopCards.map(([name,icon,value,copies,price,effects],i)=>{
+ const id=starterSlots.length+i;
+ const description=describeEffects(effects);
+ foods.push([name,icon,value,copies,description]);
+ return [id,{price,effects}]
+}));
+function describeEffects(e){
+ const parts=[];
+ if(e.hitHeal)parts.push('Heal '+e.hitHeal+' HP');
+ if(e.extra)parts.push('Add '+e.extra+' bonus damage');
+ if(e.shield)parts.push('Block up to '+e.shield+' damage');
+ if(e.reverse)parts.push('Reverse and add '+e.reverse+' damage');
+ if(e.heal)parts.push('Heal '+e.heal+' HP');
+ return parts.join(' · ')
+}
+function category(c){
+ if(bunCard(c))return 'buns';
+ return (foods[c][2]?'food':'special')+(uniqueCard(c)?'-unique':'')
+}
+function foodHealing(c){return c===17?15:cardUpgrades[c]?.effects.hitHeal||0}
+function shieldLimit(c){return c===16?40:cardUpgrades[c]?.effects.shield||Infinity}
+function reverseBonus(c){return c===21?20:cardUpgrades[c]?.effects.reverse||0}
+function specialHealing(c){return c===11?20:c===22?40:c===20?15:cardUpgrades[c]?.effects.heal||0}
+function cardText(c){
+ const effects=cardUpgrades[c]?.effects;
+ if(!effects)return facts[c];
+ if(foods[c][2]){
+  const details=describeEffects(effects);
+  return details?details+' when played. Bonus damage does not raise the number to beat.':'A '+foods[c][2]+'-point food attack.'
+ }
+ if(effects.shield)return describeEffects(effects)+'. Start a new turn.';
+ if(effects.reverse)return describeEffects(effects)+'. The last number to beat stays the same.';
+ return 'On a clear table, '+describeEffects(effects).toLowerCase()+'. Start a new turn.'
+}
+
+const uniqueCard=c=>c>=17&&foods[c][3]===1;
 const bunCard=c=>c===6||c===7;
-const blocks=c=>c===9||c===16||c===20;
-const reverses=c=>c===10||c===21;
-const healing=c=>c===11||c===22;
-const extraAttack=c=>c===18?15:0;
+const blocks=c=>c===9||c===16||c===20||!!cardUpgrades[c]?.effects.shield;
+const reverses=c=>c===10||c===21||!!cardUpgrades[c]?.effects.reverse;
+const healing=c=>c===11||c===22||!!cardUpgrades[c]?.effects.heal&&!blocks(c);
+const extraAttack=c=>c===18?15:cardUpgrades[c]?.effects.extra||0;
 const clockLimit=180000;
 let clocks,clockStarted,clockTimer,pileOwners,bankedDamage=0;
 function stopClock(){clearInterval(clockTimer);clockStarted=null}
@@ -391,8 +485,8 @@ const total=()=>pile.reduce((sum,c)=>sum+foods[c][2],bonusDamage+heat+bankedDama
 const strength=c=>foods[c][2]+(foods[c][2]?boost:0);
 const lastValue=()=>pile.length?foods[pile.at(-1)][2]+lastBoost:0;
 let lastBoost=0;
-const tools=['Hot Sauce','Lunchbox','Pan Lid','Firecracker','Fresh Tray','Vampire Bite'],costs=[30,60,100];
-function skill(i,l){return ['Add '+(l*10+10)+' to your next food this turn, even to beat a higher card.','Restore up to '+(20+l*20)+' HP. Then play a card.','Block a stack of up to '+(40+l*30)+' damage. Then attack.','Deal '+(15+10*l)+' damage immediately, then play as usual.','Replace your '+(l+1)+' lowest food cards. Keep buns and specials.','Steal up to '+(10+10*l)+' HP from your rival to heal yourself.'][i]}
+const tools=['Hot Sauce','Lunchbox','Pan Lid','Firecracker','Fresh Tray','Vampire Bite','Extra Time','Silver Tongs'],costs=[30,60,100];
+function skill(i,l){return ['Add '+(l*10+10)+' to your next food this turn, even to beat a higher card.','Restore up to '+(20+l*20)+' HP. Then play a card.','Block a stack of up to '+(40+l*30)+' damage. Then attack.','Deal '+(15+10*l)+' damage immediately, then play as usual.','Replace your '+(l+1)+' lowest food cards. Keep buns and specials.','Steal up to '+(10+10*l)+' HP from your rival to heal yourself.','Add '+(10+10*l)+' seconds to your clock.','Swap your weakest ordinary food for a special. Then heal '+(5*l)+' HP.'][i]}
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function deal(p,n){while(n--)hands[p].push(deck[p].pop())}
@@ -446,11 +540,11 @@ const challenges=[
 ];
 const rulesets={
  classic:['House rules','Beat the last food or play a defense.'],
- light:['Small bites','No Pizza or Meatballs. Save your buns for a big counter.'],
+ light:['Small bites','Foods worth 40 or more are replaced with lighter bites. Buns keep their 50 damage.'],
  start:['Ambush','You start under a 30-point Taco attack.'],
  mystery:['Blind draw','Regular swaps are blind. The special pile still costs both swaps.'],
  hot:['Extra spicy','Every food adds 10 extra damage to the pile.'],
- bare:['No shields','Cheese Shields become Oven Mitts, which only block up to 40.'],
+ bare:['No shields','Regular shields become Oven Mitts, which only block up to 40. Single-copy specials still work.'],
  snack:['Snack break','Each food you play restores 10 HP. Your rival heals too.'],
  bounce:['Ricochet','Twice as many Reverse cards in the deck.'],
  rush:['Quick fire','Skip and Ketchup are replaced. Each food adds 15 extra damage.'],
@@ -460,6 +554,10 @@ let stage=0,bossPhase=1,rule='classic',heat=0;
 save.stars=challenges.map((_,i)=>[1,2,3].includes(save.stars?.[i])?save.stars[i]:0);
 save.levels=tools.map((_,i)=>save.levels?.[i]||0);
 save.backs??=[0];save.back??=0;
+save.unlockedCards=Array.isArray(save.unlockedCards)?save.unlockedCards.filter(c=>cardUpgrades[c]):[];
+save.deckSlots=Object.fromEntries(Object.entries(save.deckSlots||{}).filter(([slot,c])=>
+ starterSlots.includes(Number(slot))&&!bunCard(Number(slot))&&save.unlockedCards.includes(c)&&category(Number(slot))===category(c)
+));
 const cleared=()=>{let n=save.stars.indexOf(0);return n<0?30:n};
 const allowed=n=>Number.isInteger(n)&&n>=1&&n<=Math.min(30,cleared()+1);
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
@@ -488,8 +586,8 @@ function intro(n){
  modal('Level '+n+' • '+rival,(n===30?king():'<div class="portrait" data-skin="'+(n%10)+'">'+art+'</div>')+'<h3>'+rulesets[r][0]+'</h3><p>You have 250 HP. '+rival+' has '+(n===30?'180 HP per phase':h+' HP')+'. '+rulesets[r][1]+'</p><p class="note">Win for one star. Keep half your HP for two. Win at full HP or with both buns for three.</p><p>'+(save.stars[n-1]?'Best '+stars(save.stars[n-1]):'First win bonus • '+prize(n)+' coins')+'</p>'+btn(n===30?'Fight the boss':'Start fight','start(true,false,false,'+n+')','yellow')+btn('Level map','campaign('+n+')'));
  $('popup').scrollTop=0
 }
-function buildDeck(){
- const cards=foods.flatMap((food,i)=>Array(food[3]).fill(i));
+function buildDeck(custom=false){
+ const cards=deckList(custom);
  // Campaign rules trade cards one for one in both decks.
  const replacements={
   bare:{9:16},
@@ -498,7 +596,12 @@ function buildDeck(){
   bounce:{11:10}
  };
  const swaps=replacements[rule]||{};
- return shuffle(cards.map(c=>swaps[c]??c))
+ return shuffle(cards.map(c=>{
+  if(rule==='bare'&&!uniqueCard(c)&&blocks(c)&&shieldLimit(c)>40)return 16;
+  if(rule==='light'&&foods[c][2]>=40&&!bunCard(c))return uniqueCard(c)?17:14;
+  if(rule==='rush'&&healing(c))return uniqueCard(c)?20:10;
+  return swaps[c]??c
+ }))
 }
 function splitDeck(player,cards){
  specialDeck[player]=cards.filter(c=>!foods[c][2]);
@@ -612,21 +715,96 @@ const facts=[
  'Send the whole stack back and add 20 damage. The last card to beat stays the same.',
  'Heal 40 HP when the table is clear, then start a new turn.'
 ];
-function tile(c){return '<div class="sample '+(c>8?'power':c===6||c===7?'bun':'')+'"><strong>'+(foods[c][2]?'+'+foods[c][2]:'Special')+'</strong>'+pic(c)+foods[c][0]+'</div>'}
+function tile(c){return '<div class="sample '+(!foods[c][2]?'power':bunCard(c)?'bun':'')+'"><strong>'+(foods[c][2]?'+'+foods[c][2]:'Special')+'</strong>'+pic(c)+foods[c][0]+'</div>'}
 function book(tab=0){
  let tabs=['How to play','Card list','Coins'].map((t,i)=>btn(t,'book('+i+')',i===tab?'yellow':'')).join('');
  let pages=[
  '<div class="lessonbox"><h3>Clock</h3>Each chef has three minutes for the whole match. The clock runs on your turn, including previews. Run out of time and you lose. Practice has no clock.</div>'+'<div class="lessonbox"><h3>1. Swap cards or keep your hand</h3><div class="comic"><b class="mystery">?</b> or '+tile(5)+'<b>↔ Your hand</b></div>Start with six cards. Swap up to two for face-up or mystery food, spend both draws to swap one for a special, or skip swapping. Played cards refill automatically.</div>'+
  '<div class="lessonbox"><h3>2. Beat the last card</h3><div class="comic">'+tile(0)+' + '+tile(2)+' = <b>30</b></div>Red throws 10. Play 20 and Red faces 30. You can add a second food if it beats the first one, or send your attack right away. Red only needs to beat your last card. Damage lands when someone takes the hit.</div>'+
  '<div class="lessonbox"><h3>3. Choose your defense</h3><div class="comic">'+tile(9)+' or '+tile(10)+'</div>Cheese cancels the attack. Reverse sends it back. Or take the damage and start your own attack with the same hand.</div>'+
- '<div class="lessonbox"><h3>4. Win the fight</h3><div class="comic">'+tile(6)+' + '+tile(7)+'</div>Get your rival to zero HP or hold both buns. Quick matches start at 350 HP. Each chef gets an identical 40-card deck, shuffled separately. If no card can open a clear table, discard one and pass.</div>',
- '<p>Each chef has matching food and special piles. Together they hold 20 food cards, 10 specials, four buns and six single-copy cards marked ★. Some campaign levels swap cards in both decks.</p>'+foods.map((f,i)=>'<div class="entry">'+tile(i)+'<div>'+facts[i]+'<br><small>'+(uniqueCard(i)?'★ One copy per deck':'Two copies per deck')+'</small></div></div>').join(''),
- '<p>Finish the practice fight for 30 coins once. Play solo for 30 per win or 5 per loss. Two players share 10 coins per match.</p><p>Solo counters and blocks earn 2 each. Hits earn 3. Bank up to 20 extra coins when the match ends.</p><p>Shop for skins or equip one solo power. Use it once after drawing. Hot Sauce boosts attacks, Lunchbox heals, and Pan Lid blocks.</p>'
+ '<div class="lessonbox"><h3>4. Win the fight</h3><div class="comic">'+tile(6)+' + '+tile(7)+'</div>Get your rival to zero HP or hold both buns. Quick matches start at 350 HP. Each chef uses a 40-card deck. In pass-and-play both chefs use copies of the same deck. If no card can open a clear table, discard one and pass.</div>',
+ '<p>Each chef has matching food and special piles. Together they hold 20 food cards, 10 specials, four buns and six single-copy cards marked ★. Some campaign levels swap cards in both decks.</p>'+foods.map((f,i)=>'<div class="entry">'+tile(i)+'<div>'+cardText(i)+'<br><small>'+(uniqueCard(i)?'★ One copy per deck':'Two copies per deck')+'</small></div></div>').join(''),
+ '<p>Finish the practice fight for 30 coins once. Play solo for 30 per win or 5 per loss. Two players share 10 coins per match.</p><p>Solo counters and blocks earn 2 each. Hits earn 3. Bank up to 20 extra coins when the match ends.</p><p>Shop for skins or equip one solo power. Use it once before attacking. Hot Sauce boosts attacks, Lunchbox heals, and Pan Lid blocks.</p>'
  ];
- modal('Card book','<div class="booktabs">'+tabs+'</div><div class="pages">'+pages[tab]+'</div>'+btn(active?'Back to match':'Close','closeBox()','mint'));
+ modal('Card book','<div class="booktabs">'+tabs+'</div><div class="pages">'+pages[tab]+'</div>'+btn('Print cards and rules','tabletop()','yellow')+btn(active?'Back to match':'Close','closeBox()','mint'));
  $('popup').scrollTop=0
 }
 function rules(){book()}
+function deckLabel(c){return category(c).replace('-unique',' ★')}
+function equippedCard(slot){return save.deckSlots[slot]??slot}
+function deckList(custom=false){
+ return starterSlots.flatMap(slot=>Array(foods[slot][3]).fill(custom?equippedCard(slot):slot))
+}
+function collection(){
+ return '<p class="note">Buy a card with coins, then choose a matching slot. Food and specials come in pairs. ★ cards come as single copies.</p>'+
+  btn('Edit my deck · 40 cards','deckEditor()','mint')+
+  Object.keys(cardUpgrades).map(Number).map(c=>{
+   const price=cardUpgrades[c].price, owned=save.unlockedCards.includes(c);
+   const inDeck=starterSlots.some(slot=>equippedCard(slot)===c);
+   return '<div class="toolrow stockcard">'+tile(c)+'<div><small>'+deckLabel(c)+' · '+foods[c][3]+' '+(foods[c][3]===1?'copy':'copies')+'</small><p>'+cardText(c)+'</p>'+
+    (owned?btn(inDeck?'In deck · edit':'Add to deck',inDeck?'deckEditor()':'deckEditor('+c+')','mint'):'<button class="yellow" '+(save.coins<price?'disabled':'')+' onclick="unlockCard('+c+')">Buy · '+price+' coins</button>')+'</div></div>'
+  }).join('')
+}
+function unlockCard(c){
+ const item=cardUpgrades[c];
+ if(!item||save.unlockedCards.includes(c)||save.coins<item.price)return;
+ save.coins-=item.price;save.unlockedCards.push(c);
+ const scroll=$('stock').scrollTop;persist();nav();shop(3,scroll);tone([440,660,880])
+}
+function deckEditor(card){
+ const chooseCard=save.unlockedCards.includes(card);
+ const options=starterSlots.filter(slot=>!bunCard(slot)&&(!chooseCard||category(slot)===category(card)));
+ modal('My deck','<p>40 cards · 20 food · 10 specials · 4 buns · 6 single-copy cards</p>'+
+ '<p class="note">'+(chooseCard?'Choose which slot to swap for '+foods[card][0]+'.':'Your deck plays in solo and campaign. Pass-and-play gives both chefs a copy. Changes apply next match.')+'</p>'+
+ '<div class="pages">'+options.map(slot=>{
+  const current=equippedCard(slot);
+  return '<div class="deckrow">'+pic(current)+'<span>'+foods[current][0]+' <small>×'+foods[slot][3]+'</small></span>'+
+   btn(chooseCard?'Swap':'Change',chooseCard?'setSlot('+slot+','+card+')':'chooseSlot('+slot+')',chooseCard?'yellow':'')+'</div>'
+ }).join('')+'</div>'+btn('Card shop','shop(3)','mint')+btn('Print my deck','tabletop()')+btn('Close','closeBox()'));
+ $('popup').scrollTop=0
+}
+function chooseSlot(slot){
+ const current=equippedCard(slot);
+ const choices=[slot,...save.unlockedCards.filter(c=>category(c)===category(slot)&&(!starterSlots.some(i=>equippedCard(i)===c)||current===c))];
+ modal('Replace '+foods[current][0],'<p>Choose a '+deckLabel(slot)+' card for this slot.</p><div class="pages">'+choices.map(c=>
+  '<div class="deckrow">'+pic(c)+'<span>'+foods[c][0]+'</span><button '+(c===current?'disabled':'')+' onclick="setSlot('+slot+','+c+')">'+(c===current?'Equipped':'Swap')+'</button></div>'
+ ).join('')+'</div>'+btn('Back to deck','deckEditor()','mint'))
+}
+function setSlot(slot,c){
+ if(!starterSlots.includes(slot)||bunCard(slot)||!foods[c]||category(slot)!==category(c))return;
+ if(c!==slot&&(!save.unlockedCards.includes(c)||starterSlots.some(i=>i!==slot&&equippedCard(i)===c)))return;
+ if(c===slot)delete save.deckSlots[slot];else save.deckSlots[slot]=c;
+ persist();tone([520,740]);deckEditor()
+}
+
+const tabletopRules=[
+ ['Set up','Print one 40-card deck per chef. For an even match, print two identical copies. Cut out the cards and sort each deck into FOOD and SPECIAL piles. Shuffle each pile separately. Start each chef at 350 HP and deal six food cards to each. Reveal one extra food card beside each chef’s food pile.'],
+ ['Swap before you play','Keep all six or swap up to two cards. For each swap, choose a card to discard and take the visible food or a mystery food. If you take the visible card, flip up another. You can also spend both swaps on one mystery special instead.'],
+ ['Attack','Play a food card to open an attack or beat the last food value. You may add one more food if it beats the one you just played. The incoming damage is the sum of the food values and any bonuses. Bonuses to the pile do not change the last value to beat.'],
+ ['Defend','Counter with a higher food, play a suitable special, or lose HP equal to the whole stack. If you take damage and survive, clear the stack and start your attack with the same hand. Read the special card for its exact effect.'],
+ ['Refill and discard','Replace each played card immediately with a mystery food so you always have six cards. If no card can open a clear table, discard one, refill and pass. Cards go back to their owner’s discard pile. Shuffle a pile’s discards when that pile runs out.'],
+ ['Win','Bring your rival to 0 HP or hold both buns at once. For timed play, set a chess clock to three minutes each and switch it when you pass. If your time runs out, you lose.']
+];
+function tabletop(){
+ modal('Play with real cards','<p>Print both decks for a match, or print one copy of your saved deck. Keep track of HP with paper. Choose Actual size or 100% in the print dialog.</p>'+btn('Print two matching starter decks','printDecks(false,2)','yellow')+btn('Print two matching copies of my deck','printDecks(true,2)','mint')+btn('Print one copy of my deck','printDecks(true,1)')+btn('Close','closeBox()'))
+}
+function printDecks(custom,copies){
+ let cards=deckList(custom);
+ let pages='<section class="print-rules"><h1>Kitchen Chaos</h1><p>Two-player tabletop rules</p>'+tabletopRules.map(([h,t])=>'<h2>'+h+'</h2><p>'+t+'</p>').join('')+'</section>';
+ for(let player=1;player<=copies;player++){
+  for(let i=0;i<cards.length;i+=8){
+   pages+='<section class="print-sheet"><header>Kitchen Chaos · Deck '+player+' · '+(i/8+1)+' of 5</header><div class="print-grid">'+cards.slice(i,i+8).map(c=>{
+    const f=foods[c],kind=f[2]?'FOOD':'SPECIAL';
+    return '<article class="print-card"><strong>'+kind+(uniqueCard(c)?' ★':'')+(f[2]?' · '+f[2]:'')+'</strong>'+pic(c)+'<h2>'+f[0]+'</h2><p>'+cardText(c)+'</p><small>DECK '+player+'</small></article>'
+   }).join('')+'</div></section>'
+  }
+ }
+ $('printDeck').innerHTML=pages;
+ closeBox();
+ window.print()
+}
+
+
 function inspect(i){
  if(!human())return;
  let h=hands[turn],c=h[i],d=total(),n=i<0?0:strength(c),toss=!d&&!h.some(valid);
@@ -638,29 +816,29 @@ function inspect(i){
  }else if(attacksPlayed&&!n)message='Send your attack now, or add one stronger food. Specials can be played at the start of a turn.';
  else if(toss){message='No card can start an attack. Discard this one and pass.';action='Discard'}
  else if(!valid(c)){
-  message=n?'Too low! The last attack is '+lastValue()+'. You need more than '+lastValue()+' to add to it.':(blocks(c)||reverses(c))?(c===16&&d?'Oven Mitt blocks up to 40 damage.':'Save this for an incoming attack.'):d?'Clear the attack first. '+facts[c]:'You already have full health.'
+  message=n?'Too low! The last attack is '+lastValue()+'. You need more than '+lastValue()+' to add to it.':(blocks(c)||reverses(c))?(blocks(c)&&d?'This card blocks up to '+shieldLimit(c)+' damage.':'Save this for an incoming attack.'):d?'Clear the attack first. '+cardText(c):'You already have full health.'
  }else if(n){
   visual+=(d?' + <b>'+d+'</b>':'')+(heatPerFood()+extraAttack(c)?' + '+(heatPerFood()+extraAttack(c))+' bonus':'')+' → <b>'+(d+n+heatPerFood()+extraAttack(c))+' damage</b>';
-  message=names[1-turn]+' must beat '+n+', block, reverse or take '+(d+n+heatPerFood()+extraAttack(c))+' damage.'+(c===17?' You also heal 15 HP.':'')+([6,7].includes(c)?' Playing this bun gives up your chance to pair it for now.':'');
+  message=names[1-turn]+' must beat '+n+', block, reverse or take '+(d+n+heatPerFood()+extraAttack(c))+' damage.'+(foodHealing(c)?' You also heal '+foodHealing(c)+' HP.':'')+([6,7].includes(c)?' Playing this bun gives up your chance to pair it for now.':'');
   action='Throw '+foods[c][0]
  }else{
-  message=blocks(c)?'Cancel all '+d+' damage.'+(c===20?' Heal 15 HP.':'')+' Start a new turn and attack first.':c===10?'Send '+d+' damage back. Your rival still has a chance to respond.':facts[c];action='Play '+foods[c][0]
+  message=blocks(c)?'Cancel all '+d+' damage.'+(specialHealing(c)?' Heal '+specialHealing(c)+' HP.':'')+' Start a new turn and attack first.':c===10?'Send '+d+' damage back. Your rival still has a chance to respond.':cardText(c);action='Play '+foods[c][0]
  }
  modal(title,'<div class="comic preview">'+visual+'</div><p>'+message+'</p>'+(action?btn(action,'closeBox();launch('+i+')','yellow'):'')+btn(action?'Choose another move':'Back to hand','closeBox()'))
 }
 function choose(){modal('Pick a rival','<p>Reduce your rival to zero HP or collect both buns. '+(save.tool<0?'':'Equipped for this match: '+tools[save.tool]+'.')+'</p>'+btn('Tutorial','lesson()','mint')+btn('Easy • Rookie Red','start(true,true)','yellow')+btn('Classic • Chef Pepper','start(true,false)')+btn('Back','closeBox()'))}
-const skins=['Cherry Red','Berry Blast','Lime Zest','Midnight Gold','Peach Pop','Frostbite','Dragon Fruit','Espresso','Mint Chip','Nightshade'];
-const prices=[0,30,60,100,80,120,150,180,220,270];
-const backs=[['Diner',0,'#e74841','#c73036'],['Tide',20,'#1aaab6','#125b84'],['Honey',40,'#ffbb2c','#dc7928'],['Matcha',60,'#81b847','#236947'],['Sorbet',80,'#ff72ac','#b54288'],['Galaxy',100,'#803fc8','#382169'],['Royal',140,'#194198','#081e4a'],['Obsidian',200,'#4b4152','#180f24']];
+const skins=['Cherry Red','Berry Blast','Lime Zest','Midnight Gold','Peach Pop','Frostbite','Dragon Fruit','Espresso','Mint Chip','Nightshade','Blueberry','Papaya','Lavender Ice','Wasabi','Sunset','Marshmallow','Raspberry','Sea Glass'];
+const prices=[0,30,60,100,80,120,150,180,220,270,70,85,95,110,130,150,175,200];
+const backs=[['Diner',0,'#e74841','#c73036'],['Tide',20,'#1aaab6','#125b84'],['Honey',40,'#ffbb2c','#dc7928'],['Matcha',60,'#81b847','#236947'],['Sorbet',80,'#ff72ac','#b54288'],['Galaxy',100,'#803fc8','#382169'],['Royal',140,'#194198','#081e4a'],['Obsidian',200,'#4b4152','#180f24'],['Neon',90,'#46db7d','#1f693d'],['Cherry Pie',65,'#ff6b65','#96345a'],['Glacier',110,'#6ac9f4','#254ca4'],['Sunset',150,'#ff8d61','#b64481']];
 function paintBack(){
  let [,,a,b]=backs[save.back];document.body.style.setProperty('--suit','repeating-linear-gradient(45deg,'+a+' 0 5px,'+b+' 5px 10px)')
 }
-function shop(tab=0,keep=0){
+function shop(tab=3,keep=0){
  const back=btn(active&&over?'Home':'Back',active&&over?'home()':'closeBox()','yellow');
- let tabs=['Powers','Chefs','Card backs'].map((t,i)=>btn(t,'shop('+i+')',tab===i?'mint':'')).join('');
- let content=tab===0?'<p class="note">Equip one power for solo or campaign fights. Use it once after drawing. Changes apply next match.</p>'+tools.map((name,i)=>{
+ let tabs=[[3,'Cards'],[0,'Powers'],[1,'Skins'],[2,'Card backs']].map(([i,t])=>btn(t,'shop('+i+')',tab===i?'mint':'')).join('');
+ let content=tab===3?collection():tab===0?'<p class="note">Equip one power for solo or campaign fights. Use it once before attacking. Changes apply next match.</p>'+tools.map((name,i)=>{
  let l=save.levels[i],price=costs[l],selected=save.tool===i;
- return '<div class="toolrow"><h3>'+pic([11,4,9,8,10,0][i])+name+' • '+(l?'Lv. '+l:'Locked')+'</h3><small>'+skill(i,l||1)+'</small>'+(l&&l<3?'<small>Next level • '+skill(i,l+1)+'</small>':'')+'<div class="row">'+(l?btn(selected?'Unequip':'Equip','equip('+i+')',selected?'mint':''):'')+(l<3?'<button class="yellow" '+(save.coins<price?'disabled':'')+' onclick="upgrade('+i+')">'+(l?'Upgrade':'Unlock')+' • '+price+' coins</button>':'Max level')+'</div></div>'
+ return '<div class="toolrow"><h3>'+pic([11,4,9,8,10,0,12,16][i])+name+' • '+(l?'Lv. '+l:'Locked')+'</h3><small>'+skill(i,l||1)+'</small>'+(l&&l<3?'<small>Next level • '+skill(i,l+1)+'</small>':'')+'<div class="row">'+(l?btn(selected?'Unequip':'Equip','equip('+i+')',selected?'mint':''):'')+(l<3?'<button class="yellow" '+(save.coins<price?'disabled':'')+' onclick="upgrade('+i+')">'+(l?'Upgrade':'Unlock')+' • '+price+' coins</button>':'Max level')+'</div></div>'
  }).join(''):'<p class="note">'+(tab===1?'Change your chef and kitchen colors.':'Customize your mystery deck and hidden cards.')+'</p><div class="goods">'+(tab===1?skins:backs).map((s,i)=>{
  let chef=tab===1,own=(chef?save.owned:save.backs).includes(i),selected=(chef?save.skin:save.back)===i,cost=chef?prices[i]:s[1];
  let preview=chef?art+s:'<div class="swatch" style="background:repeating-linear-gradient(45deg,'+s[2]+' 0 5px,'+s[3]+' 5px 10px)">★</div>'+s[0];
@@ -691,7 +869,7 @@ function start(cpu,rookie=true,practice=false,n=0){
  solo=cpu;turn=0;round=1;over=false;
  names=solo?['You',easy?'Rookie Red':'Chef Pepper']:['Chef 1','Chef 2'];hp=[maxHP(0),maxHP(1)];pile=[];pileOwners=[];discard=[[],[]];specialDeck=[[],[]];specialDiscard=[[],[]];
  if(stage){names[1]=challenges[stage-1][0];hp[1]=maxHP(1)}
- do{deck=[[],[]];splitDeck(0,buildDeck());splitDeck(1,buildDeck());if(rule==='start'){deck[1].splice(deck[1].indexOf(4),1);pile=[4];pileOwners=[1]}hands=[[],[]];deal(0,6);deal(1,6)}
+ do{deck=[[],[]];splitDeck(0,buildDeck(!practice));splitDeck(1,buildDeck(!cpu&&!practice));if(rule==='start'){deck[1].splice(deck[1].indexOf(4),1);pile=[4];pileOwners=[1]}hands=[[],[]];deal(0,6);deal(1,6)}
  while(hands.some(h=>burger(h)||!h.some(c=>foods[c][2])));
  newTurn();earned=lastBoost=bonusDamage=bankedDamage=0;used=false;
  tool=solo&&!practice?save.tool:-1;level=tool<0?0:save.levels[tool];
@@ -738,7 +916,7 @@ function valid(c){
  if(c===undefined)return false;
  if(foods[c][2])return !pile.length||strength(c)>lastValue();
  if(attacksPlayed)return false;
- if(blocks(c)||reverses(c))return !!pile.length&&(c!==16||total()<=40);
+ if(blocks(c)||reverses(c))return !!pile.length&&(!blocks(c)||total()<=shieldLimit(c));
  return !pile.length&&(c===12||healing(c)&&hp[turn]<maxHP(turn))
 }
 function clearPile(){
@@ -773,6 +951,16 @@ function useTool(){
   if(tool===5)hp[0]+=damage;
   log=tools[tool]+' dealt '+damage+' damage.';
   if(!hp[1])return rule==='boss'&&bossPhase===1?reviveBoss():finish(0,log)
+ }else if(tool===6){
+  const seconds=10+10*level;
+  clocks[0]+=1000*seconds;log='Extra Time added '+seconds+' seconds.'
+ }else if(tool===7){
+  const h=hands[0],slots=h.map((c,i)=>i).filter(i=>foods[h[i]][2]&&!bunCard(h[i])).sort((a,b)=>foods[h[a]][2]-foods[h[b]][2]);
+  if(!slots.length||!specialDeck[0].length&&!specialDiscard[0].length)return;
+  const i=slots[0],c=stockedSpecial(0);
+  discardCard(0,h[i]);h[i]=c;refilledSlot=i;
+  hp[0]=Math.min(maxHP(0),hp[0]+5*level);
+  log='Silver Tongs drew '+foods[c][0]+'.'
  }else if(tool===4){
   let h=hands[0],slots=h.map((c,i)=>i).filter(i=>foods[h[i]][2]&&![6,7].includes(h[i])).sort((i,j)=>foods[h[i]][2]-foods[h[j]][2]).slice(0,level+1);
   if(!slots.length)return;
@@ -895,15 +1083,15 @@ function play(i){
  else if(foods[c][2]){
   if(pile.length&&p===0&&!attacksPlayed)award(2);
   pile.push(c);pileOwners.push(p);heat+=heatPerFood();bankedDamage+=extraAttack(c);
-  const healingPoints=(rule==='snack'?10:0)+(c===17?15:0);
+  const healingPoints=(rule==='snack'?10:0)+foodHealing(c);
   hp[p]=Math.min(maxHP(p),hp[p]+healingPoints);lastBoost=boost;bonusDamage+=boost;
  }else{
   discardCard(p,c);
   if((blocks(c)||reverses(c))&&p===0)award(2);
   if(blocks(c)){clearPile();next=p}
-  if(c===21)bankedDamage+=20;
-  if(healing(c)||c===20){
-   hp[p]=Math.min(maxHP(p),hp[p]+(c===22?40:c===20?15:20));next=p
+  if(reverses(c))bankedDamage+=reverseBonus(c);
+  if(specialHealing(c)){
+   hp[p]=Math.min(maxHP(p),hp[p]+specialHealing(c));next=p
   }
   if(c===12)next=p
  }
@@ -1016,7 +1204,7 @@ function render(){
  $('passAttack').hidden=locked||!attacksPlayed;$('draw').className='pink';$('draw').textContent='Take '+d+' damage';
  $('power').hidden=locked||!!attacksPlayed||!!drawChoice||tool<0||used;
  $('power').textContent=tools[tool]||'';
- $('power').disabled=tool===0?!h.some(c=>foods[c][2]&&foods[c][2]+10+level*10>last):tool===1||tool===5?hp[0]===maxHP(0):tool===4?!h.some(c=>foods[c][2]&&![6,7].includes(c)):tool===2&&(!d||d>40+level*30);
+ $('power').disabled=tool===0?!h.some(c=>foods[c][2]&&foods[c][2]+10+level*10>last):tool===1||tool===5?hp[0]===maxHP(0):tool===4?!h.some(c=>foods[c][2]&&![6,7].includes(c)):tool===2?(!d||d>40+level*30):tool===7&&(!h.some(c=>foods[c][2]&&!bunCard(c))||!specialDeck[0].length&&!specialDiscard[0].length);
  $('hand').innerHTML=h.map((c,i)=>{
  let [name,icon,damage,,effect]=foods[c],disabled=locked,dim=!drawChoice&&!toss&&!valid(c);
  return '<button class="card '+(!damage?'power':bunCard(c)?'bun':'')+(uniqueCard(c)?' rare':'')+(dim?' dim':'')+(!locked&&refilledSlot===i?' fresh':'')+'" '+(disabled?'disabled':'')+' onclick="act('+i+')"><strong>'+((damage?'+'+strength(c):'Special')+(uniqueCard(c)?' ★':''))+'</strong><i>'+pic(c)+'</i>'+name+'<em>'+(drawChoice?'Replace this card':toss?'Discard':dim?'Why locked?':effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
