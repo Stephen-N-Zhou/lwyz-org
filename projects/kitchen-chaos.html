@@ -160,7 +160,7 @@ nav{padding:12px 10px;gap:5px}nav button,.pill{height:39px;font-size:16px;paddin
 <section><div class="logo"><h1>KITCHEN<span>CHAOS</span></h1></div>
 <div class="menu"><button class="yellow big" onclick="choose()">▶ Play solo</button>
 <button onclick="start(false)">Two players</button>
-<div class="row"><button class="mint" onclick="lesson()">Learn to play</button><button class="pink" onclick="shop()">Chef shop</button></div></div></section>
+<div class="row"><button class="mint" onclick="lesson()">Tutorial</button><button class="pink" onclick="shop()">Chef shop</button></div></div></section>
 <div id="art"></div></main>
 <main id="match" hidden>
 <div class="row" id="stats"></div>
@@ -245,7 +245,11 @@ function nav(){
 function closeBox(){$('popup').close()}
 function modal(title,html){$('popup').innerHTML='<h2>'+title+'</h2>'+html;if(!$('popup').open)$('popup').showModal()}
 function btn(text,action,style=''){return '<button class="'+style+'" onclick="'+action+'">'+text+'</button>'}
+function clearTutorialLink(){
+ if(location.hash==='#tutorial')history.replaceState(null,'',location.pathname+location.search)
+}
 function home(){
+ clearTutorialLink();
  epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=false;lessonStep=0;busy=false;
  $('match').hidden=true;$('home').hidden=$('floor').hidden=false;nav()
 }
@@ -255,7 +259,7 @@ function rules(){modal('Food fight rules',`<p>Start with 250 HP and five cards. 
 <p>Reverse sends it back. Cheese blocks it. Taking a hit draws one card per 30 damage, rounded up. After a block or hit, start a fresh attack.</p>
 <p>On an empty table, Ketchup heals up to 20 HP. Skip draws two. Play again after either.</p>
 <p>Zero HP, zero cards or more than ten cards loses. Otherwise, holding both buns wins instantly!</p>`+btn('Got it','closeBox()','yellow'))}
-function choose(){modal('Pick a rival','<p>New here? Learn to stack attacks in three quick moves.</p>'+btn('Practice round','lesson()','mint')+btn('Easy • Rookie Red','start(true,true)','yellow')+btn('Classic • Chef Pepper','start(true,false)')+btn('Back','closeBox()'))}
+function choose(){modal('Pick a rival','<p>New here? Learn to stack attacks in three quick moves.</p>'+btn('Tutorial','lesson()','mint')+btn('Easy • Rookie Red','start(true,true)','yellow')+btn('Classic • Chef Pepper','start(true,false)')+btn('Back','closeBox()'))}
 const skins=['Cherry Red','Berry Blast','Lime Zest','Midnight Gold'],prices=[0,30,60,100];
 function shop(){
  modal('Chef shop','<p>'+save.coins+' coins • '+save.wins+' solo '+(save.wins===1?'win':'wins')+'</p><div class="goods">'+skins.map((s,i)=>{
@@ -268,6 +272,7 @@ function buy(i){
  save.skin=i;persist();nav();shop();tone([630,810,990])
 }
 function start(cpu,rookie=true,practice=false){
+ if(!practice)clearTutorialLink();
  epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=true;busy=false;easy=rookie;lessonStep=practice?1:0;
  $('match').hidden=false;$('home').hidden=$('floor').hidden=true;nav();
  solo=cpu;turn=0;round=1;over=false;
@@ -282,7 +287,10 @@ function start(cpu,rookie=true,practice=false){
  log=practice?'Every food adds its number to the attack.':'Collect both buns for an instant win!';
  render();dealIn();tone([392,523,659]);scrollTo(0,0)
 }
-function lesson(){start(true,true,true)}
+function lesson(){
+ if(location.hash!=='#tutorial')history.replaceState(null,'','#tutorial');
+ start(true,true,true)
+}
 function finish(w,reason){
  over=true;clearTimeout(timer);let coins=solo?(w?5:30):10;save.coins+=coins;if(solo&&!w)save.wins++;persist();nav();render();
  tone(solo&&w?[400,305,220]:[523,659,784,1046]);
@@ -405,5 +413,9 @@ function render(){
 $('art').innerHTML=art;
 $('curtain').oncancel=e=>e.preventDefault();
 $('popup').oncancel=e=>{if(over&&active){e.preventDefault();home()}};
-home();
+
+if(location.hash==='#tutorial')lesson();else home();
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#tutorial'&&!active)lesson()
+});
 </script></html>
