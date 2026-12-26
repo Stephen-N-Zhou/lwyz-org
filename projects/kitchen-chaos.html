@@ -344,14 +344,30 @@ body{overflow-x:clip}
  .print-card p{font-size:10pt}
  .print-card small{position:absolute;bottom:3mm;right:4mm;font-size:8pt}
 }
+ .guide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.guide-panel,.month-header{border:2px solid #31213a;border-radius:14px;padding:12px;margin:0 0 12px;background:#fff8e1;text-align:left}
+.guide-panel h3,.month-header h3{font-size:21px;margin:2px 0}.guide-panel p,.month-header p{margin:7px 0;line-height:1.45}
+.guide-panel.draw-guide{background:#e9f9ff}.guide-panel.special-guide{background:#eee1ff}
+.guide-panel.attack-guide{background:#ffe6d5}.guide-panel.bun-guide{background:#fff0a9}
+.guide-panel.clock-guide{background:#e6f7dc}.guide-panel time{background:#31213a;color:white;padding:7px 16px;border-radius:9px}
+.guide-modes p{border-bottom:1px solid #c3afd0;padding:7px 0}
+.month-header{background:#ffe3a7}
+.mode-choices{display:grid;gap:7px;margin:9px 0}.mode-choices button{text-align:left;margin:0;font-size:17px;padding:9px 13px}
+.mode-choices button b{display:flex;justify-content:space-between}.mode-choices button small{display:block;font:700 12px Arial;margin-top:4px}
+.help-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:16px 0 4px}
+.help-bar strong{background:#fff1c3;border-radius:12px;padding:5px 9px;font-size:14px}
+.help-bar button{font-size:16px;padding:7px 10px}
+#popup:has(#stock) .booktabs{display:flex;flex-wrap:wrap}
+#popup:has(#stock) .booktabs button{width:auto;flex:1 0 28%;font-size:15px}
+@media(max-height:720px) and (max-width:750px){#home #art{width:min(54vw,24svh,220px)}#home h1{font-size:min(15vw,8svh)}}
 </style>
 <div id="sky"></div><div class="floor" id="floor"></div>
-<nav><div id="guidebar"><button id="left"></button><button class="mint" id="book" onclick="book(1)">Cards</button></div><div class="row"><button id="wallet" class="yellow" onclick="shop()"></button><button id="sound" onclick="mute()"></button></div></nav>
+<nav><div id="guidebar"><button id="left"></button><button class="mint" id="book" onclick="catalog()">Cards</button></div><div class="row"><button id="wallet" class="yellow" onclick="shop()"></button><button id="sound" onclick="mute()"></button></div></nav>
 <p id="storageNote" hidden style="text-align:center;background:#ffdf7b">Saving unavailable. Progress will last only in this tab.</p><main id="home">
 <section><div class="logo"><h1>KITCHEN<span>CHAOS</span></h1></div>
 <div class="menu"><button class="yellow big" id="tour" onclick="campaign()">Campaign</button>
 <div class="row"><button onclick="choose()">Play solo</button><button onclick="start(false)">Two players</button></div>
-<div class="row"><button class="mint" onclick="lesson()">Tutorial</button><button class="pink" onclick="shop()">Chef shop</button></div></div></section>
+<div class="row"><button class="mint" onclick="lesson()">Tutorial</button><button class="pink" onclick="shop()">Chef shop</button></div><button onclick="playerHub()">Players &amp; progress</button></div></section>
 <div id="art"></div></main>
 <main id="match" hidden>
 <div id="mission" class="box" hidden></div><div id="coach" class="box" hidden></div>
@@ -360,6 +376,7 @@ body{overflow-x:clip}
 <p id="drawBudget" class="note" hidden></p><div id="market"><button id="blind" class="yellow" onclick="selectDraw('blind')"></button><button id="openCard" class="mint" onclick="selectDraw('open')"></button><button id="specialDraw" onclick="selectDraw('special')"><i>★</i><span>Special<small>Costs 2 draws</small></span></button></div>
 <div id="moves" class="row"><h3 id="title"></h3><span id="bank"></span><button id="power" onclick="useTool()"></button><button id="passAttack" class="mint" onclick="passAttack()">Send attack</button><button id="draw" onclick="act(-1)"></button></div>
 <div id="hand"></div><p id="hint"></p>
+<div id="helpBar" class="help-bar" hidden><strong id="helpMode"></strong><button id="helpHint" onclick="requestHelp('hint')"></button><button id="helpUndo" onclick="requestHelp('undo')"></button></div>
 </main>
 <div id="printDeck"></div><dialog id="popup"></dialog><dialog id="curtain"></dialog>
 <script>
@@ -405,7 +422,13 @@ const shopCards=[
  ['Meteor Mochi','🍡',62,1,160,{extra:8}],
  ['Glacier Lid','❄️',0,1,170,{shield:140,heal:25}],
  ['Backdraft','🔥',0,1,180,{reverse:30}],
- ['Grand Brunch','🥐',0,1,160,{heal:50}]
+ ['Grand Brunch','🥐',0,1,160,{heal:50}],
+ ['Snow Cone','🍧',26,2,65,{extra:12}],['Gingerbread','🍪',31,2,75,{hitHeal:12}],
+ ['Lemon Sorbet','🍋',0,2,75,{heal:35}],['Garden Peas','🫛',22,2,45,{extra:10}],
+ ['Berry Shortcake','🍰',39,2,95,{hitHeal:9}],['Picnic Basket','🧺',0,2,100,{shield:75,heal:12}],
+ ['Peach Cobbler','🍑',41,2,100,{extra:7}],['Beach Cooler','🧊',0,1,155,{shield:130,heal:32}],
+ ['Harvest Pie','🥧',55,1,135,{hitHeal:20}],['Roast Pumpkin','🎃',43,2,105,{extra:8}],
+ ['Candied Apple','🍎',49,1,140,{extra:16}],['Cranberry Relish','🍒',0,1,165,{reverse:25}]
 ];
 const starterSlots=Array.from({length:foods.length},(_,i)=>i);
 const cardUpgrades=Object.fromEntries(shopCards.map(([name,icon,value,copies,price,effects],i)=>{
@@ -531,12 +554,12 @@ try{Object.assign(save,JSON.parse(localStorage.getItem('kc-v2')||'{}'))}catch{}
 // Each row defines the rival, health and rule for one campaign fight.
 const kitchens=['Breakfast Club','Taco Terrace','Candy Pier','Midnight Market','Volcano Grill','Crown Kitchen'];
 const challenges=[
- ['Pip',75,'classic'],['Honey',90,'light'],['Bagel',95,'start'],['Sunny',105,'mystery'],['Toast',125,'hot'],
- ['Churro',110,'classic'],['Salsa',120,'bare'],['Nacho',130,'start'],['Bean',140,'snack'],['Jalapeño',150,'hot'],
- ['Bonbon',145,'light'],['Cocoa',155,'bounce'],['Mochi',165,'mystery'],['Fudge',175,'snack'],['Taffy',190,'rush'],
- ['Nori',180,'bare'],['Miso',190,'bounce'],['Udon',195,'rush'],['Bao',210,'start'],['Wasabi',220,'hot'],
- ['Ember',210,'mystery'],['Smokey',225,'snack'],['Flint',235,'bare'],['Char',240,'rush'],['Inferno',255,'hot'],
- ['Brioche',250,'bounce'],['Truffle',265,'mystery'],['Caviar',280,'bare'],['Duchess',300,'rush'],['King Sizzle',180,'boss']
+ ['Buttered Toast',55,'classic'],['Mini Bagel',65,'light'],['French Toast',75,'classic'],['Blueberry Pancake',85,'mystery'],['Belgian Waffle',95,'hot'],
+ ['Cheese Quesadilla',105,'classic'],['Loaded Nachos',115,'bare'],['Crunchy Taco',125,'start'],['Bean Burrito',135,'snack'],['Jalapeño Popper',145,'hot'],
+ ['Gummy Bear',155,'light'],['Chocolate Truffle',165,'bounce'],['Strawberry Mochi',175,'mystery'],['Hot Fudge Sundae',185,'snack'],['Saltwater Taffy',195,'rush'],
+ ['Seaweed Roll',205,'bare'],['Miso Soup',215,'bounce'],['Spicy Udon',225,'rush'],['Pork Bao',235,'start'],['Wasabi Sushi',245,'hot'],
+ ['Smoked Brisket',255,'mystery'],['Flame-Grilled Burger',265,'snack'],['Barbecue Ribs',275,'bare'],['Double Cheeseburger',285,'rush'],['Inferno Wings',295,'hot'],
+ ['Garlic Brioche',305,'bounce'],['Truffle Fries',315,'mystery'],['Caviar Toast',325,'bare'],['Supreme Pizza',335,'rush'],['King Sizzle Burger',180,'boss']
 ];
 const rulesets={
  classic:['House rules','Beat the last food or play a defense.'],
@@ -563,6 +586,74 @@ const allowed=n=>Number.isInteger(n)&&n>=1&&n<=Math.min(30,cleared()+1);
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 const prize=n=>n===30?200:n%5===0?50:15;
 const heatPerFood=()=>rule==='rush'?15:rule==='hot'?10:rule==='boss'&&bossPhase===2?20:0;
+const modes=[
+ {name:'Challenge',stars:3,description:'No hints or takebacks.'},
+ {name:'Friendly',stars:2,description:'Three hints per fight.'},
+ {name:'Assisted',stars:1,description:'Three hints and three takebacks per fight.'}
+];
+let matchMode=0,hintsUsed=0,takebacksUsed=0,historyMoves=[];
+function difficulty(n){
+ return n<=5?'Easy':n<=10?'Mild':n<=15?'Medium':n<=20?'Hard':n<=25?'Expert':n<30?'Master':'Final boss'
+}
+function modeChoices(n,mode){
+ return '<div class="mode-choices">'+modes.map((m,i)=>'<button aria-pressed="'+(mode===i)+'" class="'+(mode===i?'mint':'')+'" onclick="intro('+n+','+i+')"><b>'+m.name+' <span>'+stars(m.stars)+'</span></b><small>'+m.description+'</small></button>').join('')+'</div>'
+}
+function recordMove(){
+ if(!stage||turn!==0||over)return;
+ historyMoves.push(structuredClone({
+  hands,hp,deck,discard,specialDeck,specialDiscard,face,pile,pileOwners,bossPhase,
+  heat,bankedDamage,bonusDamage,lastBoost,boost,used,earned,phase,drawsLeft,
+  drawChoice,attacksPlayed,refilledSlot,round,log
+ }));
+ if(historyMoves.length>3)historyMoves.shift()
+}
+function rewindMove(){
+ if(!stage||over||busy||$('popup').open||!historyMoves.length||takebacksUsed>=3||!settleClock())return;
+ const last=historyMoves.pop();
+ if(tool===6&&used&&!last.used){
+  clocks[0]=Math.max(0,clocks[0]-1000*(10+10*level))
+ }
+ epoch++;clearTimeout(timer);takebacksUsed++;matchMode=2;
+ ({hands,hp,deck,discard,specialDeck,specialDiscard,face,pile,pileOwners,bossPhase,
+ heat,bankedDamage,bonusDamage,lastBoost,boost,used,earned,phase,drawsLeft,
+ drawChoice,attacksPlayed,refilledSlot,round,log}=last);
+ // A takeback restores the board. Time spent and help used stay spent.
+ turn=0;drawChoice=null;clockStarted=performance.now();
+ log='Move taken back. Assisted • '+(3-takebacksUsed)+' left.';
+ render()
+}
+function hintText(){
+ if(drawChoice)return 'Replace a low food card you cannot use. Keep your buns and a defense for later.';
+ const possible=hands[0].filter(valid);
+ const defense=possible.find(blocks)??possible.find(reverses);
+ if(defense!==undefined&&total()>=hp[0]/2)return foods[defense][0]+' can save you from '+total()+' damage.';
+ if(total()&&drawAvailable('open')&&phase==='draw'&&drawsLeft&&valid(face[0])&&!possible.length)return 'Swap for '+foods[face[0]][0]+' to answer this attack.';
+ const food=possible.filter(c=>foods[c][2]&&!bunCard(c)).sort((a,b)=>strength(a)-strength(b))[0];
+ if(food!==undefined)return 'Try '+foods[food][0]+' at '+strength(food)+'. '+(attacksPlayed?'It adds to the pile before you send it.':'It saves your bigger cards for later.');
+ if(defense!==undefined)return 'Try '+foods[defense][0]+' to handle the stack.';
+ if(attacksPlayed)return 'Send your attack.';
+ if(phase==='draw'&&drawAvailable('special'))return 'Spend both swaps on a Special to look for a defense.';
+ if(total())return 'Take '+total()+' damage to clear the stack and attack if you survive.';
+ return possible.length?'Try '+foods[possible[0]][0]+'.':'Discard one card to pass.';
+}
+function requestHelp(action){
+ if(!stage||over||busy)return;
+ if($('popup').open)return;
+ if(action==='hint'){
+  if(turn!==0||hintsUsed>=3)return;
+  if(matchMode===0)return modal('Use a hint?','<p>This moves you to Friendly for this fight, worth up to two stars.</p>'+btn('Use hint','showHint()','yellow')+btn('Keep Challenge','closeBox()'));
+  showHint();return
+ }
+ if(!historyMoves.length||takebacksUsed>=3)return;
+ if(matchMode<2)return modal('Take back a move?','<p>This moves you to Assisted for this fight, worth up to one star. The clock keeps the time already spent.</p>'+btn('Take back move','closeBox();rewindMove()','yellow')+btn('Keep current mode','closeBox()'));
+ rewindMove()
+}
+function showHint(){
+ if(!stage||over||turn!==0||hintsUsed>=3||!settleClock())return;
+ matchMode=Math.max(matchMode,1);hintsUsed++;
+ render();modal('Hint', '<p>'+hintText()+'</p><p>'+ (3-hintsUsed)+' hints left · '+modes[matchMode].name+'</p>'+btn('Back to match','closeBox()','yellow'))
+}
+
 function campaign(n=Math.min(30,cleared()+1)){
  if(active&&!over)return;
  let k=Math.floor((n-1)/5),startAt=k*5,done=cleared();
@@ -571,7 +662,7 @@ function campaign(n=Math.min(30,cleared()+1)){
  '<div class="district"><button aria-label="Previous kitchen" '+(!k?'disabled':'')+' onclick="campaign('+(startAt-4)+')">‹</button><div><small>KITCHEN '+(k+1)+' / 6</small><h3>'+kitchens[k]+'</h3></div><button aria-label="Next kitchen" '+(k===5?'disabled':'')+' onclick="campaign('+(startAt+6)+')">›</button></div>'+
  '<div class="stages">'+challenges.slice(startAt,startAt+5).map(([name,health,r],i)=>{
  let j=startAt+i+1,locked=!allowed(j);
- return '<button class="stage '+(locked?'locked':j===done+1?'yellow':'mint')+'" '+(locked?'disabled':'')+' onclick="intro('+j+')"><b>'+j+'</b>'+pic([0,4,1,3,8,6][k])+'<span>'+name+'<small>'+(j===30?'Ultimate boss':rulesets[r][0])+'</small></span><em>'+(locked?'Locked':save.stars[j-1]?stars(save.stars[j-1]):'Play ›')+'</em></button>'
+ return '<button class="stage '+(locked?'locked':j===done+1?'yellow':'mint')+'" '+(locked?'disabled':'')+' onclick="intro('+j+')"><b>'+j+'</b>'+pic([0,4,1,3,8,6][k])+'<span>'+name+'<small>'+difficulty(j)+' · '+(j===30?'180 HP × 2':health+' HP')+' · '+rulesets[r][0]+'</small></span><em>'+(locked?'Locked':save.stars[j-1]?stars(save.stars[j-1]):'Play ›')+'</em></button>'
  }).join('')+'</div><p class="note">'+(done===30?'Tour complete! Replay fights to earn three stars.':'Win level '+(done+1)+(done===29?' to claim the crown.':' to unlock level '+(done+2)+'.'))+'</p>'+
  btn('Home','home()'));
  $('popup').scrollTop=0
@@ -580,10 +671,10 @@ function king(){
  const royal=art.replace('fill="white" d="M151','fill="#433052" d="M151').replace('fill="#ffe8c2"','fill="#ffcc35"').replace('fill="#fff" d="M127','fill="#642e83" d="M127').replace('fill="#fffcde"','fill="#ffe232"').replace('<path d="M176','<path fill="#382039" d="M175 179L200 186L197 192L175 185ZM250 190L279 175L280 184L252 195Z"/><path d="M176');
  return '<div class="portrait king" data-skin="3">'+royal+crown+'</div>'
 }
-function intro(n){
+function intro(n,mode=0){
  if(!allowed(n))return;
  let [rival,h,r]=challenges[n-1];
- modal('Level '+n+' • '+rival,(n===30?king():'<div class="portrait" data-skin="'+(n%10)+'">'+art+'</div>')+'<h3>'+rulesets[r][0]+'</h3><p>You have 250 HP. '+rival+' has '+(n===30?'180 HP per phase':h+' HP')+'. '+rulesets[r][1]+'</p><p class="note">Win for one star. Keep half your HP for two. Win at full HP or with both buns for three.</p><p>'+(save.stars[n-1]?'Best '+stars(save.stars[n-1]):'First win bonus • '+prize(n)+' coins')+'</p>'+btn(n===30?'Fight the boss':'Start fight','start(true,false,false,'+n+')','yellow')+btn('Level map','campaign('+n+')'));
+ modal('Level '+n+' • '+rival,(n===30?king():'<div class="portrait" data-skin="'+(n%10)+'">'+art+'</div>')+'<h3>'+difficulty(n)+' · '+rulesets[r][0]+'</h3><p>You have 250 HP. '+rival+' has '+(n===30?'180 HP per phase':h+' HP')+'. '+rulesets[r][1]+'</p>'+modeChoices(n,mode)+'<p>'+(save.stars[n-1]?'Best '+stars(save.stars[n-1]):'First win bonus • '+prize(n)+' coins')+'</p>'+btn(n===30?'Fight the boss':'Start fight','start(true,false,false,'+n+','+mode+')','yellow')+btn('Level map','campaign('+n+')'));
  $('popup').scrollTop=0
 }
 function buildDeck(custom=false){
@@ -617,19 +708,19 @@ function refill(p){
  if(!deck[p].length){deck[p]=shuffle(discard[p]);discard[p]=[]}
 }
 function stageEnd(w,reason){
- let first=!w&&stage===cleared()+1,score=w?0:hp[0]===250||burger(hands[0])?3:hp[0]>=125?2:1;
+ let first=!w&&stage===cleared()+1,score=w?0:modes[matchMode].stars;
  let reward=(w?5:30)+earned+(first?prize(stage):0);
  if(!w){save.stars[stage-1]=Math.max(score,save.stars[stage-1]);save.wins++}
  save.coins+=reward;over=true;clearTimeout(timer);persist();nav();render();
  tone(w?[392,330,262]:[523,659,784,1046]);
- modal(w?'Try again!':stage===30?'Kitchen champion!':'Level '+stage+' cleared!',(w?'':'<div class="rating">'+stars(score)+'</div>')+'<p>'+reason+'</p><h3>+'+reward+' coins</h3>'+(first?'<p>Includes '+prize(stage)+' for your first win.</p>':'')+
- (!w&&stage===30?'<p>King Sizzle is down! Your crown is now on the home screen.</p>':'')+
+ modal(w?'Try again!':stage===30?'Kitchen champion!':'Level '+stage+' cleared!',(w?'':'<div class="rating">'+stars(score)+'</div><p>'+modes[matchMode].name+' win</p>')+'<p>'+reason+'</p><h3>+'+reward+' coins</h3>'+(first?'<p>Includes '+prize(stage)+' for your first win.</p>':'')+
+ (!w&&stage===30?'<p>King Sizzle Burger is down! Your crown is now on the home screen.</p>':'')+
  (!w&&stage<30?btn('Next • Level '+(stage+1),'intro('+(stage+1)+')','yellow'):'')+
  btn(w?'Retry level '+stage:'Play again','intro('+stage+')',w?'yellow':'')+btn('Level map','campaign('+stage+')','mint')+btn('Home','home()'));
  $('popup').scrollTop=0
 }
 function reviveBoss(){
- bossPhase=2;hp[1]=180;log='King Sizzle is back! Every food adds 20 extra damage.';render();
+ bossPhase=2;hp[1]=180;log='King Sizzle Burger is back! Every food adds 20 extra damage.';render();
  tone([196,247,294,392]);clockStarted=null;modal('Final phase',king()+'<p>'+log+' Your HP and hand carry over.</p>'+btn('Finish the fight','closeBox()','yellow')+'<span hidden data-clock-pause></span>')
 }
 
@@ -716,19 +807,34 @@ const facts=[
  'Heal 40 HP when the table is clear, then start a new turn.'
 ];
 function tile(c){return '<div class="sample '+(!foods[c][2]?'power':bunCard(c)?'bun':'')+'"><strong>'+(foods[c][2]?'+'+foods[c][2]:'Special')+'</strong>'+pic(c)+foods[c][0]+'</div>'}
+function guidePanel(style,title,visual,copy){
+ return '<article class="guide-panel '+style+'"><h3>'+title+'</h3>'+visual+'<p>'+copy+'</p></article>'
+}
 function book(tab=0){
- let tabs=['How to play','Card list','Coins'].map((t,i)=>btn(t,'book('+i+')',i===tab?'yellow':'')).join('');
- let pages=[
- '<div class="lessonbox"><h3>Clock</h3>Each chef has three minutes for the whole match. The clock runs on your turn, including previews. Run out of time and you lose. Practice has no clock.</div>'+'<div class="lessonbox"><h3>1. Swap cards or keep your hand</h3><div class="comic"><b class="mystery">?</b> or '+tile(5)+'<b>↔ Your hand</b></div>Start with six cards. Swap up to two for face-up or mystery food, spend both draws to swap one for a special, or skip swapping. Played cards refill automatically.</div>'+
- '<div class="lessonbox"><h3>2. Beat the last card</h3><div class="comic">'+tile(0)+' + '+tile(2)+' = <b>30</b></div>Red throws 10. Play 20 and Red faces 30. You can add a second food if it beats the first one, or send your attack right away. Red only needs to beat your last card. Damage lands when someone takes the hit.</div>'+
- '<div class="lessonbox"><h3>3. Choose your defense</h3><div class="comic">'+tile(9)+' or '+tile(10)+'</div>Cheese cancels the attack. Reverse sends it back. Or take the damage and start your own attack with the same hand.</div>'+
- '<div class="lessonbox"><h3>4. Win the fight</h3><div class="comic">'+tile(6)+' + '+tile(7)+'</div>Get your rival to zero HP or hold both buns. Quick matches start at 350 HP. Each chef uses a 40-card deck. In pass-and-play both chefs use copies of the same deck. If no card can open a clear table, discard one and pass.</div>',
- '<p>Each chef has matching food and special piles. Together they hold 20 food cards, 10 specials, four buns and six single-copy cards marked ★. Some campaign levels swap cards in both decks.</p>'+foods.map((f,i)=>'<div class="entry">'+tile(i)+'<div>'+cardText(i)+'<br><small>'+(uniqueCard(i)?'★ One copy per deck':'Two copies per deck')+'</small></div></div>').join(''),
- '<p>Finish the practice fight for 30 coins once. Play solo for 30 per win or 5 per loss. Two players share 10 coins per match.</p><p>Solo counters and blocks earn 2 each. Hits earn 3. Bank up to 20 extra coins when the match ends.</p><p>Shop for skins or equip one solo power. Use it once before attacking. Hot Sauce boosts attacks, Lunchbox heals, and Pan Lid blocks.</p>'
+ const tabs=['Your turn','Attacks','Defense','Campaign','Collection','Tabletop'];
+ const comic=inside=>'<div class="comic">'+inside+'</div>';
+ const examples=[
+  guidePanel('draw-guide','Six cards, two swaps',comic('<b class="mystery">?</b> ↔ '+tile(5)),'Keep your hand or swap up to two cards for food. A face-up card is a sure pick. The mystery pile is a surprise.')+
+  guidePanel('special-guide','One special costs both swaps',comic(tile(9)+' <b>2 swaps</b>'),'Tap Special, then choose a card in your hand to replace. You can also skip the draws and play a card immediately. Played cards refill automatically.')+
+  guidePanel('clock-guide','Watch your clock',comic('<time>3:00</time>'),'Only your clock runs on your turn. If it runs out, you lose. The tutorial is untimed.'),
+  guidePanel('attack-guide','Beat the last card',comic(tile(0)+' + '+tile(2)+' = <b>30</b>'),'A 20-point Banana beats a 10-point Apple. Your rival needs to beat 20, but takes the full 30 if they accept the hit.')+
+  guidePanel('attack-guide','One attack or two',comic(tile(5)+' <b>Send →</b>'),'After your first food, send the attack or add one stronger food. Bonus damage grows the pile while the last food sets the number to beat.')+
+  guidePanel('bun-guide','Build the Ultimate Burger',comic(tile(6)+' + '+tile(7)),'Hold both buns together to win instantly. Either bun can also attack for 50.'),
+  guidePanel('special-guide','Block or reverse',comic(tile(9)+' or '+tile(10)),'Cheese clears the attack and gives you a fresh turn. Reverse sends the whole stack back. Some shields only cover a certain amount of damage.')+
+  guidePanel('attack-guide','Take the hit',comic('<b>250 HP → 220 HP</b>'),'Lose the stack’s total in HP, then clear the table and attack with your existing hand if you survive.'),
+  guidePanel('bun-guide','Climb the kitchen tour','','Win each fight to unlock the next. Later rivals get more HP and use stronger tactics. Level 30 has two phases.')+
+  guidePanel('special-guide','Three ways to earn stars','<div class="guide-modes">'+modes.map(m=>'<p><b>'+m.name+' · '+stars(m.stars)+'</b> '+m.description+'</p>').join('')+'</div>','Using a hint moves Challenge to Friendly. A takeback moves you to Assisted. Your best win in each level is kept.'),
+  guidePanel('draw-guide','Build your deck',comic(tile(23)+' ↔ '+tile(0)),'Win coins and buy cards, skins and powers. Swap cards into matching deck slots. A monthly menu rotates two seasonal cards and four discounts.')+
+   btn('Browse every card','catalog()','mint')+btn('Open chef shop','shop()'),
+  guidePanel('clock-guide','Cut out a deck for each player','','Print two matching decks, cut them out, and separate FOOD from SPECIAL. The rules sheet covers setup, swaps, attacks, defense and the optional clock.')+btn('Print cards and rules','tabletop()','yellow')
  ];
- modal('Card book','<div class="booktabs">'+tabs+'</div><div class="pages">'+pages[tab]+'</div>'+btn('Print cards and rules','tabletop()','yellow')+btn(active?'Back to match':'Close','closeBox()','mint'));
+ modal('Kitchen playbook','<div class="booktabs guide-tabs">'+tabs.map((name,i)=>btn(name,'book('+i+')',i===tab?'yellow':'')).join('')+'</div><div class="pages">'+examples[tab]+'</div>'+btn(active?'Back to match':'Close','closeBox()','mint'));
  $('popup').scrollTop=0
 }
+function catalog(){
+ modal('Card catalog','<div class="pages">'+foods.map((f,i)=>'<div class="entry">'+tile(i)+'<div>'+cardText(i)+'<br><small>'+(uniqueCard(i)?'★ One copy per deck':'Two copies per deck')+'</small></div></div>').join('')+'</div>'+btn('Back to playbook','book(4)','mint'))
+}
+
 function rules(){book()}
 function deckLabel(c){return category(c).replace('-unique',' ★')}
 function equippedCard(slot){return save.deckSlots[slot]??slot}
@@ -736,21 +842,98 @@ function deckList(custom=false){
  return starterSlots.flatMap(slot=>Array(foods[slot][3]).fill(custom?equippedCard(slot):slot))
 }
 function collection(){
- return '<p class="note">Buy a card with coins, then choose a matching slot. Food and specials come in pairs. ★ cards come as single copies.</p>'+
-  btn('Edit my deck · 40 cards','deckEditor()','mint')+
-  Object.keys(cardUpgrades).map(Number).map(c=>{
-   const price=cardUpgrades[c].price, owned=save.unlockedCards.includes(c);
-   const inDeck=starterSlots.some(slot=>equippedCard(slot)===c);
-   return '<div class="toolrow stockcard">'+tile(c)+'<div><small>'+deckLabel(c)+' · '+foods[c][3]+' '+(foods[c][3]===1?'copy':'copies')+'</small><p>'+cardText(c)+'</p>'+
-    (owned?btn(inDeck?'In deck · edit':'Add to deck',inDeck?'deckEditor()':'deckEditor('+c+')','mint'):'<button class="yellow" '+(save.coins<price?'disabled':'')+' onclick="unlockCard('+c+')">Buy · '+price+' coins</button>')+'</div></div>'
-  }).join('')
+ const stocked=Object.keys(cardUpgrades).map(Number).filter(c=>!seasonalIds.includes(c)||save.unlockedCards.includes(c));
+ return '<p class="note">Buy a card with coins, then choose a matching slot. Food and specials come in pairs. ★ cards come as singles.</p>'+
+  btn('Edit my deck · 40 cards','deckEditor()','mint')+stocked.map(c=>shopCard(c)).join('')
 }
-function unlockCard(c){
- const item=cardUpgrades[c];
- if(!item||save.unlockedCards.includes(c)||save.coins<item.price)return;
- save.coins-=item.price;save.unlockedCards.push(c);
- const scroll=$('stock').scrollTop;persist();nav();shop(3,scroll);tone([440,660,880])
+function shopCard(c,monthly=false){
+ const price=cardPrice(c,monthly),owned=save.unlockedCards.includes(c);
+ const inDeck=starterSlots.some(slot=>equippedCard(slot)===c);
+ return '<div class="toolrow stockcard">'+tile(c)+'<div><small>'+deckLabel(c)+' · '+foods[c][3]+' '+(foods[c][3]===1?'copy':'copies')+'</small><p>'+cardText(c)+'</p>'+
+  (owned?btn(inDeck?'In deck · edit':'Add to deck',inDeck?'deckEditor()':'deckEditor('+c+')','mint'):
+  '<button class="yellow" '+(price===null||save.coins<price?'disabled':'')+' onclick="unlockCard('+c+','+monthly+','+price+')">Buy · '+price+' coins</button>')+'</div></div>'
 }
+function unlockCard(c,monthly,shownPrice){
+ if(!Object.hasOwn(cardUpgrades,c)||save.unlockedCards.includes(c))return;
+ const price=cardPrice(c,monthly);
+ if(price===null||price!==shownPrice){shop(monthly?4:3);return}
+ if(save.coins<price)return;
+ save.coins-=price;save.unlockedCards.push(c);
+ const scroll=$('stock').scrollTop;persist();nav();shop(monthly?4:3,scroll);tone([440,660,880])
+}
+const seasonalStart=47;
+const seasonalIds=Object.keys(cardUpgrades).map(Number).filter(c=>c>=seasonalStart);
+function monthlyStock(now=new Date()){
+ const year=now.getUTCFullYear(),month=now.getUTCMonth(),period=year*12+month;
+ const seasonal=[seasonalIds[month],seasonalIds[(month+1+year%5)%seasonalIds.length]];
+ const sale=Array.from({length:4},(_,i)=>23+(period*5+i)%24);
+ return {seasonal,sale,name:new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'}).format(now),
+  ends:new Date(Date.UTC(year,month+1,1)).toISOString().slice(0,10)}
+}
+function cardPrice(c,monthly=false){
+ const {seasonal,sale}=monthlyStock();
+ if(seasonalIds.includes(c)&&!seasonal.includes(c))return null;
+ return monthly&&sale.includes(c)?Math.floor(cardUpgrades[c].price*.75):cardUpgrades[c].price
+}
+function monthlyCollection(){
+ const {seasonal,sale,name,ends}=monthlyStock();
+ return '<div class="month-header"><h3>'+name+' menu</h3><p>Two seasonal cards and four discounted picks. Rotates '+ends+' at 00:00 UTC. Purchased cards stay in your collection.</p></div>'+
+ [...seasonal,...sale].map(c=>shopCard(c,true)).join('')
+}
+function playerHub(){
+ modal('Players & progress','<div class="guide-panel"><h3>This browser</h3><p>'+cleared()+' campaign levels cleared · '+save.coins+' coins · '+save.unlockedCards.length+' shop cards unlocked.</p>'+
+ btn('Export progress','exportProgress()','yellow')+btn('Import progress','chooseBackup()','mint')+'</div>'+
+ '<div class="guide-panel"><h3>Play together</h3><p>Play a friend on this device with two matching decks, or print your decks for a table match.</p>'+
+ btn('Two players','start(false)')+btn('Print cards and rules','tabletop()')+'</div>'+
+ '<div class="guide-panel"><h3>Online play</h3><p>Sign-in, cross-device sync and ranked matches would use an online service to store progress and verify match results. For now you can move your progress with a backup file.</p></div>'+btn('Close','closeBox()'));
+}
+function exportProgress(){
+ const blob=new Blob([JSON.stringify({game:'Kitchen Chaos',version:1,progress:save},null,2)],{type:'application/json'});
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(blob);link.download='kitchen-chaos-progress.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function cleanBackup(raw){
+ if(raw?.game!=='Kitchen Chaos'||raw.version!==1||!raw.progress||typeof raw.progress!=='object')throw Error('Choose a Kitchen Chaos progress file.');
+ const p=raw.progress;
+ const coins=Number.isSafeInteger(p.coins)&&p.coins>=0?p.coins:0;
+ const list=(value,test)=>Array.isArray(value)?[...new Set(value.filter(test))]:[];
+ const owned=[...new Set([0,...list(p.owned,i=>Number.isInteger(i)&&i>=0&&i<skins.length)])];
+ const cardBacks=[...new Set([0,...list(p.backs,i=>Number.isInteger(i)&&i>=0&&i<backs.length)])];
+ const unlockedCards=list(p.unlockedCards,i=>Number.isInteger(i)&&Object.hasOwn(cardUpgrades,i));
+ const deckSlots={},equipped=new Set();
+ for(const slot of starterSlots){
+  const id=p.deckSlots?.[slot];
+  if(!bunCard(slot)&&unlockedCards.includes(id)&&!equipped.has(id)&&category(slot)===category(id)){deckSlots[slot]=id;equipped.add(id)}
+ }
+ const levels=tools.map((_,i)=>[1,2,3].includes(p.levels?.[i])?p.levels[i]:0);
+ return {coins,owned,skin:owned.includes(p.skin)?p.skin:0,backs:cardBacks,back:cardBacks.includes(p.back)?p.back:0,
+  unlockedCards,deckSlots,levels,tool:Number.isInteger(p.tool)&&levels[p.tool]>0?p.tool:-1,
+  wins:Number.isSafeInteger(p.wins)&&p.wins>=0?p.wins:0,
+  stars:challenges.map((_,i)=>[1,2,3].includes(p.stars?.[i])?p.stars[i]:0),sound:p.sound!==false,trained:p.trained===true,fast:p.fast===true}
+}
+let pendingBackup=null;
+function chooseBackup(){
+ pendingBackup=null;
+ modal('Import progress','<p>Choose a backup file. You can review it before replacing this browser’s progress.</p><input aria-label="Progress file" type="file" accept=".json,application/json" onchange="readBackup(this)"><p id="importNote" role="status"></p>'+btn('Back','playerHub()'));
+}
+async function readBackup(input){
+ const file=input.files[0];
+ if(!file)return;
+ try{
+  if(file.size>100000)throw Error('This file is too large.');
+  pendingBackup=cleanBackup(JSON.parse(await file.text()));
+  modal('Restore this backup?','<p>'+pendingBackup.coins+' coins · '+pendingBackup.stars.filter(Boolean).length+' levels cleared. Restoring replaces progress in this browser.</p>'+btn('Restore progress','restoreBackup()','yellow')+btn('Cancel','playerHub()'))
+ }catch(error){
+  const note=$('importNote');
+  if(note)note.textContent=error instanceof SyntaxError?'This file is not readable JSON.':error.message
+ }
+}
+function restoreBackup(){
+ if(!pendingBackup||active&&!over)return;
+ save=pendingBackup;pendingBackup=null;persist();nav();playerHub()
+}
+
 function deckEditor(card){
  const chooseCard=save.unlockedCards.includes(card);
  const options=starterSlots.filter(slot=>!bunCard(slot)&&(!chooseCard||category(slot)===category(card)));
@@ -835,8 +1018,8 @@ function paintBack(){
 }
 function shop(tab=3,keep=0){
  const back=btn(active&&over?'Home':'Back',active&&over?'home()':'closeBox()','yellow');
- let tabs=[[3,'Cards'],[0,'Powers'],[1,'Skins'],[2,'Card backs']].map(([i,t])=>btn(t,'shop('+i+')',tab===i?'mint':'')).join('');
- let content=tab===3?collection():tab===0?'<p class="note">Equip one power for solo or campaign fights. Use it once before attacking. Changes apply next match.</p>'+tools.map((name,i)=>{
+ let tabs=[[3,'Cards'],[4,'Monthly'],[0,'Powers'],[1,'Skins'],[2,'Card backs']].map(([i,t])=>btn(t,'shop('+i+')',tab===i?'mint':'')).join('');
+ let content=tab===4?monthlyCollection():tab===3?collection():tab===0?'<p class="note">Equip one power for solo or campaign fights. Use it once before attacking. Changes apply next match.</p>'+tools.map((name,i)=>{
  let l=save.levels[i],price=costs[l],selected=save.tool===i;
  return '<div class="toolrow"><h3>'+pic([11,4,9,8,10,0,12,16][i])+name+' • '+(l?'Lv. '+l:'Locked')+'</h3><small>'+skill(i,l||1)+'</small>'+(l&&l<3?'<small>Next level • '+skill(i,l+1)+'</small>':'')+'<div class="row">'+(l?btn(selected?'Unequip':'Equip','equip('+i+')',selected?'mint':''):'')+(l<3?'<button class="yellow" '+(save.coins<price?'disabled':'')+' onclick="upgrade('+i+')">'+(l?'Upgrade':'Unlock')+' • '+price+' coins</button>':'Max level')+'</div></div>'
  }).join(''):'<p class="note">'+(tab===1?'Change your chef and kitchen colors.':'Customize your mystery deck and hidden cards.')+'</p><div class="goods">'+(tab===1?skins:backs).map((s,i)=>{
@@ -859,9 +1042,9 @@ function buy(i,tab){
  refreshStore(tab)
 }
 
-function start(cpu,rookie=true,practice=false,n=0){
+function start(cpu,rookie=true,practice=false,n=0,mode=0){
  if(n&&(!allowed(n)||!cpu||practice))return;
- stage=n;bossPhase=1;rule=n?challenges[n-1][2]:'classic';heat=0;
+ stage=n;matchMode=[0,1,2].includes(mode)?mode:0;hintsUsed=takebacksUsed=0;historyMoves=[];bossPhase=1;rule=n?challenges[n-1][2]:'classic';heat=0;
  if(stage)rookie=stage<=10;
  if(!practice)clearTutorialLink();
  stopClock();epoch++;clearTimeout(timer);closeBox();$('curtain').close();active=true;busy=false;easy=rookie;practiceMode=practice;
@@ -938,6 +1121,10 @@ function award(n){
 }
 function useTool(){
  if(!human()||!settleClock()||used||tool<0||attacksPlayed||drawChoice)return;
+ const priorMoves=stage?historyMoves.slice():null;
+ recordMove();
+ const spentBefore=used;
+ try{
  if(tool===0){
   if(!hands[0].some(c=>foods[c][2]&&foods[c][2]+10+level*10>lastValue()))return;
   boost=10+level*10;log='Hot Sauce adds '+boost+' to your next food this turn.'
@@ -978,6 +1165,9 @@ function useTool(){
   clearPile();award(2);log='Pan Lid blocked the hit. Attack now.'
  }
  used=true;tone([523,784,988]);render();sparks(...center($('power')))
+ }finally{
+  if(stage&&used===spentBefore)historyMoves=priorMoves
+ }
 }
 function drawAvailable(source,player=turn){
  if(source==='special')return drawsLeft===2&&(specialDeck[player].length||specialDiscard[player].length);
@@ -1007,6 +1197,7 @@ function topUp(player,index){
 function swapCard(source,index){
  if(phase!=='draw'||!drawsLeft||!drawAvailable(source)||!settleClock())return;
  const p=turn,h=hands[p],old=h[index];
+ recordMove();
  let card;
  if(source==='special'){
   card=stockedSpecial(p);drawsLeft=0
@@ -1027,11 +1218,16 @@ function act(i){
  if(i>=0&&drawChoice)return swapCard(drawChoice,i);
  if(i<0&&attacksPlayed)return;
  const card=hands[turn][i];
+ if(stage){
+  if(i>=0&&!valid(card)&&(total()||hands[0].some(valid)))return;
+  if(i<0&&total()>=hp[0])return modal('Take the hit?','<p>This hit uses your remaining HP.</p>'+btn('Take '+total()+' damage','closeBox();launch(-1)','pink')+btn('Cancel','closeBox()'));
+  return launch(i)
+ }
  if(practiceMode||!save.fast||i<0||!valid(card))return inspect(i);
  launch(i)
 }
 function passAttack(){
- if(human()&&attacksPlayed&&settleClock())advanceTurn(1-turn)
+ if(human()&&attacksPlayed&&settleClock()){recordMove();advanceTurn(1-turn)}
 }
 function center(node){let r=node.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}
 function effect(node,style,frames,ms){
@@ -1066,6 +1262,7 @@ async function launch(i){
 function play(i){
  if(over||!settleClock())return;
  let p=turn,h=hands[p],other=1-p,next=other,c=h[i],who=names[p];
+ recordMove();
  phase='play';drawChoice=null;drawsLeft=0;
  if(i===-1){
   let d=total();if(!d)return;
@@ -1129,12 +1326,13 @@ function bot(){
   }
  }
  if(attacksPlayed){
+  if(stage&&stage<=4)return advanceTurn(0);
   const index=h.findIndex(c=>valid(c)&&!bunCard(c));
   return index>=0?launch(index):advanceTurn(0)
  }
  let opts=h.filter(valid),pick;
 
- if(stage&&stage<=3&&pile.length&&hp[1]>total()&&Math.random()<.33)return launch(-1);
+ if(stage&&stage<=5&&pile.length&&hp[1]>total()&&Math.random()<.60)return launch(-1);
  if(easy&&!practiceMode&&pile.length&&total()<85&&hp[1]>total()&&Math.random()<.45)return launch(-1);
  if((!easy||practiceMode)&&total()>=50)pick=opts.find(reverses)??opts.find(blocks);
  pick??=opts.find(healing)??opts.find(c=>c===12);
@@ -1207,8 +1405,17 @@ function render(){
  $('power').disabled=tool===0?!h.some(c=>foods[c][2]&&foods[c][2]+10+level*10>last):tool===1||tool===5?hp[0]===maxHP(0):tool===4?!h.some(c=>foods[c][2]&&![6,7].includes(c)):tool===2?(!d||d>40+level*30):tool===7&&(!h.some(c=>foods[c][2]&&!bunCard(c))||!specialDeck[0].length&&!specialDiscard[0].length);
  $('hand').innerHTML=h.map((c,i)=>{
  let [name,icon,damage,,effect]=foods[c],disabled=locked,dim=!drawChoice&&!toss&&!valid(c);
- return '<button class="card '+(!damage?'power':bunCard(c)?'bun':'')+(uniqueCard(c)?' rare':'')+(dim?' dim':'')+(!locked&&refilledSlot===i?' fresh':'')+'" '+(disabled?'disabled':'')+' onclick="act('+i+')"><strong>'+((damage?'+'+strength(c):'Special')+(uniqueCard(c)?' ★':''))+'</strong><i>'+pic(c)+'</i>'+name+'<em>'+(drawChoice?'Replace this card':toss?'Discard':dim?'Why locked?':effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
+ return '<button class="card '+(!damage?'power':bunCard(c)?'bun':'')+(uniqueCard(c)?' rare':'')+(dim?' dim':'')+(!locked&&refilledSlot===i?' fresh':'')+'" '+(disabled?'disabled':'')+' onclick="act('+i+')"><strong>'+((damage?'+'+strength(c):'Special')+(uniqueCard(c)?' ★':''))+'</strong><i>'+pic(c)+'</i>'+name+'<em>'+(drawChoice?'Replace this card':toss?'Discard':dim?(stage?'Unavailable':'Why locked?'):effect||(damage===50?'Burger half':'Attack'))+'</em></button>'
  }).join('');
+ $('helpBar').hidden=!stage||over;
+ if(stage&&!over){
+  $('helpMode').textContent=modes[matchMode].name+' '+stars(modes[matchMode].stars);
+  $('helpHint').textContent='Hint · '+(3-hintsUsed);
+  $('helpHint').disabled=locked||hintsUsed>=3;
+  $('helpUndo').textContent='Takeback · '+(3-takebacksUsed);
+  $('helpUndo').disabled=!historyMoves.length||takebacksUsed>=3;
+ }
+ $('hint').hidden=!!stage;
  $('hint').textContent=practiceMode?(drawing?'Tap a draw pile to swap a card, or tap a card to preview a move.':'Tap a card to preview your move.'):tool>=0&&!used?tools[tool]+' • '+skill(tool,level):h.includes(6)||h.includes(7)?'Keep your bun! Find the other half for an instant win.':'Collect both buns or knock your rival down to zero HP.';
  clearTimeout(timer);if(wait&&!over)timer=setTimeout(bot,practiceMode?(drawing?950:1550):(drawing?560:720))
 }
