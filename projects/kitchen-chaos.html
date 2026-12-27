@@ -24,8 +24,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #1675ff;outline-offset:3p
 <main>
   <img src="/assets/kitchen-chaos-cover.svg" alt="Kitchen Chaos chef holding food cards" width="880" height="440">
   <h1>Kitchen Chaos</h1>
-  <p>Sign in with a ChatGPT account each time you visit to play.</p>
-  <a id="play" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Sign in to play</a>
+  <p>Try a game as a guest, or sign in to keep your progress.</p>
+  <a id="try" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/try">Try without signing in</a>
+  <a class="secondary" id="play" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Sign in to play</a>
   <a class="secondary" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/?mode=tutorial">Sign in for the tutorial</a>
   <section id="backup" hidden>
     <p>Played here before? Export your save, then import it from <strong>Players &amp; progress</strong> after you sign in.</p>
@@ -35,6 +36,9 @@ a:focus-visible,button:focus-visible{outline:4px solid #1675ff;outline-offset:3p
 <script>
 const play=document.getElementById('play');
 if(location.hash==='#tutorial'){
+  const guest=document.getElementById('try');
+  guest.href+='?mode=tutorial';
+  guest.textContent='Try the tutorial as a guest';
   play.href+='?mode=tutorial';
   play.textContent='Sign in to play the tutorial';
 }
