@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-ZpSEeATPjgJdCAkP438COzaNAhCL681CmDlDM8BDYes='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-NpfyIQNvG46aehvDU2/AIE+7D5xVFmq1BG6PTBUxSwk='; base-uri 'none'; form-action 'none'">
 <title>Kitchen Chaos · Play</title>
 <style>
 *{box-sizing:border-box}
@@ -23,35 +23,43 @@ a:focus-visible,button:focus-visible{outline:4px solid #1675ff;outline-offset:3p
 </style>
 </head>
 <body>
-<main>
+<main id="savePage" hidden>
   <img src="/assets/kitchen-chaos-cover.svg" alt="Kitchen Chaos chef holding food cards" width="880" height="440">
   <h1>Kitchen Chaos</h1>
-  <p>Sign in with a ChatGPT account to play solo or invite a friend. Your progress saves in this browser for your account.</p>
-  <a id="try" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Sign in to play</a>
-  <a class="secondary" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/?mode=tutorial">Sign in for the tutorial</a>
+  <p>Export a save from the older LWYZ version, then import it in the game under Players &amp; progress.</p>
+  <a id="try" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Play Kitchen Chaos</a>
+  <a class="secondary" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/?mode=tutorial">Play the tutorial</a>
+  <p id="noBackup">No older Kitchen Chaos save was found in this browser.</p>
   <section id="backup" hidden>
     <p>Export progress from the older LWYZ version. Import it under Players &amp; progress in the game.</p>
     <button class="secondary" id="export">Export this browser’s save</button>
   </section>
 </main>
+<noscript><p><a href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Open Kitchen Chaos</a></p></noscript>
 <script>
-if(location.hash==='#tutorial'){
-  const play=document.getElementById('try');
-  play.href+='?mode=tutorial';
-  play.textContent='Sign in for the tutorial';
+const destination=new URL('https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/');
+const query=new URLSearchParams(location.search);
+const room=query.get('room');
+if(room&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(room))destination.searchParams.set('room',room);
+else if(location.hash==='#tutorial'||query.get('mode')==='tutorial')destination.searchParams.set('mode','tutorial');
+if(query.get('backup')!=='1'){
+  location.replace(destination.href);
+}else{
+  document.getElementById('savePage').hidden=false;
+  try{
+    const oldSave=JSON.parse(localStorage.getItem('kc-v2')||'null');
+    if(oldSave&&typeof oldSave==='object'){
+      document.getElementById('noBackup').hidden=true;
+      document.getElementById('backup').hidden=false;
+      document.getElementById('export').onclick=()=>{
+        const data=new Blob([JSON.stringify({game:'Kitchen Chaos',version:1,progress:oldSave})],{type:'application/json'});
+        const link=document.createElement('a');
+        link.href=URL.createObjectURL(data);link.download='kitchen-chaos-progress.json';link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+      };
+    }
+  }catch{}
 }
-try{
-  const oldSave=JSON.parse(localStorage.getItem('kc-v2')||'null');
-  if(oldSave&&typeof oldSave==='object'){
-    document.getElementById('backup').hidden=false;
-    document.getElementById('export').onclick=()=>{
-      const data=new Blob([JSON.stringify({game:'Kitchen Chaos',version:1,progress:oldSave})],{type:'application/json'});
-      const link=document.createElement('a');
-      link.href=URL.createObjectURL(data);link.download='kitchen-chaos-progress.json';link.click();
-      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-    };
-  }
-}catch{}
 </script>
 </body>
 </html>
