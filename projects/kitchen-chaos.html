@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kitchen Chaos · Sign in to play</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-KoYrde77aJzvXv+gqdJjOUoSmIv5OA4I0bhaDpJ1LGE='; base-uri 'none'; form-action 'none'">
+<title>Kitchen Chaos · Play</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 26%,#c7fbef,#49c7db 74%);color:#311d35;font:700 17px/1.5 "Trebuchet MS",Arial,sans-serif}
@@ -24,23 +26,19 @@ a:focus-visible,button:focus-visible{outline:4px solid #1675ff;outline-offset:3p
 <main>
   <img src="/assets/kitchen-chaos-cover.svg" alt="Kitchen Chaos chef holding food cards" width="880" height="440">
   <h1>Kitchen Chaos</h1>
-  <p>Try a game as a guest, or sign in to keep your progress.</p>
-  <a id="try" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/try">Try without signing in</a>
-  <a class="secondary" id="play" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/">Sign in to play</a>
-  <a class="secondary" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/?mode=tutorial">Sign in for the tutorial</a>
+  <p>Play as a guest. Progress resets when you reload or close the game.</p>
+  <a id="try" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/try">Play Kitchen Chaos</a>
+  <a class="secondary" href="https://kitchen-chaos-card-game.localmonkey1.chatgpt.site/try?mode=tutorial">Play the tutorial</a>
   <section id="backup" hidden>
-    <p>Played here before? Export your save, then import it from <strong>Players &amp; progress</strong> after you sign in.</p>
+    <p>Keep a copy of progress from an older version of the game.</p>
     <button class="secondary" id="export">Export this browser’s save</button>
   </section>
 </main>
 <script>
-const play=document.getElementById('play');
 if(location.hash==='#tutorial'){
   const guest=document.getElementById('try');
   guest.href+='?mode=tutorial';
   guest.textContent='Try the tutorial as a guest';
-  play.href+='?mode=tutorial';
-  play.textContent='Sign in to play the tutorial';
 }
 try{
   const oldSave=JSON.parse(localStorage.getItem('kc-v2')||'null');
