@@ -5,208 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Outpost Clash | LWYZ Games</title>
 <link rel="canonical" href="https://www.lwyz.org/projects/outpost-clash.html">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#181526;color:#fff7de;font:16px/1.45 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:22px clamp(12px,4vw,40px) 40px}a{color:#8de9cf}h1{font-size:clamp(2.7rem,8vw,5rem);line-height:.95;margin:12px 0;letter-spacing:-.06em}p{margin:8px 0 16px}.hud,.controls,.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hud{justify-content:space-between;margin:18px 0 8px}.hud span{background:#302841;border-radius:8px;padding:6px 10px}.field{height:clamp(180px,36vw,300px);position:relative;overflow:hidden;border:3px solid #514264;border-radius:15px;background:repeating-linear-gradient(155deg,#d3edf1 0 55px,#c6e4ec 56px 111px)}.field:before{content:'';position:absolute;inset:auto 0 0;height:32%;background:#b7ac72;border-top:5px solid #efdb8f}.towers{position:absolute;inset:auto 2% 22%;display:flex;justify-content:space-between;pointer-events:none}.base{font-weight:900;font-size:clamp(16px,4vw,30px);color:#fff;background:#176357;border:3px solid #fff;border-radius:10px 10px 2px 2px;padding:8px 6px;text-align:center;min-width:9%}.base:last-child{background:#973d56}.base small{display:block;font-size:.55em}.unit{position:absolute;bottom:26%;font-size:clamp(20px,4.5vw,40px);transform:translateX(-50%);z-index:2;line-height:1;min-width:25px;text-align:center}.unit span{display:block;animation:bob .42s infinite alternate ease-in-out}.unit i{display:block;height:4px;margin:4px auto;background:#176357;border:1px solid #fff;border-radius:5px}.unit.enemy i{background:#a62745}.unit.wheels span{animation:roll .28s infinite alternate ease-in-out}.unit.hover span{animation:float .8s infinite alternate ease-in-out}.unit.hit span{filter:brightness(1.5);opacity:.63}@keyframes bob{to{transform:translateY(-7px) rotate(8deg)}}@keyframes roll{to{transform:translateY(-2px) rotate(-9deg)}}@keyframes float{to{transform:translateY(-13px)}}.field.paused .unit span{animation-play-state:paused}.controls{margin:12px 0}button,select{font:inherit}button{background:#f8d06d;color:#24172d;border:0;border-radius:9px;padding:9px 12px;font-weight:750;cursor:pointer}button.secondary{background:#544568;color:white}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #8de9cf;outline-offset:3px}select{background:#302841;color:white;padding:7px;border-radius:8px}#status{min-height:1.6em;margin:9px 0;color:#8de9cf;font-weight:700}dialog{max-width:min(92vw,500px);color:white;background:#302841;border:2px solid #756086;border-radius:12px;padding:20px}dialog::backdrop{background:#181526bb}.shop-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-bottom:1px solid #756086;padding:12px 0}.shop-row p{margin:3px 0;font-size:.9rem}dialog h2{margin:0 0 4px}@media(prefers-reduced-motion:reduce){.unit span{animation:none}}
-</style>
+<link rel="stylesheet" href="/assets/outpost-clash/style.css">
 </head>
-<body><main>
-<a href="/games.html">← LWYZ Games</a>
-<h1>Outpost Clash</h1>
-<p>Deploy machines, upgrade your income, and break through the rival base.</p>
-<div class="hud"><div class="stats"><span id="coins"></span><span id="income"></span></div><label>Rival <select id="rival"><option value="balanced">Balanced</option><option value="adaptive">Adaptive</option></select></label></div>
-<div id="field" class="field" aria-label="Battlefield"><div class="towers"><div class="base">▲<small id="home"></small></div><div class="base">▼<small id="enemy"></small></div></div><div id="units"></div></div>
-<div id="status" role="status"></div>
-<div class="controls" id="deploy"></div>
-<div class="controls"><button id="upgrade">Upgrade income</button><button id="shop" class="secondary">Weapon shop</button><button id="start" class="secondary">Start battle</button><button id="pause" class="secondary">Pause</button></div>
-<dialog id="store"><h2>Weapon shop</h2><p>Spend coins to unlock a weapon for the current battle, then pay its deploy cost to send it out.</p><div id="stock"></div><form method="dialog"><button class="secondary" style="margin-top:14px">Back to battle</button></form></dialog>
-</main><script>
-'use strict';
-const weapons = {
-  spring: {name:'Spring Bot', icon:'🤖', style:'spring', cost:20, hp:26, damage:5, speed:7, range:4, delay:.65, unlock:0, note:'A quick front-line machine.'},
-  roller: {name:'Gear Roller', icon:'⚙️', style:'wheels', cost:35, hp:55, damage:8, speed:4, range:4, delay:.9, unlock:0, note:'A sturdy machine that rolls into close combat.'},
-  spark: {name:'Spark Glider', icon:'🛸', style:'hover', cost:45, hp:22, damage:7, speed:6, range:15, delay:.8, unlock:55, note:'Hovers and fires from a distance.'},
-  thumper: {name:'Thumper', icon:'🛞', style:'wheels', cost:70, hp:85, damage:18, speed:3, range:5, delay:1.1, unlock:90, note:'Slow and tough, with a heavy hit.'}
-};
-const el = id => document.getElementById(id);
-const baseMax = 160;
-const rates = [5, 8, 12, 17, 23];
-const prices = [30, 50, 75, 105];
-let game, last = performance.now();
-const field = el('field');
-const shop = el('store');
-const buttons = new Map();
-const shopButtons = new Map();
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<div class="hud" id="hud">
+  <a href="/games.html">← LWYZ Games</a>
+  <span class="chips">
+    <span class="plate chip gold" title="Coins" data-icon="coin"><span id="bank">0</span></span>
+    <span class="plate chip" title="Cities in your empire" data-icon="flag"><span id="cities">0</span></span>
+    <span class="plate chip violet" title="Evolution" data-icon="evolve"><span id="evo">0</span></span>
+    <button id="mute" class="plate" aria-label="Sound on or off"></button>
+    <button class="plate" data-go="help" data-icon="help" aria-label="How to play"></button>
+  </span>
+</div>
 
-function reset() {
-  game = {coins:55, tier:0, hp:[baseMax,baseMax], units:[], unlocked:new Set(['spring','roller']), active:false, paused:false, over:false, nextEnemy:3, lastDeploy:'spring'};
-  el('units').replaceChildren();
-  el('rival').disabled = false;
-  el('status').textContent = 'Choose a rival, then start the battle.';
-  refresh();
-}
-function makeButton(container, label, action) {
-  const button = document.createElement('button');
-  button.textContent = label;
-  button.addEventListener('click', action);
-  container.append(button);
-  return button;
-}
-function spawn(key, side) {
-  const spec = weapons[key];
-  const view = document.createElement('div');
-  view.className = 'unit ' + spec.style + (side ? ' enemy' : '');
-  view.title = spec.name;
-  view.setAttribute('aria-hidden','true');
-  const icon = document.createElement('span');
-  icon.textContent = spec.icon;
-  const bar = document.createElement('i');
-  view.append(icon, bar);
-  el('units').append(view);
-  const unit = {key, side, x:side ? 89 : 11, health:spec.hp, cooldown:0, flash:0, view, bar};
-  game.units.push(unit);
-  draw(unit);
-}
-function draw(unit) {
-  unit.view.style.left = unit.x + '%';
-  unit.bar.style.width = Math.max(0, unit.health / weapons[unit.key].hp * 100) + '%';
-  unit.view.classList.toggle('hit', unit.flash > 0);
-}
-function deploy(key) {
-  if (!game.active || game.paused || !game.unlocked.has(key) || game.coins < weapons[key].cost) return;
-  game.coins -= weapons[key].cost;
-  game.lastDeploy = key;
-  spawn(key, 0);
-  refresh();
-}
-for (const [key, spec] of Object.entries(weapons)) {
-  buttons.set(key, makeButton(el('deploy'), spec.icon + ' ' + spec.name + ' · ' + spec.cost, () => deploy(key)));
-  if (!spec.unlock) continue;
-  const row = document.createElement('div');
-  row.className = 'shop-row';
-  const info = document.createElement('div');
-  const name = document.createElement('strong');
-  name.textContent = spec.name;
-  const detail = document.createElement('p');
-  detail.textContent = spec.note + ' Deploy: ' + spec.cost + ' coins.';
-  info.append(name, detail);
-  row.append(info);
-  el('stock').append(row);
-  shopButtons.set(key, makeButton(row, '', () => {
-    if (!game.active || game.paused || game.unlocked.has(key) || game.coins < spec.unlock) return;
-    game.coins -= spec.unlock;
-    game.unlocked.add(key);
-    refresh();
-  }));
-}
-function refresh() {
-  const running = game.active && !game.paused;
-  el('coins').textContent = 'Coins: ' + Math.floor(game.coins);
-  el('income').textContent = '+' + rates[game.tier] + ' coins / sec';
-  el('home').textContent = Math.max(0, game.hp[0]) + ' HP';
-  el('enemy').textContent = Math.max(0, game.hp[1]) + ' HP';
-  for (const [key, button] of buttons) {
-    button.hidden = !game.unlocked.has(key);
-    button.disabled = !running || game.coins < weapons[key].cost;
-  }
-  for (const [key, button] of shopButtons) {
-    const owned = game.unlocked.has(key);
-    button.textContent = owned ? 'Unlocked' : 'Unlock · ' + weapons[key].unlock;
-    button.disabled = owned || !running || game.coins < weapons[key].unlock;
-  }
-  const price = prices[game.tier];
-  el('upgrade').textContent = price === undefined ? 'Max income' : 'Upgrade income · ' + price;
-  el('upgrade').disabled = !running || price === undefined || game.coins < price;
-  el('start').textContent = game.active || game.over ? 'New battle' : 'Start battle';
-  el('pause').textContent = game.paused ? 'Resume' : 'Pause';
-  el('pause').disabled = !game.active;
-  field.classList.toggle('paused', !running || shop.open);
-}
-el('upgrade').onclick = () => {
-  const price = prices[game.tier];
-  if (!game.active || game.paused || price === undefined || game.coins < price) return;
-  game.coins -= price;
-  game.tier += 1;
-  refresh();
-};
-el('shop').onclick = () => { shop.showModal(); refresh(); };
-shop.addEventListener('close', refresh);
-el('start').onclick = () => {
-  reset();
-  game.active = true;
-  el('rival').disabled = true;
-  el('status').textContent = 'Battle started.';
-  refresh();
-};
-el('pause').onclick = () => {
-  game.paused = !game.paused;
-  el('status').textContent = game.paused ? 'Battle paused.' : 'Battle resumed.';
-  refresh();
-};
-function opponentChoice() {
-  if (el('rival').value === 'adaptive') {
-    return {spring:'roller', roller:'spark', spark:'spring', thumper:'spark'}[game.lastDeploy];
-  }
-  const roll = Math.random();
-  return roll < .53 ? 'spring' : roll < .81 ? 'roller' : roll < .96 ? 'spark' : 'thumper';
-}
-function step(dt) {
-  game.coins = Math.min(999, game.coins + dt * rates[game.tier]);
-  game.nextEnemy -= dt;
-  if (game.nextEnemy <= 0) {
-    const choice = opponentChoice();
-    spawn(choice, 1);
-    game.nextEnemy = 3.5 + weapons[choice].cost / 11 + Math.random() * 1.5;
-  }
-  const targets = game.units.filter(unit => unit.health > 0);
-  const strikes = [];
-  for (const unit of targets) {
-    const spec = weapons[unit.key];
-    const direction = unit.side ? -1 : 1;
-    let nearest = null;
-    let distance = Math.abs((unit.side ? 8 : 92) - unit.x);
-    for (const rival of targets) {
-      const gap = Math.abs(unit.x - rival.x);
-      if (rival.side !== unit.side && gap < distance) {
-        nearest = rival;
-        distance = gap;
-      }
-    }
-    unit.cooldown -= dt;
-    unit.flash -= dt;
-    if (distance <= spec.range) {
-      if (unit.cooldown <= 0) {
-        strikes.push({target:nearest, side:1 - unit.side, amount:spec.damage});
-        unit.cooldown = spec.delay;
-      }
-    } else {
-      const toward = nearest ? Math.sign(nearest.x - unit.x) : direction;
-      unit.x += toward * Math.min(dt * spec.speed, distance - spec.range);
-    }
-  }
-  for (const {target,side,amount} of strikes) {
-    if (target) { target.health -= amount; target.flash = .12; }
-    else game.hp[side] -= amount;
-  }
-  for (const unit of game.units) {
-    if (unit.health <= 0) unit.view.remove();
-    else draw(unit);
-  }
-  game.units = game.units.filter(unit => unit.health > 0);
-  if (game.hp.some(hp => hp <= 0)) {
-    game.active = false;
-    game.over = true;
-    el('rival').disabled = false;
-    el('status').textContent = game.hp.every(hp => hp <= 0) ? 'Draw! Both bases fell.' : game.hp[1] <= 0 ? 'Victory! The rival base fell.' : 'The rival wins. Your base fell.';
-  }
-}
-function frame(now) {
-  if (game.active && !game.paused && !shop.open) {
-    step(Math.min((now - last) / 1000, .1));
-    refresh();
-  }
-  last = now;
-  requestAnimationFrame(frame);
-}
-reset();
-requestAnimationFrame(frame);
-</script></body></html>
+<section id="home">
+  <svg class="logo" viewBox="0 0 640 260" role="img" aria-label="Outpost Clash">
+    <defs>
+      <linearGradient id="cool" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#ffffff"/><stop offset=".55" stop-color="#8ff4ff"/><stop offset=".56" stop-color="#35c6e8"/><stop offset="1" stop-color="#2a8fd0"/></linearGradient>
+      <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#fff7a8"/><stop offset=".55" stop-color="#ffd23f"/><stop offset=".56" stop-color="#ff9a1f"/><stop offset="1" stop-color="#f0611f"/></linearGradient>
+    </defs>
+    <path d="M320 4l52 40 70-18 4 56 86 8-46 52 56 46-84 14 4 52-76-20-44 24-38-28-70 26-12-50-90 4 44-52-66-42 82-24-18-56 78 14z" fill="#ff4f9e" stroke="#171433" stroke-width="7" stroke-linejoin="round"/>
+    <g transform="rotate(-4 320 130)">
+      <text x="320" y="117" font-size="100" textLength="540" lengthAdjust="spacingAndGlyphs" fill="#171433" stroke="#171433" stroke-width="24">OUTPOST</text>
+      <text x="320" y="108" font-size="100" textLength="540" lengthAdjust="spacingAndGlyphs" fill="url(#cool)" stroke="#171433" stroke-width="12">OUTPOST</text>
+      <text x="320" y="232" font-size="128" textLength="480" lengthAdjust="spacingAndGlyphs" fill="#171433" stroke="#171433" stroke-width="26">CLASH</text>
+      <text x="320" y="221" font-size="128" textLength="480" lengthAdjust="spacingAndGlyphs" fill="url(#warm)" stroke="#171433" stroke-width="12">CLASH</text>
+    </g>
+    <path d="M70 150l-30 52h24l-14 44 54-66H80l20-30zM576 14l-22 40h20l-12 34 44-52h-22l16-22z" fill="#fff36b" stroke="#171433" stroke-width="6" stroke-linejoin="round"/>
+  </svg>
+  <p class="tag">Build your robot army. Grow your empire. Evolve!</p>
+  <div class="parade" id="parade"></div>
+  <button class="plate play" data-go="map" data-icon="swords">Play</button>
+</section>
+
+<section id="map" hidden>
+  <div class="map-frame"><canvas id="map-canvas" aria-hidden="true"></canvas><div id="city-layer"></div></div>
+  <div class="panel target" id="target"></div>
+</section>
+
+<section id="army" hidden>
+  <h2>Your Army</h2>
+  <div class="tabs"><button class="plate" data-tab="units" data-icon="army">Robots</button><button class="plate" data-tab="powers" data-icon="bolt">Abilities</button><button class="plate" data-tab="base" data-icon="shield">Upgrades</button></div>
+  <div class="panel"><p class="tag" id="army-note"></p><div class="cards" id="stock"></div></div>
+</section>
+
+<section id="evolve" hidden>
+  <h2>Evolution Lab</h2>
+  <div class="panel evolve" id="evolve-box"></div>
+</section>
+
+<section id="help" hidden>
+  <h2>How to play</h2>
+  <div class="panel"><ul>
+    <li><b>Battle:</b> spend energy to send robots and destroy the pink fortress. Tanks and launchers can shoot from far away. Every city has a different rival army, so tap it on the map and pick your 4 robots to beat it: spears break armor, bullets beat light robots and flyers, cannons and bombs cannot hit flyers.</li>
+    <li><b>World map:</b> tap a city, then Attack. Each city looks different and many hold a special ability.</li>
+    <li><b>Troops:</b> Recruit them in your cities and Send them along your roads. Troops next to a target join that attack for free. They also stop raids.</li>
+    <li><b>Empire:</b> hold 6 cities to open Pink Citadel.</li>
+    <li><b>Evolve:</b> capture Pink Citadel, then start over with stronger robots and a new one.</li>
+    <li><b>Keys:</b> 1–6 robots, Q W E abilities, T troops, U reactor, P pause.</li>
+  </ul></div>
+</section>
+
+<section id="battle" hidden>
+  <div class="battle-hud">
+    <button id="retreat" class="plate violet" data-icon="map" aria-label="Back to the map"></button>
+    <span class="plate chip"><span id="place"></span></span>
+    <span class="plate chip gold energy" data-icon="bolt"><span id="energy">0</span> <small id="rate"></small></span>
+    <button id="mute2" class="plate" aria-label="Sound and music on or off"></button>
+    <button id="pause" class="plate violet" aria-label="Pause"></button>
+  </div>
+  <div class="arena"><canvas id="field" role="img" aria-label="Battlefield"></canvas></div>
+  <div class="deploy" id="deploy"></div>
+  <div class="powers" id="powers"></div>
+</section>
+</main>
+<nav id="nav">
+  <button class="plate" data-go="home" data-icon="home">Base</button>
+  <button class="plate" data-go="map" data-icon="map">World map</button>
+  <button class="plate" data-go="army" data-icon="army">Army</button>
+  <button class="plate" data-go="evolve" data-icon="evolve">Evolve</button>
+</nav>
+<div class="dialog" id="dialog" hidden></div>
+<script src="/assets/outpost-clash/art.js"></script>
+<script src="/assets/outpost-clash/game.js"></script>
+</body>
+</html>
