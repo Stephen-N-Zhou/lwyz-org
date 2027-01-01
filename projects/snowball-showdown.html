@@ -123,6 +123,8 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
 .forts small{white-space:nowrap}
 .powerbar{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #b1c8cc}.powerbar button{flex:none;background:#d6c2fb;font-size:.8rem;padding:6px 10px}.powerbar button:disabled{background:#ebe2e8;box-shadow:none}.powerbar p{margin:0;color:#314b60;font-size:.76rem}.powerbar button[data-ready=true]{background:var(--power-color,#d6c2fb)}.battle-line strong{min-width:0}.battle-line span{flex:none}.power-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.power-help p{background:#e5f4ee;border:1px solid #aac3c5;border-radius:9px;padding:7px 9px;font-size:.84rem}@media(max-width:460px){.powerbar p{font-size:.68rem}.battle-line{font-size:.72rem}}
 @media(min-width:850px){#battle{max-width:min(100%,max(600px,calc(200svh - 730px)));margin:0 auto}}
+@media(min-width:850px){#battle:has(#coach:not([hidden])){max-width:min(100%,max(590px,calc(200svh - 790px)))}}
+.mode-cards .tile{gap:9px}.mode-cards .tile h3{font-size:1.42rem}.mode-cards .tile p{font-size:.89rem}.mode-cards .tile button[aria-pressed=true]{background:#276b70;color:#fff8e6}.mode-cards dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0 0 6px;font-size:.78rem;width:100%}.mode-cards dt,.mode-cards dd{margin:0}.mode-cards dd{text-align:right;font-weight:800}.panel-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}.panel-actions button{font-size:.78rem}.coach{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center;background:#d6f5ec;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;margin-bottom:7px;color:var(--ink);font-size:.8rem}.coach strong{font-family:var(--display);font-weight:400;background:#236778;color:#fff8df;padding:3px 7px;border-radius:5px;white-space:nowrap}.coach p{margin:0;line-height:1.35}.result-metrics{display:flex;justify-content:center;gap:5px 12px;flex-wrap:wrap;margin:-3px 0 10px;font-size:.73rem;font-weight:800;color:#254d61}.tutorial .tutorial-actions{display:flex;flex-wrap:wrap;gap:8px}.home-art img{filter:drop-shadow(0 9px 0 #245c7126)}@media(max-width:630px){.mode-cards{grid-template-columns:1fr}.panel-actions{gap:5px}.panel-actions button{padding:6px 8px}.coach{font-size:.72rem}.result-metrics{font-size:.65rem;margin-bottom:5px}}
 </style>
 </head>
 <body>
@@ -134,7 +136,8 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
     </div>
     <figure class="home-art"><canvas id="homeArt" width="1000" height="500" aria-hidden="true"></canvas><img id="mascot" alt="An arctic fox snowball champion in an orange parka" width="800" height="800" hidden></figure>
   </section>
-  <section class="panel" id="campaign" hidden><div class="panel-heading"><div><h2>Campaign</h2><p id="campaignSummary"></p></div><button data-screen="home">Home</button></div><div class="chapter-tabs" id="chapters" aria-label="Campaign chapters"></div><div class="grid" id="levels"></div></section>
+  <section class="panel" id="campaign" hidden><div class="panel-heading"><div><h2>Campaign</h2><p id="campaignSummary"></p></div><div class="panel-actions"><button id="campaignDifficulty" data-screen="modes">Difficulty</button><button data-screen="home">Home</button></div></div><div class="chapter-tabs" id="chapters" aria-label="Campaign chapters"></div><div class="grid" id="levels"></div></section>
+  <section class="panel" id="modes" hidden><div class="panel-heading"><div><h2>Choose a difficulty</h2><p>Switch between battles. All three modes unlock the same levels and award the same coins.</p></div><button id="backFromModes">Back</button></div><div class="grid mode-cards" role="group" aria-label="Difficulty" id="modeCards"></div></section>
   <section class="panel" id="shop" hidden><div class="panel-heading"><div><h2>Upgrade shop</h2><p>Spend coins earned in battle. Upgrades apply to your next battle.</p></div><button data-screen="home">Home</button></div><div class="grid" id="stock"></div><p id="shopNote" class="shop-note" aria-live="polite"></p></section>
   <section class="panel" id="locker" hidden><div class="panel-heading"><div><h2>Avatar &amp; gear</h2><p>Your coat color shows on your throwing glove.</p></div><button data-screen="home">Home</button></div>
         <div class="avatar" id="avatar">
@@ -145,10 +148,11 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
         </div>
         <div class="grid" id="ownedGear"></div>
   </section>
-  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><p><strong>Aim and throw.</strong> Click or tap the ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space. Hit the gold weak spot for bonus damage.</p><p><strong>Break shields.</strong> Select Heavy or press E before you throw. A heavy shot uses two snowballs and can break a guard. You can also wait for the guard to drop.</p><p><strong>Make snowballs and take cover.</strong> Press R to reload while you duck. Hold Shift or tap Duck. Watch for the second shot in a volley.</p><p><strong>Power-ups.</strong> Shoot a floating capsule to collect it. Carry one at a time. Press <kbd>Q</kbd> or use the power-up button when you need it.</p><div class="power-help" id="powerGuide"></div><p><strong>Earn stars.</strong> Win for one star, land at least 70% of your throws for another, and finish with at least half your fort health for the third. Relaxed mode awards up to two stars.</p><div><button id="practice" class="primary">Open training range</button></div></div></section>
+  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><div class="tutorial-actions"><button id="practice" class="primary">Start guided lesson</button><button id="freePractice">Free practice</button></div><p><strong>Aim and throw.</strong> Click or tap the ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space. Hit the gold weak spot for bonus damage.</p><p><strong>Break shields.</strong> Select Heavy or press E before you throw. A heavy shot uses two snowballs and can break a guard. You can also wait for the guard to drop.</p><p><strong>Make snowballs and take cover.</strong> Press R to reload while you duck. Hold Shift or tap Duck. Watch for the second shot in a volley.</p><p><strong>Power-ups.</strong> Shoot a floating capsule to collect it. Carry one at a time. Press <kbd>Q</kbd> or use the power-up button when you need it.</p><div class="power-help" id="powerGuide"></div><p><strong>Earn stars.</strong> Win for one star, land at least 70% of your throws for another, and finish with at least half your fort health for the third. Relaxed mode awards up to two stars.</p></div></section>
   <div id="battle" hidden>
   <div class="battle-line"><strong id="battleName">Parka Pete</strong><span id="battleGoal"></span></div>
   <div class="rulestrip" id="rulestrip"></div>
+  <div class="coach" id="coach" hidden><strong id="lessonNumber"></strong><p id="lessonHint" aria-live="polite"></p></div>
   <section class="forts" aria-label="Fort health">
     <div class="fort"><strong>Your fort</strong> <small id="yourCount">5 / 5</small><div class="health" id="yourHealth" aria-hidden="true"></div></div>
     <div class="fort"><strong id="enemyLabel">Pete’s fort</strong> <small id="enemyCount">5 / 5</small><div class="health" id="enemyHealth" aria-hidden="true"></div></div>
@@ -160,7 +164,8 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
       <div class="card">
         <h2 id="menuTitle">Defend your fort</h2>
         <p id="menuText">Aim from behind your wall. Five hits bring down Pete’s fort.</p>
-        <div class="result-actions"><button class="primary" id="begin">Play again</button><button id="next" hidden>Next battle</button><button id="resultShop" data-screen="shop">Upgrade shop</button><button data-screen="home">Home</button></div>
+        <div class="result-metrics" id="resultMetrics" hidden></div>
+        <div class="result-actions"><button class="primary" id="begin">Play again</button><button id="next" hidden>Next battle</button><button id="resultCampaign" hidden>Campaign</button><button id="resultShop" data-screen="shop">Upgrade shop</button><button data-screen="home">Home</button></div>
       </div>
     </div>
   </section>
@@ -211,7 +216,20 @@ const levels=worlds.flatMap((world,chapter)=>challengers[chapter].map((rival,slo
     attack:1+Math.floor(number/12),pace:Math.max(2.4,5.25-number*.088-(boss?.28:0)),
     reward:52+number*4+(boss?20:0),coat:boss?world.coat:['#ea785d','#9a8be4','#4da99f','#eab252'][slot]};
 }));
-const modes=[{name:'Relaxed',pace:1.28,warning:1.17,damage:-1,wind:.55},{name:'Arcade',pace:1,warning:.86,damage:0,wind:1},{name:'Expert',pace:.8,warning:.66,damage:1,wind:1.23}];
+const modes=[
+  {name:'Relaxed',pace:1.28,warning:1.17,damage:-1,wind:.55,help:'Learn the timing with slower rivals and gentler wind.',tempo:'28% longer gaps',impact:'−1 damage (minimum 1)',stars:2},
+  {name:'Arcade',pace:1,warning:.86,damage:0,wind:1,help:'The standard campaign balance for aiming, dodging, and upgrading.',tempo:'Standard',impact:'Standard damage',stars:3},
+  {name:'Expert',pace:.8,warning:.66,damage:1,wind:1.23,help:'Stronger gusts, faster rivals, and smaller windows to grab capsules.',tempo:'20% shorter gaps',impact:'+1 damage; +2 in boss phase two',stars:3}
+];
+const lessons=[
+  ['Aim for the fort','Click or tap an ice brick to throw. On a keyboard, aim with the arrows and press Space.'],
+  ['Make more snowballs','Tap Make or press R. Wait for the maker to finish packing snow.'],
+  ['Block a shot','When you see Incoming, hold Shift or tap Duck. Stay behind cover until the snowball lands.'],
+  ['Collect a power-up','Stand up and shoot the floating orange Comet Core capsule.'],
+  ['Charge the Comet','Tap Comet Core below the arena or press Q. Your next throw carries extra damage.'],
+  ['Send it through the guard','Aim at an ice brick and throw your charged Comet. It breaks the ice guard.'],
+  ['Try a heavy shot','Tap Heavy or press E, then throw at the guard. A heavy shot uses two snowballs.']
+];
 const upgrades=[
   {id:'power',name:'Snowball press',cost:[45,85,140],detail:['1 damage per hit','2 damage per hit','3 damage per hit','4 damage per hit']},
   {id:'wall',name:'Reinforced fort',cost:[40,75,125],detail:['5 fort health','7 fort health','9 fort health','11 fort health']},
@@ -222,7 +240,7 @@ const gear=[
   {id:'mitts',name:'Thermal mittens',cost:60,detail:'Pack one extra snowball each time you use the maker.'},
   {id:'goggles',name:'Alpine goggles',cost:55,detail:'Spot incoming shots a third of a second earlier.'}
 ];
-const progress={coins:60,cleared:0,tiers:{power:0,wall:0,maker:0,rack:0},owned:[],equipped:'',stars:[],mode:1};
+const progress={coins:60,cleared:0,tiers:{power:0,wall:0,maker:0,rack:0},owned:[],equipped:'',stars:[],mode:1,trained:false};
 const saveKey='snowball-showdown-campaign-v1';
 try {
   const saved=JSON.parse(localStorage.getItem(saveKey));
@@ -233,6 +251,7 @@ try {
     progress.owned=gear.filter(item=>saved.owned?.includes?.(item.id)).map(item=>item.id);
     if(progress.owned.includes(saved.equipped))progress.equipped=saved.equipped;
     if(Number.isInteger(saved.mode)&&modes[saved.mode])progress.mode=saved.mode;
+    progress.trained=saved.trained===true;
     progress.stars=Array.from({length:progress.cleared},(_,i)=>Number.isInteger(saved.stars?.[i])?Math.max(1,Math.min(3,saved.stars[i])):1);
   }
 } catch {}
@@ -252,6 +271,7 @@ let enemyTimer=5.4, enemyThrow=0, ducking=false, duckAmount=0, shake=0, hitGlow=
 let outgoing=[], incoming=[], particles=[], damageMarks=[], status='', statusTimer=0, fortFlash=0, ending=0, result=null;
 let chapterIndex=0, fightTime=0, guardDown=0, heavy=false, shots=0, hits=0, volleyWait=0, activeMode=modes[1], bossPhase=false;
 let capsule=null, heldPower=null, cometReady=false, mirrorTime=0, dropAt=0, dropCount=0;
+let lessonStep=-1, modeReturn='home';
 let lastHud='', lastNotice='';
 let soundOn=false, audio=null;
 
@@ -281,6 +301,22 @@ function renderHub() {
   $('wallet').textContent=progress.coins+' coins';
   $('progressLabel').textContent=progress.cleared===levels.length?'All forts conquered':'Level '+(progress.cleared+1)+' / '+levels.length;
   $('difficulty').textContent='Difficulty · '+modes[progress.mode].name;
+  $('campaignDifficulty').textContent='Difficulty · '+modes[progress.mode].name;
+  $('practice').textContent=progress.trained?'Replay guided lesson':'Start guided lesson';
+  if(screen==='modes') {
+    const cards=$('modeCards');cards.replaceChildren();
+    modes.forEach((mode,index)=>{
+      const selected=progress.mode===index;
+      const card=tile(cards,mode.name,mode.help,mode.stars+' stars available per level',selected?'Selected':'Choose '+mode.name,()=>{
+        progress.mode=index;saveProgress();renderHub();cards.children[index].querySelector('button').focus();
+      });
+      const button=card.querySelector('button'), stats=document.createElement('dl');button.setAttribute('aria-pressed',String(selected));
+      for(const [term,value] of [['Attack timing',mode.tempo],['Warning',mode.warning.toFixed(2)+'s before launch'],['Incoming hits',mode.impact],['Wind',Math.round(mode.wind*100)+'% of Arcade'],['Capsule stays up',mode===modes[2]?'5.7 seconds':'8.5 seconds']]) {
+        const label=document.createElement('dt'), detail=document.createElement('dd');label.textContent=term;detail.textContent=value;stats.append(label,detail);
+      }
+      card.insertBefore(stats,button);
+    });
+  }
   if(screen==='campaign') {
     $('campaignSummary').textContent=progress.cleared+' / 30 cleared · '+progress.stars.reduce((total,n)=>total+n,0)+' / 90 stars';
     $('chapters').replaceChildren();$('levels').replaceChildren();
@@ -330,8 +366,9 @@ function equip(item) {
   progress.equipped=progress.equipped===item.id?'':item.id;saveProgress();renderHub();
 }
 function openScreen(page,focus=true) {
+  if(page==='modes'&&screen!=='modes')modeReturn=screen==='campaign'?'campaign':'home';
   screen=page;keys.clear();
-  for(const id of ['home','campaign','shop','locker','tutorial','battle'])$(id).hidden=id!==page;
+  for(const id of ['home','campaign','modes','shop','locker','tutorial','battle'])$(id).hidden=id!==page;
   $('gameTitle').hidden=page==='home';$('wallet').hidden=page==='battle';$('pause').hidden=page!=='battle';
   if(page!=='battle') {state='menu';$('overlay').hidden=true;}
   if(page==='home') {opponent=levels[0];enemyHp=opponent.hp;duckAmount=0;fortFlash=0;paintSky();}
@@ -359,6 +396,7 @@ function capsuleHit(target) {
   const point=capsulePoint();return Math.hypot(target.x-point.x,target.y-point.y)<1.42;
 }
 function updateDrop() {
+  if(lessonStep>=0)return;
   if(capsule&&fightTime>=capsule.expires) {
     capsule=null;dropAt=fightTime+6;
   }
@@ -385,9 +423,11 @@ function usePower() {
   }
   if(id==='mirror'){mirrorTime=7;announce('Aurora Mirror raised.');}
   heldPower=null;dropAt=fightTime+8;playSound('pack');updateHud();
+  if(id==='comet')advanceLesson('charge');
 }
 function weakPoint() {return {x:opponent.rover?Math.sin(fightTime*(bossPhase?1.6:1.05))*5.35:0,y:2.73,z:fortZ};}
 function guarded() {
+  if(lessonStep>=0)return lessonStep>=5&&lessonStep<lessons.length&&state==='playing';
   if(!opponent.guard||guardDown>0||state!=='playing')return false;
   return (fightTime+.62)%(bossPhase?3.6:4.8)<(bossPhase?1.9:1.55);
 }
@@ -405,7 +445,12 @@ function fortHit(p) {
 function announce(text,seconds=1.5) {status=text;statusTimer=seconds;}
 function showMenu(title,text,button,paused) {
   $('menuTitle').textContent=title; $('menuText').textContent=text; $('begin').textContent=button;
-  $('resultShop').hidden=paused;$('next').hidden=paused||practiceMode||!result?.won||levelIndex>=levels.length-1;
+  $('resultShop').hidden=paused||lessonStep>=0;$('next').hidden=paused||practiceMode||!result?.won||levelIndex>=levels.length-1;
+  $('resultCampaign').hidden=paused||lessonStep<0;
+  const breakdown=$('resultMetrics');breakdown.replaceChildren();breakdown.hidden=paused||lessonStep>=0||!result;
+  if(!breakdown.hidden)for(const value of [Math.round(100*hits/Math.max(1,shots))+'% accuracy',yourHp+' / '+maxHp+' fort health',Math.round(fightTime)+'s in battle']) {
+    const metric=document.createElement('span');metric.textContent=value;breakdown.append(metric);
+  }
   $('overlay').hidden=false; $('begin').focus({preventScroll:true});
 }
 function updateHud() {
@@ -440,6 +485,21 @@ function updateHud() {
     lastNotice=notice; $('notice').textContent=notice; $('notice').hidden=!notice; $('notice').classList.toggle('danger',danger);
   }
 }
+function setLesson(step) {
+  lessonStep=step;
+  $('coach').hidden=step<0||step>=lessons.length;
+  if(!$('coach').hidden){$('lessonNumber').textContent='Lesson '+(step+1)+' / '+lessons.length;$('lessonHint').textContent=lessons[step][0]+'. '+lessons[step][1];}
+}
+function advanceLesson(action) {
+  if(lessonStep<0||['hit','make','block','collect','charge','comet','finish'][lessonStep]!==action)return;
+  setLesson(lessonStep+1);
+  if(lessonStep===2)enemyTimer=.38;
+  if(lessonStep===3) capsule={power:powerups[0],x:-11.8,expires:Infinity};
+  if(lessonStep===6){heavy=false;announce('The guard is back. Switch to Heavy.');}
+  if(lessonStep===lessons.length) {
+    yourHp=maxHp;enemyHp=0;end(true);
+  }
+}
 function saveAvatar() {
   profile.name=$('nickname').value.trim()||'You';profile.hat=$('hat').value;
   try {localStorage.setItem('snowball-showdown-avatar',JSON.stringify(profile));} catch {}
@@ -447,9 +507,10 @@ function saveAvatar() {
   const preview=$('portrait').getContext('2d');
   preview.clearRect(0,0,72,64);oval(preview,36,33,29,28,'#31506a'); person(preview,36,56,1.05,profile.color,profile.hat);
 }
-function start(index=levelIndex,practice=practiceMode) {
+function start(index=levelIndex,practice=practiceMode,guided=practice&&lessonStep>=0) {
   if(!levels[index]||(!practice&&index>progress.cleared))return;
-  levelIndex=index;practiceMode=practice;opponent=levels[index];
+  levelIndex=index;practiceMode=practice;opponent=guided?{...levels[index],hp:8}:levels[index];
+  setLesson(guided?0:-1);
   activeMode=modes[practice?0:progress.mode];
   const tier=progress.tiers;
   maxHp=5+tier.wall*2; maxAmmo=6+tier.rack*2; damage=1+tier.power;
@@ -460,11 +521,11 @@ function start(index=levelIndex,practice=practiceMode) {
   fightTime=guardDown=shots=hits=volleyWait=0;heavy=bossPhase=false;lastHud='';
   capsule=heldPower=null;cometReady=false;mirrorTime=dropCount=0;dropAt=practice?1.2:3.2;
   openScreen('battle');paintSky();
-  $('enemyLabel').textContent=opponent.rival+'’s fort';
-  $('battleName').textContent=opponent.zone+' · '+opponent.rival;
-  $('battleGoal').textContent=practice?'Training · No coins':'Level '+(levelIndex+1)+' / '+levels.length+' · '+activeMode.name;
+  $('enemyLabel').textContent=guided?'Practice wall':opponent.rival+'’s fort';
+  $('battleName').textContent=guided?'Guided Training · Bellfrost Village':opponent.zone+' · '+opponent.rival;
+  $('battleGoal').textContent=guided?'Training lesson':practice?'Free practice':'Level '+(levelIndex+1)+' / '+levels.length+' · '+activeMode.name;
   aim.x=500;aim.y=257; state='playing'; $('overlay').hidden=true; $('begin').blur();
-  announce('Aim for the gold weak spot.',2.8);updateHud();
+  announce(guided?'Aim at the practice wall.':'Aim for the gold weak spot.',2.8);updateHud();
 }
 function pause() {
   if(state==='paused') {
@@ -477,9 +538,11 @@ function pause() {
 function end(won) {
   if(state!=='playing')return;
   let reward=0, saved=true, stars=0;
-  if(won&&!practiceMode) {
+  if(won&&lessonStep===lessons.length) {
+    progress.trained=true;saved=saveProgress();
+  } else if(won&&!practiceMode) {
     reward=levelIndex===progress.cleared?opponent.reward:25;
-    stars=Math.min(activeMode===modes[0]?2:3,1+Number(hits>=shots*.7)+Number(yourHp>=maxHp/2));
+    stars=Math.min(activeMode.stars,1+Number(hits>=shots*.7)+Number(yourHp>=maxHp/2));
     progress.stars[levelIndex]=Math.max(stars,progress.stars[levelIndex]||0);
     if(levelIndex===progress.cleared)progress.cleared++;
     progress.coins+=reward;saved=saveProgress();
@@ -524,6 +587,9 @@ function advance(dt) {
     animateParticles(dt);ending-=dt;shake=Math.max(0,shake-dt*3);hitGlow=Math.max(0,hitGlow-dt*2);fortFlash=Math.max(0,fortFlash-dt*3);
     if(ending<=0) {
       state='finished';
+      if(lessonStep===lessons.length) {
+        showMenu('Training complete','You’ve aimed, reloaded, blocked a shot, and broken an ice guard.'+(result.saved?'':' Progress could not be saved.'),'Replay lesson',false);updateHud();return;
+      }
       const text=result.won?(practiceMode?'Your fort held with '+yourHp+' health.':'+'+result.reward+' coins · '+'★'.repeat(result.stars)+'☆'.repeat(3-result.stars)+(progress.cleared===levels.length?' · Campaign cleared':'')+'.'):'Your wall fell. Pack snowballs while you’re behind cover.';
       showMenu(result.won?'Fort destroyed!':'Your fort fell',text+(result.saved?'':' Progress could not be saved.'),'Play again',false);updateHud();
     }
@@ -541,11 +607,11 @@ function advance(dt) {
   aim.y=clamp(aim.y+aimSpeed*(Number(keys.has('ArrowDown')||keys.has('KeyS'))-Number(keys.has('ArrowUp')||keys.has('KeyW'))),30,H-30);
   if(making>0) {
     making=Math.max(0,making-dt);
-    if(making===0) {const made=Math.min(makeCount,maxAmmo-ammo); ammo+=made; announce('+'+made+' snowballs');splat(149,H-64,'#c8f5ed',10);playSound('pack');}
+    if(making===0) {const made=Math.min(makeCount,maxAmmo-ammo);ammo+=made;announce('+'+made+' snowballs');splat(149,H-64,'#c8f5ed',10);playSound('pack');advanceLesson('make');}
   }
-  enemyTimer-=dt;
+  if(lessonStep<0||lessonStep===2)enemyTimer-=dt;
   if(volleyWait>0) {volleyWait=Math.max(0,volleyWait-dt);if(volleyWait===0)enemyShot();}
-  if(enemyTimer<=0&&enemyThrow<=0&&volleyWait<=0) {enemyTimer=opponent.pace*activeMode.pace*(bossPhase?.71:1)+Math.random()*.6;enemyThrow=warning;}
+  if(enemyTimer<=0&&enemyThrow<=0&&volleyWait<=0) {enemyTimer=lessonStep===2?2.7:opponent.pace*activeMode.pace*(bossPhase?.71:1)+Math.random()*.6;enemyThrow=warning;}
   if(enemyThrow>0) {
     enemyThrow=Math.max(0,enemyThrow-dt);
     if(enemyThrow===0) {enemyShot();if(opponent.volley||bossPhase)volleyWait=.21;}
@@ -558,11 +624,18 @@ function advance(dt) {
     const at=project(target.x,Math.max(0,target.y),target.z,eye-duckAmount*2.0);
     if(capsuleHit(target)) {
       heldPower=capsule.power;capsule=null;hits++;splat(at.x,at.y,heldPower.color,30);
-      announce(heldPower.name+' collected! Press Q to use it.');playSound('pack');return false;
+      announce(heldPower.name+' collected! Press Q to use it.');playSound('pack');advanceLesson('collect');return false;
     }
     if(fortHit(target)) {
       const guard=guarded();
-      if(guard&&!ball.heavy&&!ball.comet) {splat(at.x,at.y,'#98ecd9',13);announce('Ice guard blocked it. Use Heavy or wait.');playSound('block');return false;}
+      if(guard&&!ball.heavy&&!ball.comet) {splat(at.x,at.y,'#98ecd9',13);announce(lessonStep===5?'Charge your Comet, then throw.':lessonStep===6?'Switch to Heavy, then throw.':'Ice guard blocked it. Use Heavy or wait.');playSound('block');return false;}
+      if(lessonStep>=0) {
+        fortFlash=.55;splat(at.x,at.y,opponent.ice,23);playSound('hit');
+        if(lessonStep===5&&ball.comet)advanceLesson('comet');
+        else if(lessonStep===6&&ball.heavy)advanceLesson('finish');
+        else advanceLesson('hit');
+        return false;
+      }
       if(guard) {guardDown=2.5;splat(at.x,at.y,'#dcfff3',15);}
       const weak=weakPoint(), crit=Math.hypot(target.x-weak.x,target.y-weak.y)<.78;
       const dealt=Math.min(enemyHp,ball.power+(crit?2:0));if(!ball.reflected)hits++;
@@ -570,7 +643,10 @@ function advance(dt) {
       damageMarks.push({x:at.x,y:at.y-12,text:(crit?'CRITICAL  ':guard?'GUARD BROKEN  ':'')+'−'+dealt,life:.72});playSound('hit');
       if(opponent.boss&&!bossPhase&&enemyHp<=opponent.hp/2&&enemyHp>0) {bossPhase=true;enemyTimer=Math.min(enemyTimer,.8);announce('Phase two! Watch for double shots.',2.5);}
       if(enemyHp===0) end(true);
-    } else {splat(at.x,at.y,'#e9f6ff',10);announce('Missed. Aim at the fort’s ice bricks.');}
+    } else {
+      splat(at.x,at.y,'#e9f6ff',10);announce('Missed. Aim at the fort’s ice bricks.');
+      if(lessonStep===5&&ball.comet){heldPower=powerups[0];setLesson(4);announce('You’ve got another Comet. Try again.');}
+    }
     return false;
   });
   if(state!=='playing') return;
@@ -579,12 +655,13 @@ function advance(dt) {
     ball.age+=dt;
     if(ball.age<ball.duration) return true;
     shake=.58; splat(W/2,covered?H-72:H/2,'#effcff',30);
-    if(covered) {announce('Blocked! Your wall held.');playSound('block');}
+    if(covered) {announce('Blocked! Your wall held.');playSound('block');advanceLesson('block');}
     else if(mirrorTime>0) {
       mirrorTime=0;dropAt=fightTime+8;
       outgoing.push({age:0,start:{x:0,y:4.5,z:2.6},target:{x:-3.1,y:2.2,z:fortZ},duration:.58,power:ball.power+1,heavy:true,reflected:true});
       splat(500,H-111,powerups[3].color,28);announce('Aurora Mirror sent it back!');playSound('block');
     }
+    else if(lessonStep>=0) {hitGlow=.62;announce('Try ducking on the next warning.');playSound('hit');}
     else {
       yourHp=Math.max(0,yourHp-ball.power);hitGlow=.62;announce('Your fort took a hit!');playSound('hit');
       if(yourHp===0)end(false);
@@ -698,6 +775,13 @@ function skyLights(ctx,time,alpha=1) {
 }
 function paintLandscape(ctx,world) {
   const chapter=world.chapter;
+  const art=arenaArt.get(chapter);
+  if(art?.image.naturalWidth) {
+    const artHeight=art.image.naturalHeight*W/art.image.naturalWidth;
+    ctx.fillStyle=world.snow[0];ctx.fillRect(0,0,W,H);
+    ctx.drawImage(art.image,0,horizon-artHeight*art.horizonRatio,W,artHeight);
+    return;
+  }
   const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,world.sky[0]);sky.addColorStop(.88,world.sky[1]);
   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   if(chapter>=4)for(let i=0;i<52;i++) {const r=1+(i%11===0?1:0);oval(ctx,(i*211.8+38)%W,15+(i*17.4)%141,r,r,'#e9fcffbb');}
@@ -747,8 +831,12 @@ function paintSky() {paintLandscape(scenery.getContext('2d'),opponent);}
 function snowfield(camera,time) {
   g.drawImage(scenery,0,0);
   const chapter=opponent.chapter;
-  if(chapter===4)skyLights(g,time,.36);
-  const ground=g.createLinearGradient(0,horizon,0,H);ground.addColorStop(0,opponent.snow[0]);ground.addColorStop(1,opponent.snow[1]);
+  const illustrated=Boolean(arenaArt.get(chapter)?.image.naturalWidth);
+  if(chapter===4&&!illustrated)skyLights(g,time,.36);
+  const ground=g.createLinearGradient(0,horizon,0,H);
+  ground.addColorStop(0,opponent.snow[0]+(illustrated?'00':''));
+  if(illustrated)ground.addColorStop(.26,opponent.snow[0]);
+  ground.addColorStop(1,opponent.snow[1]);
   g.fillStyle=ground;g.fillRect(0,horizon,W,H-horizon);
   for(const [x,y,rx,ry,col] of [[216,229,235,19,'#6ba6bd31'],[920,232,220,23,'#6ba6bd34'],[186,339,220,29,'#effaff40'],[844,371,213,29,'#effaff49']]) oval(g,x,y,rx,ry,col);
   for(let i=0;i<70;i++) {
@@ -863,7 +951,8 @@ function drawCapsule(camera,time) {
   const w=g.measureText(capsule.power.name).width+15;
   rect(g,p.x-w/2,p.y-54,w,23,7,'#263752');g.fillStyle='#fff5ec';g.fillText(capsule.power.name,p.x,p.y-37);
   rect(g,p.x-20,p.y+32,40,5,2,'#20354f');
-  rect(g,p.x-20,p.y+32,Math.max(1,40*(capsule.expires-fightTime)/(activeMode===modes[2]?5.7:8.5)),5,2,capsule.power.color);
+  const remaining=Number.isFinite(capsule.expires)?clamp((capsule.expires-fightTime)/(activeMode===modes[2]?5.7:8.5),0,1):1;
+  rect(g,p.x-20,p.y+32,Math.max(1,40*remaining),5,2,capsule.power.color);
 }
 function drawForeground() {
   const low=lerp(394,238,duckAmount), edge=36;
@@ -947,10 +1036,12 @@ window.addEventListener('blur',()=>keys.clear());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});
 $('begin').addEventListener('click',()=>state==='paused'?pause():start());
 $('next').addEventListener('click',()=>start(levelIndex+1,false));
-$('continue').addEventListener('click',()=>{chapterIndex=Math.min(worlds.length-1,Math.floor(progress.cleared/5));openScreen('campaign');});
-$('difficulty').addEventListener('click',()=>{progress.mode=(progress.mode+1)%modes.length;saveProgress();renderHub();});
+for(const id of ['continue','resultCampaign'])$(id).addEventListener('click',()=>{chapterIndex=Math.min(worlds.length-1,Math.floor(progress.cleared/5));openScreen('campaign');});
+$('difficulty').addEventListener('click',()=>openScreen('modes'));
+$('backFromModes').addEventListener('click',()=>openScreen(modeReturn));
 for(const button of document.querySelectorAll('[data-screen]'))button.addEventListener('click',()=>openScreen(button.dataset.screen));
-for(const id of ['quick','practice'])$(id).addEventListener('click',()=>start(0,true));
+for(const id of ['quick','practice'])$(id).addEventListener('click',()=>start(0,true,true));
+$('freePractice').addEventListener('click',()=>start(0,true,false));
 $('pause').addEventListener('click',event=>{event.currentTarget.blur();pause();});
 $('sound').addEventListener('click',async event=>{
   const button=event.currentTarget;button.blur();
@@ -966,7 +1057,14 @@ $('duck').addEventListener('click',event=>{event.currentTarget.blur();ducking=!d
 $('nickname').value=profile.name;$('hat').value=profile.hat;
 $('nickname').addEventListener('input',saveAvatar);$('hat').addEventListener('change',saveAvatar);
 $('colors').addEventListener('click',event=>{if(event.target.dataset.color) {profile.color=event.target.dataset.color;saveAvatar();}});
-const mascot=$('mascot');mascot.addEventListener('load',()=>{mascot.hidden=false;mascot.classList.add('ready');});mascot.src='snowball-showdown-hero.webp';
+const mascot=$('mascot');mascot.addEventListener('load',()=>{mascot.hidden=false;mascot.classList.add('ready');});
+mascot.addEventListener('error',()=>{mascot.src='snowball-showdown-hero.webp';},{once:true});mascot.src='snowball-showdown-mascot.webp';
+const arenaArt=new Map();
+for(const [chapter,filename,horizonRatio] of [[0,'snowball-bellfrost.webp',.49],[4,'snowball-aurora.webp',.51]]) {
+  const image=new Image();image.decoding='async';arenaArt.set(chapter,{image,horizonRatio});
+  image.addEventListener('load',()=>{if(opponent.chapter===chapter)paintSky();if(screen==='campaign'&&chapterIndex===chapter)renderHub();});
+  image.src=filename;
+}
 for(const power of powerups) {
   const tip=document.createElement('p'), name=document.createElement('strong');name.textContent=power.name+'. ';
   tip.append(name,power.detail);$('powerGuide').append(tip);
