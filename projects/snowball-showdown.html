@@ -4,7 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Snowball Showdown</title>
+<!-- Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names "Lilita One"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+==========================================================-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+==========================================================-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting == in part or in whole == any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
 <style>
+@font-face{font-family:Lilita;src:url(data:font/woff2;base64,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)}
 :root{color-scheme:dark;font:16px system-ui,sans-serif;--night:#101e30;--panel:#182c43;--line:#36526d;--ice:#91f4e0;--muted:#aec5d8;--red:#ffae92;color:#f3fcff;background:#0d1928}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#223c56,transparent 65%),#0d1928;min-height:100vh}button,input,select{font:inherit}button,summary{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffe29f;outline-offset:3px}button:disabled{opacity:.55;cursor:default}[hidden]{display:none!important}
 main{width:min(1110px,100%);margin:auto;padding:18px clamp(10px,3vw,28px) 22px}header{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:12px}header a{color:var(--ice);font-size:.72rem;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.13em}h1{font-size:clamp(1.55rem,5.6vw,3.2rem);margin:3px 0 0;letter-spacing:-.062em;line-height:1;font-weight:950}button{border:1px solid #496782;border-radius:8px;background:#233d56;color:inherit;font-weight:800;padding:8px 12px}button:hover:not(:disabled){background:#305673}.primary{background:var(--ice);color:#112934;border-color:transparent}.primary:hover:not(:disabled){background:#bbfff0}
 .forts{display:grid;grid-template-columns:1fr 1fr;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px 12px 0 0;gap:12px}.fort:last-child{text-align:right}.fort strong{font-size:.84rem}.forts small{color:var(--muted);margin-left:5px}.health{display:flex;gap:4px;margin-top:4px}.fort:last-child .health{justify-content:flex-end}.health i{width:clamp(13px,3vw,22px);height:6px;border-radius:2px;background:#40546a}.health i.on{background:var(--ice)}.fort:last-child i.on{background:var(--red)}
@@ -16,18 +111,28 @@ main{width:min(1110px,100%);margin:auto;padding:18px clamp(10px,3vw,28px) 22px}h
 .panel{margin-top:18px;padding:clamp(13px,3vw,24px);border:1px solid var(--line);border-radius:15px;background:var(--panel)}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.panel-heading h2{font-size:clamp(1.65rem,5vw,2.8rem);letter-spacing:-.055em;margin:0}.panel-heading p{font-size:.87rem;margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:#102439;border:1px solid #3d5e78;border-radius:11px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}.tile h3,.tile p{margin:0}.tile h3{font-size:1rem}.tile p{color:#bed3e4;font-size:.78rem;line-height:1.4}.tile small{font-size:.72rem;color:#a0efdc;font-weight:800}.tile button{margin-top:auto;width:100%;font-size:.79rem}.tile button:disabled{background:#233d56;color:#e3f0fc}.tile .cost{color:#ffe09a}.panel .avatar{max-width:425px}.panel .avatar #portrait{width:56px}.shop-note{min-height:1.25em;font-size:.82rem;color:#ffe39b;margin:12px 0 0}.battle-line{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:7px;font-size:.8rem;color:#bad3e4}.battle-line strong{color:#fff}.result-actions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.result-actions button{font-size:.78rem}.tutorial{display:grid;gap:10px;max-width:680px}.tutorial p{margin:0;line-height:1.45;color:#bdd3e3}.tutorial strong{color:#fff}.home header{margin:0}
 @media(max-width:720px){.home{grid-template-columns:1fr;gap:12px;margin-top:8px}.home-content{padding:10px 0}.home-art{min-height:0;aspect-ratio:1.9}.home h2 span{display:inline}.home h2{font-size:clamp(2.45rem,8.4vw,5rem);line-height:1}.home-menu{margin-top:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-content>p{margin:7px 0}.top-actions button{padding:6px 7px;font-size:.73rem}}
 @media(max-width:390px){.home-menu button{font-size:.83rem}.tile{padding:8px}.tile h3{font-size:.9rem}.tile button{padding:6px}.panel-heading{gap:5px}.panel-heading button{font-size:.71rem}}
+:root{color-scheme:light;--ink:#192439;--paper:#fff8df;--gold:#ffcf54;--mint:#a7f2dd;--berry:#ffa392;--line:#223148;--muted:#385469;--panel:#fff5d7;--display:Lilita,Impact,system-ui,sans-serif;color:var(--ink);background:#77d4df}
+body{background:radial-gradient(circle at 50% 44%,#d6feee 0,transparent 56%),repeating-conic-gradient(from 8deg at 54% 52%,#ffffff18 0deg 12deg,#378fb614 12deg 24deg),#7dd4e0;background-attachment:fixed;border-bottom:14px solid #1a516b;min-height:100svh}
+main{width:min(1180px,100%);padding-bottom:30px}header{align-items:center}header a{color:#173951;background:var(--paper);display:inline-block;border:2px solid var(--ink);border-radius:100px;padding:5px 10px;letter-spacing:.02em}header h1,.panel-heading h2,.card h2,.tile h3,.fort strong,.battle-line strong{font-family:var(--display);font-weight:400}.top-actions #wallet{color:var(--ink);background:var(--gold)}
+button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 3px 0 var(--ink);font-family:var(--display);font-weight:400;transition:transform .09s,background .12s}button:hover:not(:disabled){background:#fff0b6;transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#893b63}.primary,.primary:hover:not(:disabled){background:var(--gold)}
+.home{grid-template-columns:minmax(290px,.86fr) minmax(0,1fr);margin-top:16px;align-items:center;gap:clamp(12px,3vw,36px)}.home-content{padding:10px 0 18px;text-align:center}.home h2{font:400 clamp(3.7rem,8.4vw,7.1rem)/.88 var(--display);text-transform:uppercase;color:#fff9dd;letter-spacing:-.026em;-webkit-text-stroke:clamp(1px,.24vw,3px) var(--ink);paint-order:stroke fill;text-shadow:0 .045em 0 var(--ink),0 .082em 0 var(--ink),.025em .1em 0 #28738c;transform:rotate(-4deg);margin:8px -4px 21px}.home h2 span{display:block;color:var(--gold);font-size:.87em;text-shadow:0 .048em 0 #b86647,0 .1em 0 var(--ink),0 .132em 0 var(--ink)}.home-content>p{font-weight:800;margin:0 auto;width:min(91%,360px);font-size:.84rem;color:#214d66}.home-menu{max-width:410px;margin:16px auto 0;gap:11px}.home-menu button{text-align:center;font-size:1.12rem;padding:10px;font-weight:400}.home-menu #continue{font-size:1.38rem;padding:10px 12px}.home-menu #continue small{font-size:.8rem;color:var(--paper);background:var(--ink);padding:4px 9px;border-radius:100px;font-weight:400}.home-menu button:nth-child(2),.home-menu button:nth-child(4){background:var(--mint)}.home-menu button[data-screen=shop]{background:var(--berry);border-color:var(--ink);color:var(--ink)}.home-menu button[data-screen=shop]:hover{background:#ffb9a6}.home-menu #difficulty{grid-column:1/-1}.home-art{border:0;border-radius:0;box-shadow:none;background:none;min-height:0;aspect-ratio:1;overflow:visible}.home-art canvas,.home-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.home-art img{filter:drop-shadow(0 12px 0 #245c7133);animation:mascot-float 4s ease-in-out infinite}.home-art:has(img.ready) canvas{visibility:hidden}@keyframes mascot-float{50%{transform:translateY(-8px)}}
+.panel,.forts,.deck,.battle-line{border:2px solid var(--ink);border-radius:15px;background:var(--paper);box-shadow:0 4px 0 var(--ink)}.panel{margin-top:8px}.panel-heading p,.tutorial p,.guide,.supply p{color:#385066}.panel-heading h2{color:#9a3d49}.panel .avatar{background:#bde6e7;border:2px solid var(--ink)}.avatar label{color:#203e56}.avatar input,.avatar select{background:var(--paper);color:var(--ink);border-color:var(--ink)}.colors button{box-shadow:none}.colors button[aria-pressed=true]{outline-color:#203046}.tile{background:#ffe2a0;border:2px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);gap:7px}.tile:nth-child(3n+2){background:#a9e8dc}.tile:nth-child(3n+3){background:#fbc4bc}.tile h3{font-size:1.18rem;color:#25334a}.tile p,.tile small{color:#263d54}.tile button{background:var(--paper);margin-bottom:3px}.tile button:disabled{background:#f2edd8;color:#3b5061;box-shadow:none}.tile canvas{width:100%;height:96px;display:block;border:2px solid var(--ink);border-radius:9px;background:#ffedb8}.tile .level-portrait{height:70px}.shop-note{color:#803c40}.chapter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}.chapter-tabs button[aria-pressed=true]{background:#246580;color:#fff9dd}.chapter-tabs button{padding:6px 10px;font-size:.85rem}.stars{color:#7e4a25;font-size:.9rem;letter-spacing:.08em}.rulestrip{margin:8px 0;font-size:.8rem;color:#19364e;font-weight:800}
+.battle-line{padding:7px 12px;color:#385066}.battle-line strong,.tutorial strong{color:var(--ink)}.forts{border-radius:13px 13px 0 0;background:#ffe5a0}.forts small{color:#3e506a}.health i{background:#e0c78d}.health i.on{background:#227f66}.fort:last-child i.on{background:#ac4650}.stage{border-inline:2px solid var(--ink)}.deck{border-radius:0 0 13px 13px}.snowballs i{background:#d1d7c9}.snowballs i.on{background:#2d88a7;box-shadow:inset -2px -2px #25657e}.actions button{background:#c6f4e6}.actions #heavy[aria-pressed=true]{background:#ffcf54}.actions #duck[aria-pressed=true]{background:#d4b7f7;color:var(--ink);border-color:var(--ink)}.card{background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}.card p{color:#384f66}.guide kbd{background:#174b66}.battle-line span:last-child{font-weight:800}
+@media(max-width:720px){.home{grid-template-columns:1fr;gap:5px;margin-top:6px}.home h2{font-size:clamp(2.65rem,10vw,4.5rem);margin:7px 0 16px}.home h2 span{display:inline}.home-menu button{font-size:1rem}.home-art{width:min(100%,370px);margin:-8px auto 0;aspect-ratio:1.16}.tile canvas{height:75px}.actions button{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.home-art img,button{animation:none;transition:none}}
+.forts small{white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
   <header><div><a href="https://www.lwyz.org/games.html">← LWYZ Games</a><h1 id="gameTitle" hidden>Snowball Showdown</h1></div><div class="top-actions"><button id="wallet" data-screen="shop">60 coins</button><button id="sound" aria-pressed="false">Sound off</button><button id="pause" hidden>Pause</button></div></header>
   <section class="home" id="home">
-    <div class="home-content"><h2>Snowball <span>Showdown</span></h2><p>Defend your snow fort, beat six rivals, and build a better snowball arsenal between battles.</p>
-      <div class="home-menu"><button class="primary" id="continue"><span>Campaign</span><small id="progressLabel"></small></button><button id="quick">Quick battle</button><button data-screen="shop">Upgrade shop</button><button data-screen="tutorial">How to play</button><button data-screen="locker">Avatar &amp; gear</button></div>
+    <div class="home-content"><h2>Snowball <span>Showdown</span></h2><p>Thirty rival forts. Earn coins, upgrade your gear, and master the mountain.</p>
+      <div class="home-menu"><button class="primary" id="continue"><span>Campaign</span><small id="progressLabel"></small></button><button id="quick">Training range</button><button data-screen="shop">Upgrade shop</button><button data-screen="tutorial">How to play</button><button data-screen="locker">Avatar &amp; gear</button><button id="difficulty">Difficulty · Arcade</button></div>
     </div>
-    <figure class="home-art"><canvas id="homeArt" width="1000" height="500" aria-label="Snowball flying toward an ice fort"></canvas></figure>
+    <figure class="home-art"><canvas id="homeArt" width="1000" height="500" aria-hidden="true"></canvas><img id="mascot" alt="An arctic fox snowball champion in an orange parka" width="800" height="800" hidden></figure>
   </section>
-  <section class="panel" id="campaign" hidden><div class="panel-heading"><div><h2>Campaign</h2><p>Break each rival’s fort to unlock the next battle.</p></div><button data-screen="home">Home</button></div><div class="grid" id="levels"></div></section>
+  <section class="panel" id="campaign" hidden><div class="panel-heading"><div><h2>Campaign</h2><p id="campaignSummary"></p></div><button data-screen="home">Home</button></div><div class="chapter-tabs" id="chapters" aria-label="Campaign chapters"></div><div class="grid" id="levels"></div></section>
   <section class="panel" id="shop" hidden><div class="panel-heading"><div><h2>Upgrade shop</h2><p>Spend coins earned in battle. Upgrades apply to your next battle.</p></div><button data-screen="home">Home</button></div><div class="grid" id="stock"></div><p id="shopNote" class="shop-note" aria-live="polite"></p></section>
   <section class="panel" id="locker" hidden><div class="panel-heading"><div><h2>Avatar &amp; gear</h2><p>Your coat color shows on your throwing glove.</p></div><button data-screen="home">Home</button></div>
         <div class="avatar" id="avatar">
@@ -38,9 +143,10 @@ main{width:min(1110px,100%);margin:auto;padding:18px clamp(10px,3vw,28px) 22px}h
         </div>
         <div class="grid" id="ownedGear"></div>
   </section>
-  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><p><strong>Aim and throw.</strong> Click or tap the rival’s ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space.</p><p><strong>Make snowballs.</strong> Press R or tap Make snowballs when your rack is low. You can pack snowballs while you duck.</p><p><strong>Take cover.</strong> Hold Shift or tap Duck when your rival throws. Tap Stand up to aim again.</p><p><strong>Build up your gear.</strong> Win campaign battles for coins. Buy stronger snowballs, more fort health, a faster maker, a bigger rack, and wearable gear in the shop.</p><div><button id="practice" class="primary">Try a quick battle</button></div></div></section>
+  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><p><strong>Aim and throw.</strong> Click or tap the ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space. Hit the gold weak spot for bonus damage.</p><p><strong>Break shields.</strong> Select Heavy or press E before you throw. A heavy shot uses two snowballs and can break a guard. You can also wait for the guard to drop.</p><p><strong>Make snowballs.</strong> Press R to make more. The maker works while you’re behind cover.</p><p><strong>Take cover.</strong> Hold Shift or tap Duck when a rival throws. Watch for the second shot in a volley. Tap Stand up to aim again.</p><p><strong>Earn stars.</strong> Win for one star, land at least 70% of your throws for another, and finish with at least half your fort health for the third. Relaxed mode awards up to two stars.</p><div><button id="practice" class="primary">Open training range</button></div></div></section>
   <div id="battle" hidden>
   <div class="battle-line"><strong id="battleName">Parka Pete</strong><span id="battleGoal"></span></div>
+  <div class="rulestrip" id="rulestrip"></div>
   <section class="forts" aria-label="Fort health">
     <div class="fort"><strong>Your fort</strong> <small id="yourCount">5 / 5</small><div class="health" id="yourHealth" aria-hidden="true"></div></div>
     <div class="fort"><strong id="enemyLabel">Pete’s fort</strong> <small id="enemyCount">5 / 5</small><div class="health" id="enemyHealth" aria-hidden="true"></div></div>
@@ -59,10 +165,10 @@ main{width:min(1110px,100%);margin:auto;padding:18px clamp(10px,3vw,28px) 22px}h
   <section class="deck" aria-label="Snowball supply and controls">
     <div class="deckTop">
       <div class="supply"><strong id="supplyText">3 / 6 snowballs</strong><div class="snowballs" id="snowballs" aria-hidden="true"></div><p id="makerText" aria-live="polite">Snowball maker ready</p></div>
-      <div class="actions"><button id="throw" title="Space" disabled>Throw</button><button id="make" title="R" disabled>Make snowballs</button><button id="duck" title="Shift" aria-pressed="false" disabled>Duck</button></div>
+      <div class="actions"><button id="throw" title="Space" disabled>Throw</button><button id="heavy" title="E" aria-pressed="false" disabled>Heavy</button><button id="make" title="R" disabled>Make</button><button id="duck" title="Shift" aria-pressed="false" disabled>Duck</button></div>
     </div>
   </section>
-  <details class="guide"><summary>How to play</summary><p>Click or tap Pete’s fort to throw there. You can also aim with the arrows or <kbd>WASD</kbd>, and throw with <kbd>Space</kbd>.</p><p>Press <kbd>R</kbd> to make three snowballs. Hold <kbd>Shift</kbd> to duck behind your wall when Pete throws, or tap <strong>Duck</strong> to stay down until you tap again.</p></details>
+  <details class="guide"><summary>Battle controls</summary><p>Click or tap the rival fort to aim and throw. Aim with the arrows or <kbd>WASD</kbd> and throw with <kbd>Space</kbd>. Press <kbd>E</kbd> to switch between regular and heavy snowballs.</p><p>Press <kbd>R</kbd> to make snowballs. Hold <kbd>Shift</kbd> to duck behind your wall, or tap <strong>Duck</strong> to stay down until you tap again.</p></details>
   </div>
 </main>
 <script>
@@ -71,7 +177,7 @@ const $ = id => document.getElementById(id);
 const arena=$('arena'), g=arena.getContext('2d'), W=arena.width, H=arena.height;
 const focal=640, horizon=209, eye=5.1;
 const fortZ=31, side=8.7;
-const levels=[
+const worlds=[
   {zone:'Snowfield',rival:'Parka Pete',sign:'PETE’S FORT',hp:5,attack:1,pace:5.2,reward:75,coat:'#ff9777',sky:'#3c668e',ice:'#a9cee3'},
   {zone:'Pine Ridge',rival:'Mittens Mae',sign:'MAE’S FORT',hp:7,attack:1,pace:4.6,reward:90,coat:'#efb2ff',sky:'#3c747d',ice:'#91c6bc'},
   {zone:'Glacier Pass',rival:'Goggles Gus',sign:'GUS’S FORT',hp:9,attack:2,pace:4.2,reward:105,coat:'#ffd478',sky:'#385f9b',ice:'#9ab8f1'},
@@ -79,6 +185,24 @@ const levels=[
   {zone:'Moonlit Basin',rival:'Polar Penny',sign:'PENNY’S FORT',hp:15,attack:2,pace:3.25,reward:145,coat:'#f99bb4',sky:'#273859',ice:'#929fcf'},
   {zone:'Summit Citadel',rival:'Avalanche Ace',sign:'ACE’S FORT',hp:19,attack:3,pace:2.85,reward:175,coat:'#ffbb78',sky:'#493b76',ice:'#ae9bdd'}
 ];
+const challengers=[
+  ['Powder Pip','Frost Finn','Sled Scout','Yuki Yeti','Parka Pete'],
+  ['Bramble Boots','Spruce Scout','Gusty Gale','Flannel Fox','Mittens Mae'],
+  ['Blue Chip','Icicle Izzy','Rime Rider','Tundra Tech','Goggles Gus'],
+  ['Copper Claw','Boomer Birch','Hail Hopper','Switchback Sal','Captain Flurry'],
+  ['Nova Nook','Moonshoe Max','Cinder Lynx','Echo Ears','Polar Penny'],
+  ['Whiteout Wren','Crag Crusher','Glacier Guard','Frostfang','Avalanche Ace']
+];
+const levels=worlds.flatMap((world,chapter)=>challengers[chapter].map((rival,slot)=>{
+  const number=chapter*5+slot, boss=slot===4;
+  const gust=chapter>=1&&(slot>=1||chapter>=4),guard=(chapter>=2&&slot!==0)||boss&&chapter>=1;
+  const volley=(chapter>=3&&slot!==0)||chapter>=4, rover=chapter>=4||boss&&chapter>=2;
+  return {...world,chapter,slot,rival,boss,gust,guard,volley,rover,sign:(boss?world.sign:rival.toUpperCase()),
+    hp:5+Math.round(number*1.07)+chapter*2+(boss?4+chapter:0),
+    attack:1+Math.floor(number/12),pace:Math.max(2.4,5.25-number*.088-(boss?.28:0)),
+    reward:52+number*4+(boss?20:0),coat:boss?world.coat:['#ea785d','#9a8be4','#4da99f','#eab252'][slot]};
+}));
+const modes=[{name:'Relaxed',pace:1.28,warning:1.17,damage:-1,wind:.55},{name:'Arcade',pace:1,warning:.86,damage:0,wind:1},{name:'Expert',pace:.8,warning:.66,damage:1,wind:1.23}];
 const upgrades=[
   {id:'power',name:'Snowball press',cost:[45,85,140],detail:['1 damage per hit','2 damage per hit','3 damage per hit','4 damage per hit']},
   {id:'wall',name:'Reinforced fort',cost:[40,75,125],detail:['5 fort health','7 fort health','9 fort health','11 fort health']},
@@ -89,7 +213,7 @@ const gear=[
   {id:'mitts',name:'Thermal mittens',cost:60,detail:'Pack one extra snowball each time you use the maker.'},
   {id:'goggles',name:'Alpine goggles',cost:55,detail:'Spot incoming shots a third of a second earlier.'}
 ];
-const progress={coins:60,cleared:0,tiers:{power:0,wall:0,maker:0,rack:0},owned:[],equipped:''};
+const progress={coins:60,cleared:0,tiers:{power:0,wall:0,maker:0,rack:0},owned:[],equipped:'',stars:[],mode:1};
 const saveKey='snowball-showdown-campaign-v1';
 try {
   const saved=JSON.parse(localStorage.getItem(saveKey));
@@ -99,6 +223,8 @@ try {
     for(const item of upgrades)if(Number.isInteger(saved.tiers?.[item.id]))progress.tiers[item.id]=Math.max(0,Math.min(item.cost.length,saved.tiers[item.id]));
     progress.owned=gear.filter(item=>saved.owned?.includes?.(item.id)).map(item=>item.id);
     if(progress.owned.includes(saved.equipped))progress.equipped=saved.equipped;
+    if(Number.isInteger(saved.mode)&&modes[saved.mode])progress.mode=saved.mode;
+    progress.stars=Array.from({length:progress.cleared},(_,i)=>Number.isInteger(saved.stars?.[i])?Math.max(1,Math.min(3,saved.stars[i])):1);
   }
 } catch {}
 const coatColors=[...$('colors').children].map(button=>button.dataset.color);
@@ -115,6 +241,7 @@ let maxHp=5,maxAmmo=6,makeTime=1.25,makeCount=3,damage=1,warning=.82;
 let yourHp=5, enemyHp=5, ammo=3, making=0, cooldown=0;
 let enemyTimer=5.4, enemyThrow=0, ducking=false, duckAmount=0, shake=0, hitGlow=0, shotKick=0;
 let outgoing=[], incoming=[], particles=[], damageMarks=[], status='', statusTimer=0, fortFlash=0, ending=0, result=null;
+let chapterIndex=0, fightTime=0, guardDown=0, heavy=false, shots=0, hits=0, volleyWait=0, activeMode=modes[1], bossPhase=false;
 let lastHud='', lastNotice='';
 let soundOn=false, audio=null;
 
@@ -132,38 +259,52 @@ function saveProgress() {
   try {localStorage.setItem(saveKey,JSON.stringify(progress));} catch {return false;}
   return true;
 }
-function tile(container,title,detail,status,action,handler,disabled=false) {
+function tile(container,title,detail,status,action,handler,disabled=false,art=null) {
   const card=document.createElement('article');card.className='tile';
   const heading=document.createElement('h3'), body=document.createElement('p'), label=document.createElement('small'), button=document.createElement('button');
   heading.textContent=title;body.textContent=detail;label.textContent=status;button.textContent=action;button.disabled=disabled;
   if(handler)button.addEventListener('click',handler);
-  card.append(heading,body,label,button);container.append(card);
+  if(art){const picture=document.createElement('canvas');picture.width=240;picture.height=108;picture.setAttribute('aria-hidden','true');if(art.rival)picture.className='level-portrait';illustrate(picture,art);card.append(picture);}
+  card.append(heading,body,label,button);container.append(card);return card;
 }
 function renderHub() {
   $('wallet').textContent=progress.coins+' coins';
   $('progressLabel').textContent=progress.cleared===levels.length?'All forts conquered':'Level '+(progress.cleared+1)+' / '+levels.length;
+  $('difficulty').textContent='Difficulty · '+modes[progress.mode].name;
   if(screen==='campaign') {
-    $('levels').replaceChildren();
-    levels.forEach((level,i)=>tile($('levels'),(i+1)+'. '+level.zone,level.rival+' · '+level.hp+' fort health',i<progress.cleared?'Cleared · 25 coins on a replay':level.reward+' coins for your first win',i>progress.cleared?'Locked':i<progress.cleared?'Replay':'Battle',()=>start(i,false),i>progress.cleared));
+    $('campaignSummary').textContent=progress.cleared+' / 30 cleared · '+progress.stars.reduce((total,n)=>total+n,0)+' / 90 stars';
+    $('chapters').replaceChildren();$('levels').replaceChildren();
+    worlds.forEach((world,index)=>{
+      const button=document.createElement('button');button.textContent=world.zone;button.setAttribute('aria-pressed',String(index===chapterIndex));
+      button.addEventListener('click',()=>{chapterIndex=index;renderHub();$('chapters').children[index].focus();});$('chapters').append(button);
+    });
+    for(let i=chapterIndex*5;i<chapterIndex*5+5;i++) {
+      const level=levels[i],rating=progress.stars[i]||0;
+      const card=tile($('levels'),(i+1)+'. '+level.rival,level.hp+' fort health · '+traits(level),rating?'★'.repeat(rating)+'☆'.repeat(3-rating):level.reward+' coins for your first win',i>progress.cleared?'Locked':i<progress.cleared?'Replay':'Battle',()=>start(i,false),i>progress.cleared,level);
+      if(rating)card.querySelector('small').setAttribute('aria-label',rating+' out of three stars');
+    }
   }
   if(screen==='shop') {
     $('stock').replaceChildren();
     for(const item of upgrades) {
       const tier=progress.tiers[item.id], cost=item.cost[tier];
-      tile($('stock'),item.name,item.detail[tier],cost===undefined?'Fully upgraded':'Next: '+item.detail[tier+1],cost===undefined?'Max level':'Upgrade · '+cost+' coins',()=>purchase(item),cost===undefined||progress.coins<cost);
+      tile($('stock'),item.name,item.detail[tier],cost===undefined?'Fully upgraded':'Next: '+item.detail[tier+1],cost===undefined?'Max level':'Upgrade · '+cost+' coins',()=>purchase(item),cost===undefined||progress.coins<cost,item);
     }
     for(const item of gear) {
       const owned=progress.owned.includes(item.id), equipped=progress.equipped===item.id;
-      tile($('stock'),item.name,item.detail,equipped?'Equipped':owned?'Owned':'Wearable gear',equipped?'Unequip':owned?'Equip':'Buy · '+item.cost+' coins',()=>owned?equip(item):purchase(item),!owned&&progress.coins<item.cost);
+      tile($('stock'),item.name,item.detail,equipped?'Equipped':owned?'Owned':'Wearable gear',equipped?'Unequip':owned?'Equip':'Buy · '+item.cost+' coins',()=>owned?equip(item):purchase(item),!owned&&progress.coins<item.cost,item);
     }
   }
   if(screen==='locker') {
     $('ownedGear').replaceChildren();
     for(const item of gear) {
       const owned=progress.owned.includes(item.id), equipped=progress.equipped===item.id;
-      tile($('ownedGear'),item.name,item.detail,equipped?'Equipped':owned?'Owned':'Available in shop',equipped?'Unequip':owned?'Equip':'Open shop',()=>owned?equip(item):openScreen('shop'));
+      tile($('ownedGear'),item.name,item.detail,equipped?'Equipped':owned?'Owned':'Available in shop',equipped?'Unequip':owned?'Equip':'Open shop',()=>owned?equip(item):openScreen('shop'),false,item);
     }
   }
+}
+function traits(level) {
+  return [level.boss?'Boss':'',level.gust?'Wind':'',level.guard?'Ice guard':'',level.volley?'Volleys':'',level.rover?'Moving weak spot':''].filter(Boolean).join(' · ')||'Clear weather';
 }
 function purchase(item) {
   const isGear=typeof item.cost==='number';
@@ -199,6 +340,12 @@ function project(x,y,z,camera=eye) {
 function inverse(x,y,z=fortZ,camera=eye) {
   return {x:(x-W/2)*z/focal,y:camera-(y-horizon)*z/focal,z};
 }
+function wind() {return opponent.gust?Math.sin(fightTime*.88+levelIndex*.46)*(1.28+opponent.chapter*.33)*activeMode.wind:0;}
+function weakPoint() {return {x:opponent.rover?Math.sin(fightTime*(bossPhase?1.6:1.05))*5.35:0,y:2.73,z:fortZ};}
+function guarded() {
+  if(!opponent.guard||guardDown>0||state!=='playing')return false;
+  return (fightTime+.62)%(bossPhase?3.6:4.8)<(bossPhase?1.9:1.55);
+}
 function fortWidth(y) {
   if(y<0 || y>7.9) return 0;
   return y>4.9 ? side : 7.9;
@@ -219,12 +366,14 @@ function showMenu(title,text,button,paused) {
 function updateHud() {
   const maker=making>0?'Packing snowballs…':ammo===maxAmmo?'Snowball rack full':'Snowball maker ready';
   const covered=ducking||keys.has('ShiftLeft')||keys.has('ShiftRight');
-  const data=[yourHp,enemyHp,maxHp,opponent.hp,maxAmmo,ammo,maker,state,covered].join();
+  const breeze=wind(), windLabel=opponent.gust?' · Wind '+(Math.abs(breeze)<.38?'calm':breeze>0?'→':'←')+(Math.abs(breeze)>1.65?' strong':''):'';
+  const data=[yourHp,enemyHp,maxHp,opponent.hp,maxAmmo,ammo,maker,state,covered,heavy,windLabel,bossPhase].join();
   if(data!==lastHud) {
     lastHud=data;
     for(const [id,count,total] of [['yourHealth',yourHp,maxHp],['enemyHealth',enemyHp,opponent.hp],['snowballs',ammo,maxAmmo]]) {
-      $(id).replaceChildren(...Array.from({length:total},(_,i)=>{
-        const pip=document.createElement('i'); if(i<count) pip.className='on'; return pip;
+      const segments=id==='snowballs'?total:Math.min(10,total);
+      $(id).replaceChildren(...Array.from({length:segments},(_,i)=>{
+        const pip=document.createElement('i'); if(i<Math.ceil(count/total*segments))pip.className='on';return pip;
       }));
     }
     $('yourCount').textContent=yourHp+' / '+maxHp; $('enemyCount').textContent=enemyHp+' / '+opponent.hp;
@@ -232,9 +381,11 @@ function updateHud() {
     $('pause').disabled=state!=='playing'&&state!=='paused'; $('pause').textContent=state==='paused'?'Resume':'Pause';
     $('throw').disabled=state!=='playing'; $('make').disabled=state!=='playing'||making>0||ammo===maxAmmo;
     $('duck').disabled=state!=='playing'; $('duck').textContent=ducking?'Stand up':'Duck'; $('duck').setAttribute('aria-pressed',String(covered));
+    $('heavy').disabled=state!=='playing';$('heavy').setAttribute('aria-pressed',String(heavy));
+    $('rulestrip').textContent=traits(opponent)+windLabel+(bossPhase?' · Phase two':'');
   }
-  const danger=state==='playing'&&(enemyThrow>0||incoming.length>0);
-  const notice=state==='playing'?(danger?'Incoming! Duck behind your wall.':statusTimer>0?status:''):'';
+  const danger=state==='playing'&&(enemyThrow>0||incoming.length>0||volleyWait>0);
+  const notice=state==='playing'?(danger?(opponent.volley||bossPhase?'Volley incoming! Stay down for both.':'Incoming! Duck behind your wall.'):statusTimer>0?status:''):'';
   if(lastNotice!==notice) {
     lastNotice=notice; $('notice').textContent=notice; $('notice').hidden=!notice; $('notice').classList.toggle('danger',danger);
   }
@@ -249,18 +400,20 @@ function saveAvatar() {
 function start(index=levelIndex,practice=practiceMode) {
   if(!levels[index]||(!practice&&index>progress.cleared))return;
   levelIndex=index;practiceMode=practice;opponent=levels[index];
+  activeMode=modes[practice?0:progress.mode];
   const tier=progress.tiers;
   maxHp=5+tier.wall*2; maxAmmo=6+tier.rack*2; damage=1+tier.power;
   makeTime=[1.25,1,.8,.6][tier.maker];makeCount=[3,4,4,5][tier.maker]+Number(progress.equipped==='mitts');
-  warning=.82+(progress.equipped==='goggles'?.34:0);
+  warning=activeMode.warning+(progress.equipped==='goggles'?.34:0);
   yourHp=maxHp;enemyHp=opponent.hp;ammo=3+tier.rack;making=cooldown=0;enemyTimer=opponent.pace+.7;enemyThrow=0;
   ducking=false;duckAmount=0;shake=0;shotKick=0;hitGlow=0;fortFlash=0;ending=0;result=null;outgoing=[];incoming=[];particles=[];damageMarks=[];
+  fightTime=guardDown=shots=hits=volleyWait=0;heavy=bossPhase=false;lastHud='';
   openScreen('battle');paintSky();
   $('enemyLabel').textContent=opponent.rival+'’s fort';
   $('battleName').textContent=opponent.zone+' · '+opponent.rival;
-  $('battleGoal').textContent=practice?'Quick battle · Practice':'Level '+(levelIndex+1)+' / '+levels.length;
-  aim.x=500;aim.y=216; state='playing'; $('overlay').hidden=true; $('begin').blur();
-  announce('Line up a shot on Pete’s fort.',2.8);updateHud();
+  $('battleGoal').textContent=practice?'Training · No coins':'Level '+(levelIndex+1)+' / '+levels.length+' · '+activeMode.name;
+  aim.x=500;aim.y=257; state='playing'; $('overlay').hidden=true; $('begin').blur();
+  announce('Aim for the gold weak spot.',2.8);updateHud();
 }
 function pause() {
   if(state==='paused') {
@@ -272,27 +425,35 @@ function pause() {
 }
 function end(won) {
   if(state!=='playing')return;
-  let reward=0, saved=true;
+  let reward=0, saved=true, stars=0;
   if(won&&!practiceMode) {
     reward=levelIndex===progress.cleared?opponent.reward:25;
+    stars=Math.min(activeMode===modes[0]?2:3,1+Number(hits>=shots*.7)+Number(yourHp>=maxHp/2));
+    progress.stars[levelIndex]=Math.max(stars,progress.stars[levelIndex]||0);
     if(levelIndex===progress.cleared)progress.cleared++;
     progress.coins+=reward;saved=saveProgress();
   }
-  result={won,reward,saved};state='ending';ending=.75;keys.clear();updateHud();
+  result={won,reward,saved,stars};state='ending';ending=.75;keys.clear();updateHud();
   if(won){splat(500,252,opponent.ice,44);playSound('win');}
 }
 function makeSnowballs() {
   if(state!=='playing'||making>0||ammo===maxAmmo) return;
   making=makeTime;updateHud();
 }
+function toggleHeavy() {if(state==='playing'){heavy=!heavy;updateHud();}}
 function throwSnowball(target=aim) {
   if(state!=='playing'||cooldown>0) return;
   if(ducking||keys.has('ShiftLeft')||keys.has('ShiftRight')) {announce('Stand up to throw.');return;}
-  if(ammo===0) {makeSnowballs();announce('Out of snowballs. Maker loading.');return;}
-  ammo--;cooldown=.33;shotKick=.18;
-  outgoing.push({age:0,start:{x:1.12,y:4.23,z:2.5},target:inverse(target.x,target.y,fortZ,eye-duckAmount*2),duration:.64,power:damage});
+  const cost=heavy?2:1;
+  if(ammo<cost) {makeSnowballs();announce('Maker loading more snowballs.');return;}
+  ammo-=cost;shots++;cooldown=heavy?.52:.34;shotKick=.18;
+  const landing=inverse(target.x,target.y,fortZ,eye-duckAmount*2); landing.x+=wind()*(heavy?.32:1);
+  outgoing.push({age:0,start:{x:1.12,y:4.23,z:2.5},target:landing,duration:heavy?.70:.64,power:damage+(heavy?2:0),heavy});
   playSound('throw');
   updateHud();
+}
+function enemyShot() {
+  incoming.push({age:0,start:{x:.68,y:6.1,z:fortZ-.6},target:{x:Math.random()*.8-.4,y:4.4,z:2.25},duration:Math.max(.49,.92-levelIndex*.012),power:Math.max(1,opponent.attack+activeMode.damage+Number(bossPhase&&activeMode===modes[2]))});
 }
 function splat(x,y,color='#f6fcff',count=16) {
   for(let i=0;i<count;i++) {
@@ -311,12 +472,13 @@ function advance(dt) {
     animateParticles(dt);ending-=dt;shake=Math.max(0,shake-dt*3);hitGlow=Math.max(0,hitGlow-dt*2);fortFlash=Math.max(0,fortFlash-dt*3);
     if(ending<=0) {
       state='finished';
-      const text=result.won?(practiceMode?'Your fort held with '+yourHp+' health.':'You earned '+result.reward+' coins'+(progress.cleared===levels.length?' and cleared the campaign.':'.')):'Your wall fell. Try packing snowballs while you’re behind cover.';
+      const text=result.won?(practiceMode?'Your fort held with '+yourHp+' health.':'+'+result.reward+' coins · '+'★'.repeat(result.stars)+'☆'.repeat(3-result.stars)+(progress.cleared===levels.length?' · Campaign cleared':'')+'.'):'Your wall fell. Pack snowballs while you’re behind cover.';
       showMenu(result.won?'Fort destroyed!':'Your fort fell',text+(result.saved?'':' Progress could not be saved.'),'Play again',false);updateHud();
     }
     return;
   }
   if(state!=='playing') return;
+  fightTime+=dt;guardDown=Math.max(0,guardDown-dt);
   statusTimer-=dt;cooldown=Math.max(0,cooldown-dt);shotKick=Math.max(0,shotKick-dt);
   shake=Math.max(0,shake-dt*3);hitGlow=Math.max(0,hitGlow-dt*2);fortFlash=Math.max(0,fortFlash-dt*3.5);
   const covered=ducking||keys.has('ShiftLeft')||keys.has('ShiftRight');
@@ -329,10 +491,11 @@ function advance(dt) {
     if(making===0) {const made=Math.min(makeCount,maxAmmo-ammo); ammo+=made; announce('+'+made+' snowballs');splat(149,H-64,'#c8f5ed',10);playSound('pack');}
   }
   enemyTimer-=dt;
-  if(enemyTimer<=0) {enemyTimer=opponent.pace+Math.random()*.7;enemyThrow=warning;}
+  if(volleyWait>0) {volleyWait=Math.max(0,volleyWait-dt);if(volleyWait===0)enemyShot();}
+  if(enemyTimer<=0&&enemyThrow<=0&&volleyWait<=0) {enemyTimer=opponent.pace*activeMode.pace*(bossPhase?.71:1)+Math.random()*.6;enemyThrow=warning;}
   if(enemyThrow>0) {
     enemyThrow=Math.max(0,enemyThrow-dt);
-    if(enemyThrow===0) incoming.push({age:0,start:{x:.68,y:6.1,z:fortZ-.6},target:{x:Math.random()*.8-.4,y:4.4,z:2.25},duration:.92-levelIndex*.048,power:opponent.attack});
+    if(enemyThrow===0) {enemyShot();if(opponent.volley||bossPhase)volleyWait=.21;}
   }
   outgoing=outgoing.filter(ball=>{
     if(state!=='playing') return false;
@@ -341,9 +504,14 @@ function advance(dt) {
     const target=ball.target;
     const at=project(target.x,Math.max(0,target.y),target.z,eye-duckAmount*2.0);
     if(fortHit(target)) {
-      const dealt=Math.min(enemyHp,ball.power);
+      const guard=guarded();
+      if(guard&&!ball.heavy) {splat(at.x,at.y,'#98ecd9',13);announce('Ice guard blocked it. Use Heavy or wait.');playSound('block');return false;}
+      if(guard) {guardDown=2.5;splat(at.x,at.y,'#dcfff3',15);}
+      const weak=weakPoint(), crit=Math.hypot(target.x-weak.x,target.y-weak.y)<.78;
+      const dealt=Math.min(enemyHp,ball.power+(crit?2:0));hits++;
       enemyHp-=dealt;fortFlash=.65;splat(at.x,at.y,opponent.ice,24+ball.power*4);announce('−'+dealt+' fort health · '+enemyHp+' left');
-      damageMarks.push({x:at.x,y:at.y-12,text:'−'+dealt,life:.72});playSound('hit');
+      damageMarks.push({x:at.x,y:at.y-12,text:(crit?'CRITICAL  ':guard?'GUARD BROKEN  ':'')+'−'+dealt,life:.72});playSound('hit');
+      if(opponent.boss&&!bossPhase&&enemyHp<=opponent.hp/2&&enemyHp>0) {bossPhase=true;enemyTimer=Math.min(enemyTimer,.8);announce('Phase two! Watch for double shots.',2.5);}
       if(enemyHp===0) end(true);
     } else {splat(at.x,at.y,'#e9f6ff',10);announce('Missed. Aim at the fort’s ice bricks.');}
     return false;
@@ -379,17 +547,56 @@ function stroke(ctx,points,color,width=2) {
   ctx.beginPath();for(const [index,p] of points.entries()) {if(index===0)ctx.moveTo(...p);else ctx.lineTo(...p);}
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
 }
+function illustrate(canvas,item) {
+  const c=canvas.getContext('2d'), ink='#263249';
+  const colors={power:'#fac66d',wall:'#a5e5ed',maker:'#a5edc6',rack:'#cfc4f0',mitts:'#f8ab99',goggles:'#9edce6'};
+  c.fillStyle=colors[item.id]||item.ice;c.fillRect(0,0,240,108);
+  for(let i=0;i<12;i++) {
+    const a=i*Math.PI/6;
+    polygon(c,[[120,55],[120+240*Math.cos(a),55+240*Math.sin(a)],[120+240*Math.cos(a+.19),55+240*Math.sin(a+.19)]],'#fff6');
+  }
+  oval(c,120,87,43,8,'#29385338');
+  if(item.rival) {person(c,120,81,1.45,item.coat,item.boss?'crown':['ears','pompom','goggles','visor'][item.slot%4]);return;}
+  const brick=(x,y,w,h,col)=>rect(c,x,y,w,h,5,col,ink);
+  const ball=(x,y,r)=>{oval(c,x,y,r+2,r+2,ink);oval(c,x,y,r,r,'#d9f6fc');oval(c,x-3,y-4,r*.62,r*.48,'#fff');};
+  if(item.id==='power') {
+    polygon(c,[[60,70],[117,31],[107,53],[149,43],[108,86],[111,72]],'#f38855');ball(137,56,24);
+    stroke(c,[[62,51],[83,39]],ink,3);stroke(c,[[69,80],[87,73]],ink,3);
+  } else if(item.id==='wall') {
+    brick(82,48,76,33,'#82bcd8');brick(76,30,25,50,'#d5f5f8');brick(139,30,25,50,'#d5f5f8');
+    for(const x of [76,93,139,155])brick(x,23,9,13,'#f6fdff');brick(111,62,18,20,'#526e95');
+    stroke(c,[[79,48],[101,48],[110,53],[137,53],[161,47]],ink,2);
+  } else if(item.id==='maker') {
+    brick(91,25,58,54,'#307a8a');brick(98,19,44,15,'#d2e8e8');brick(99,43,32,16,'#192d44');
+    ball(115,54,8);oval(c,138,47,4,4,'#ffe78a');brick(81,76,78,8,'#405b6e');
+  } else if(item.id==='rack') {
+    for(const x of [95,120,145])ball(x,48,13);
+    brick(81,55,78,26,'#b56f59');stroke(c,[[87,63],[153,63]],'#f8bf88',3);stroke(c,[[105,64],[105,77]],ink,2);stroke(c,[[135,64],[135,77]],ink,2);
+  } else if(item.id==='mitts') {
+    for(const [x,tilt] of [[98,-.27],[140,.27]]) {
+      c.save();c.translate(x,57);c.rotate(tilt);brick(-13,-25,27,42,'#ee736a');brick(-23,-8,16,17,'#ee736a');brick(-13,11,27,12,'#fff2c9');c.restore();
+    }
+  } else {
+    brick(77,43,86,22,'#454d75');brick(84,36,72,34,'#2b4064');brick(89,41,26,22,'#82ebdc');brick(125,41,26,22,'#aad9ee');
+    stroke(c,[[94,57],[105,46]],'#f7ffff',3);stroke(c,[[130,57],[142,46]],'#f7ffff',3);
+  }
+}
 function person(ctx,x,y,scale,coat,hat,windup=0) {
   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-  rect(ctx,-15,-19,30,24,7,coat);rect(ctx,-13,-24,26,8,4,'#eff7fc');
-  rect(ctx,-21,-17,9,16,4,coat);
-  ctx.save();ctx.translate(15,-13);ctx.rotate(-windup*1.7);rect(ctx,-3,-3,10,17,4,coat);
+  const ink='#233049';
+  rect(ctx,-17,-21,34,27,8,coat,ink);rect(ctx,-14,-24,29,8,4,'#fff1c6',ink);
+  rect(ctx,-23,-17,11,16,4,coat,ink);
+  ctx.save();ctx.translate(15,-13);ctx.rotate(-windup*1.7);rect(ctx,-3,-3,11,17,4,coat,ink);rect(ctx,-3,8,11,8,3,'#c5f0ec',ink);
   if(windup>0)oval(ctx,2,14,6,6,'#fffaff');ctx.restore();
-  oval(ctx,0,-30,12,11,'#ffd9b2');oval(ctx,-4,-29,1.3,1.8,'#24394d');oval(ctx,5,-29,1.3,1.8,'#24394d');
-  if(hat==='ears') {oval(ctx,-10,-42,6,6,'#24394d');oval(ctx,10,-42,6,6,'#24394d');}
-  if(hat==='pompom') oval(ctx,0,-47,4.5,4.5,'#f3ffff');
-  rect(ctx,-13,-42,26,10,4,'#24394d');rect(ctx,-13,-36,26,4,1,coat);
-  if(hat==='goggles') {rect(ctx,-12,-34,24,9,3,'#253b4c');rect(ctx,-10,-32,8,5,2,'#a3eeff');rect(ctx,2,-32,8,5,2,'#a3eeff');}
+  polygon(ctx,[[-16,-33],[-17,-48],[-6,-41],[6,-41],[17,-48],[16,-33]],ink);
+  polygon(ctx,[[-14,-34],[-14,-43],[-7,-37],[7,-37],[14,-43],[14,-34]],coat);
+  oval(ctx,0,-30,15,12,ink);oval(ctx,0,-30,13,10,coat);oval(ctx,0,-26,11,6,'#fff5dc');
+  oval(ctx,-5,-30,1.5,2,'#24394d');oval(ctx,5,-30,1.5,2,'#24394d');oval(ctx,0,-26,2.1,1.1,ink);
+  if(hat==='ears') {oval(ctx,-11,-42,4,4,'#f6d7a4');oval(ctx,11,-42,4,4,'#f6d7a4');}
+  if(hat==='pompom') {oval(ctx,0,-48,5.4,5.4,ink);oval(ctx,0,-48,4,4,'#f3ffff');}
+  rect(ctx,-13,-43,26,8,4,ink);rect(ctx,-13,-37,26,3,1,'#c4e7f1');
+  if(hat==='goggles'||hat==='visor') {rect(ctx,-12,-34,24,8,3,'#253b4c');rect(ctx,-10,-32,8,4,2,'#a3eeff');rect(ctx,2,-32,8,4,2,'#a3eeff');}
+  if(hat==='crown') {polygon(ctx,[[-13,-38],[-14,-49],[-6,-45],[0,-52],[6,-45],[14,-49],[13,-38]],ink);polygon(ctx,[[-11,-40],[-12,-46],[-6,-42],[0,-49],[6,-42],[12,-46],[11,-40]],'#ffd65f');}
   ctx.restore();
 }
 function pine(x,y,size,ink,snow) {
@@ -465,11 +672,22 @@ function drawFort(camera,time) {
   rect(g,sign.x-52,sign.y-10,104,21,5,'#603f55');
   g.textAlign='center';g.fillStyle='#fff5ea';g.font='900 11px system-ui';g.fillText(opponent.sign,sign.x,sign.y+4);
   const pete=project(.15,4.95,fortZ+.05,camera);
-  person(g,pete.x,pete.y+Math.sin(time*3)*1.4,.72,opponent.coat,['ears','pompom','goggles'][levelIndex%3],enemyThrow>0?Math.max(.25,1-enemyThrow/warning)*1.3:0);
+  person(g,pete.x,pete.y+Math.sin(time*3)*1.4,opponent.boss?1.01:.87,opponent.coat,opponent.boss?'crown':['ears','pompom','goggles','visor'][levelIndex%4],enemyThrow>0?Math.max(.25,1-enemyThrow/warning)*1.3:0);
   for(let i=0;i<Math.min(8,Math.ceil((1-enemyHp/opponent.hp)*8));i++) {
     const x=base.x-50+(i*63)%115,y=base.y-28-(i*27)%69;
     stroke(g,[[x-9,y-12],[x+3,y-3],[x-5,y+5],[x+9,y+15]],'#557f99',3);
     stroke(g,[[x+3,y-3],[x+16,y-8],[x+20,y-15]],'#557f99',2);
+  }
+  if(state==='playing') {
+    const weak=weakPoint(), core=project(weak.x,weak.y,fortZ,camera), radius=10+Math.sin(time*7)*2;
+    oval(g,core.x,core.y,radius+5,radius+5,'#ffda7670');
+    polygon(g,[[core.x,core.y-radius],[core.x+radius,core.y],[core.x,core.y+radius],[core.x-radius,core.y]],'#9b513b');
+    polygon(g,[[core.x,core.y-radius+2],[core.x+radius-2,core.y],[core.x,core.y+radius-2],[core.x-radius+2,core.y]],'#ffe48c');
+    if(guarded()) {
+      const a=project(-8.55,7.4,fortZ,camera),b=project(8.55,0,fortZ,camera);
+      rect(g,a.x,a.y,b.x-a.x,b.y-a.y,13,'#70ddd33d','#287f95');
+      g.textAlign='center';g.font='900 13px system-ui';g.fillStyle='#174e66';g.fillText('ICE GUARD',500,a.y+17);
+    }
   }
   g.restore();
 }
@@ -485,7 +703,7 @@ function drawBall(ball,camera,enemy) {
     const point=ballPoint(ball,earlier,camera,enemy),trailRadius=point.radius*(.28+step*.045);
     oval(g,point.x,point.y,trailRadius,trailRadius,enemy?'#ffc2a479':'#d5fffb9b');
   }
-  if(enemy) oval(g,p.x,p.y,radius+4,radius+4,'#f18b7960');
+  if(enemy||ball.heavy) oval(g,p.x,p.y,radius+4,radius+4,enemy?'#f18b7960':'#ffdb7898');
   oval(g,p.x,p.y,radius,radius,'#8ebbd5');oval(g,p.x-radius*.1,p.y-radius*.12,radius*.86,radius*.86,'#effaff');
   oval(g,p.x-radius*.25,p.y-radius*.35,radius*.42,radius*.22,'#fff');
 }
@@ -534,7 +752,7 @@ function draw(time) {
   }
   if(state==='playing'&&duckAmount<.4) {
     const x=aim.x,y=aim.y,locked=fortHit(inverse(x,y,fortZ,camera));
-    for(const [color,width] of [['#142c44',5],[locked?'#a9ffdf':'#fff',2]]) {
+    for(const [color,width] of [['#142c44',5],[heavy?'#ffda80':locked?'#a9ffdf':'#fff',2]]) {
       stroke(g,[[x-13,y],[x-5,y]],color,width);stroke(g,[[x+5,y],[x+13,y]],color,width);
       stroke(g,[[x,y-13],[x,y-5]],color,width);stroke(g,[[x,y+5],[x,y+13]],color,width);
     }
@@ -559,8 +777,8 @@ window.addEventListener('keydown',event=>{
   if(event.code==='Escape') {if(!event.repeat)pause();return;}
   if(state!=='playing'||event.target.closest('input,select,button,summary,a'))return;
   if(aimKeys.has(event.code)||event.code==='ShiftLeft'||event.code==='ShiftRight') {event.preventDefault();keys.add(event.code);return;}
-  if(event.code==='Space'||event.code==='KeyR') {
-    event.preventDefault();if(!event.repeat) {if(event.code==='Space')throwSnowball();else makeSnowballs();}
+  if(event.code==='Space'||event.code==='KeyR'||event.code==='KeyE') {
+    event.preventDefault();if(!event.repeat) {if(event.code==='Space')throwSnowball();else if(event.code==='KeyE')toggleHeavy();else makeSnowballs();}
   }
 });
 window.addEventListener('keyup',event=>keys.delete(event.code));
@@ -568,7 +786,8 @@ window.addEventListener('blur',()=>keys.clear());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause();});
 $('begin').addEventListener('click',()=>state==='paused'?pause():start());
 $('next').addEventListener('click',()=>start(levelIndex+1,false));
-$('continue').addEventListener('click',()=>openScreen('campaign'));
+$('continue').addEventListener('click',()=>{chapterIndex=Math.min(worlds.length-1,Math.floor(progress.cleared/5));openScreen('campaign');});
+$('difficulty').addEventListener('click',()=>{progress.mode=(progress.mode+1)%modes.length;saveProgress();renderHub();});
 for(const button of document.querySelectorAll('[data-screen]'))button.addEventListener('click',()=>openScreen(button.dataset.screen));
 for(const id of ['quick','practice'])$(id).addEventListener('click',()=>start(0,true));
 $('pause').addEventListener('click',event=>{event.currentTarget.blur();pause();});
@@ -580,13 +799,15 @@ $('sound').addEventListener('click',async event=>{
 });
 $('make').addEventListener('click',event=>{event.currentTarget.blur();makeSnowballs();});
 $('throw').addEventListener('click',event=>{event.currentTarget.blur();throwSnowball();});
+$('heavy').addEventListener('click',event=>{event.currentTarget.blur();toggleHeavy();});
 $('duck').addEventListener('click',event=>{event.currentTarget.blur();ducking=!ducking;updateHud();});
 $('nickname').value=profile.name;$('hat').value=profile.hat;
 $('nickname').addEventListener('input',saveAvatar);$('hat').addEventListener('change',saveAvatar);
 $('colors').addEventListener('click',event=>{if(event.target.dataset.color) {profile.color=event.target.dataset.color;saveAvatar();}});
+const mascot=$('mascot');mascot.addEventListener('load',()=>{mascot.hidden=false;mascot.classList.add('ready');});mascot.src='snowball-showdown-hero.webp';
 saveAvatar();openScreen('home',false);updateHud();
 let last=performance.now();
-function frame(now) {const dt=clamp((now-last)/1000,0,.04);last=now;if(screen==='battle'){advance(dt);draw(now/1000);}else if(screen==='home')drawHome(now/1000);requestAnimationFrame(frame);}
+function frame(now) {const dt=clamp((now-last)/1000,0,.04);last=now;if(screen==='battle'){advance(dt);draw(now/1000);}else if(screen==='home'&&mascot.hidden)drawHome(now/1000);requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 </script>
 </body>
