@@ -121,6 +121,8 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
 @media(max-width:720px){.home{grid-template-columns:1fr;gap:5px;margin-top:6px}.home h2{font-size:clamp(2.65rem,10vw,4.5rem);margin:7px 0 16px}.home h2 span{display:inline}.home-menu button{font-size:1rem}.home-art{width:min(100%,370px);margin:-8px auto 0;aspect-ratio:1.16}.tile canvas{height:75px}.actions button{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.home-art img,button{animation:none;transition:none}}
 .forts small{white-space:nowrap}
+.powerbar{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #b1c8cc}.powerbar button{flex:none;background:#d6c2fb;font-size:.8rem;padding:6px 10px}.powerbar button:disabled{background:#ebe2e8;box-shadow:none}.powerbar p{margin:0;color:#314b60;font-size:.76rem}.powerbar button[data-ready=true]{background:var(--power-color,#d6c2fb)}.battle-line strong{min-width:0}.battle-line span{flex:none}.power-help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.power-help p{background:#e5f4ee;border:1px solid #aac3c5;border-radius:9px;padding:7px 9px;font-size:.84rem}@media(max-width:460px){.powerbar p{font-size:.68rem}.battle-line{font-size:.72rem}}
+@media(min-width:850px){#battle{max-width:min(100%,max(660px,calc(200svh - 690px)));margin:0 auto}}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
         </div>
         <div class="grid" id="ownedGear"></div>
   </section>
-  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><p><strong>Aim and throw.</strong> Click or tap the ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space. Hit the gold weak spot for bonus damage.</p><p><strong>Break shields.</strong> Select Heavy or press E before you throw. A heavy shot uses two snowballs and can break a guard. You can also wait for the guard to drop.</p><p><strong>Make snowballs.</strong> Press R to make more. The maker works while you’re behind cover.</p><p><strong>Take cover.</strong> Hold Shift or tap Duck when a rival throws. Watch for the second shot in a volley. Tap Stand up to aim again.</p><p><strong>Earn stars.</strong> Win for one star, land at least 70% of your throws for another, and finish with at least half your fort health for the third. Relaxed mode awards up to two stars.</p><div><button id="practice" class="primary">Open training range</button></div></div></section>
+  <section class="panel" id="tutorial" hidden><div class="panel-heading"><div><h2>How to play</h2></div><button data-screen="home">Home</button></div><div class="tutorial"><p><strong>Aim and throw.</strong> Click or tap the ice bricks. On a keyboard, aim with the arrows or WASD and throw with Space. Hit the gold weak spot for bonus damage.</p><p><strong>Break shields.</strong> Select Heavy or press E before you throw. A heavy shot uses two snowballs and can break a guard. You can also wait for the guard to drop.</p><p><strong>Make snowballs and take cover.</strong> Press R to reload while you duck. Hold Shift or tap Duck. Watch for the second shot in a volley.</p><p><strong>Power-ups.</strong> Shoot a floating capsule to collect it. Carry one at a time. Press <kbd>Q</kbd> or use the power-up button when you need it.</p><div class="power-help" id="powerGuide"></div><p><strong>Earn stars.</strong> Win for one star, land at least 70% of your throws for another, and finish with at least half your fort health for the third. Relaxed mode awards up to two stars.</p><div><button id="practice" class="primary">Open training range</button></div></div></section>
   <div id="battle" hidden>
   <div class="battle-line"><strong id="battleName">Parka Pete</strong><span id="battleGoal"></span></div>
   <div class="rulestrip" id="rulestrip"></div>
@@ -167,6 +169,7 @@ button,.primary{border:2px solid var(--ink);border-radius:12px;background:var(--
       <div class="supply"><strong id="supplyText">3 / 6 snowballs</strong><div class="snowballs" id="snowballs" aria-hidden="true"></div><p id="makerText" aria-live="polite">Snowball maker ready</p></div>
       <div class="actions"><button id="throw" title="Space" disabled>Throw</button><button id="heavy" title="E" aria-pressed="false" disabled>Heavy</button><button id="make" title="R" disabled>Make</button><button id="duck" title="Shift" aria-pressed="false" disabled>Duck</button></div>
     </div>
+    <div class="powerbar"><button id="powerUse" title="Q" disabled>Power-up</button><p id="powerHint" aria-live="polite">Shoot a floating capsule to collect it.</p></div>
   </section>
   <details class="guide"><summary>Battle controls</summary><p>Click or tap the rival fort to aim and throw. Aim with the arrows or <kbd>WASD</kbd> and throw with <kbd>Space</kbd>. Press <kbd>E</kbd> to switch between regular and heavy snowballs.</p><p>Press <kbd>R</kbd> to make snowballs. Hold <kbd>Shift</kbd> to duck behind your wall, or tap <strong>Duck</strong> to stay down until you tap again.</p></details>
   </div>
@@ -178,20 +181,26 @@ const arena=$('arena'), g=arena.getContext('2d'), W=arena.width, H=arena.height;
 const focal=640, horizon=209, eye=5.1;
 const fortZ=31, side=8.7;
 const worlds=[
-  {zone:'Snowfield',rival:'Parka Pete',sign:'PETE’S FORT',hp:5,attack:1,pace:5.2,reward:75,coat:'#ff9777',sky:'#3c668e',ice:'#a9cee3'},
-  {zone:'Pine Ridge',rival:'Mittens Mae',sign:'MAE’S FORT',hp:7,attack:1,pace:4.6,reward:90,coat:'#efb2ff',sky:'#3c747d',ice:'#91c6bc'},
-  {zone:'Glacier Pass',rival:'Goggles Gus',sign:'GUS’S FORT',hp:9,attack:2,pace:4.2,reward:105,coat:'#ffd478',sky:'#385f9b',ice:'#9ab8f1'},
-  {zone:'Frost Canyon',rival:'Captain Flurry',sign:'FLURRY’S FORT',hp:12,attack:2,pace:3.7,reward:125,coat:'#9af4c1',sky:'#6c5c99',ice:'#b2a6e2'},
-  {zone:'Moonlit Basin',rival:'Polar Penny',sign:'PENNY’S FORT',hp:15,attack:2,pace:3.25,reward:145,coat:'#f99bb4',sky:'#273859',ice:'#929fcf'},
-  {zone:'Summit Citadel',rival:'Avalanche Ace',sign:'ACE’S FORT',hp:19,attack:3,pace:2.85,reward:175,coat:'#ffbb78',sky:'#493b76',ice:'#ae9bdd'}
+  {zone:'Bellfrost Village',sign:'BELL TOWER',coat:'#ff9777',ice:'#a9cee3',sky:['#548ab5','#ffe0b1'],snow:['#edf6fa','#a6c8df']},
+  {zone:'Whistling Pines',sign:'THE PINEKEEP',coat:'#efb2ff',ice:'#91c6bc',sky:['#34757d','#c7edc7'],snow:['#d7efec','#91bebb']},
+  {zone:'Prism Glacier',sign:'PRISM THRONE',coat:'#ffd478',ice:'#9ab8f1',sky:['#4565ad','#e0eaef'],snow:['#e2f6fa','#a6a8df']},
+  {zone:'Emberfrost Crater',sign:'CINDER KEEP',coat:'#fd8f6a',ice:'#d1abbc',sky:['#532b52','#f5a276'],snow:['#e9cfdb','#b49aaf']},
+  {zone:'Aurora Fjord',sign:'AURORA DOCK',coat:'#f99bb4',ice:'#929fcf',sky:['#142547','#547a9b'],snow:['#a2c8dc','#678fb3']},
+  {zone:'Stormcrown Peak',sign:'STORMCROWN',coat:'#ffbb78',ice:'#ae9bdd',sky:['#26233f','#726c99'],snow:['#bcc7de','#8187b2']}
 ];
 const challengers=[
-  ['Powder Pip','Frost Finn','Sled Scout','Yuki Yeti','Parka Pete'],
-  ['Bramble Boots','Spruce Scout','Gusty Gale','Flannel Fox','Mittens Mae'],
-  ['Blue Chip','Icicle Izzy','Rime Rider','Tundra Tech','Goggles Gus'],
-  ['Copper Claw','Boomer Birch','Hail Hopper','Switchback Sal','Captain Flurry'],
-  ['Nova Nook','Moonshoe Max','Cinder Lynx','Echo Ears','Polar Penny'],
-  ['Whiteout Wren','Crag Crusher','Glacier Guard','Frostfang','Avalanche Ace']
+  ['Sledjack','Button Bandit','Bellsnap Bea','The Chimney Fox','Marshal Mistletoe'],
+  ['Cone Toss Cody','Timber Talon','Bristleback','Whisperpaw','The Pine Warden'],
+  ['Shiverglass','Sapphire Fang','Mirrormask','The Rime Tinkerer','Queen Quartz'],
+  ['Ash Mitt','Cinderclaw','Vapor Vex','The Basalt Brawler','Baron Blackice'],
+  ['Moonwake','Captain Drift','Aurora Viper','The Ghost Skater','Admiral Northstar'],
+  ['Whiteout Wren','Thunder Tusk','Gale Breaker','General Frostfang','The Stormcrown King']
+];
+const powerups=[
+  {id:'comet',name:'Comet Core',color:'#ffb26d',detail:'Your next throw punches through ice guards and deals 3 extra damage.'},
+  {id:'supply',name:'Powder Pack',color:'#a5ecff',detail:'Packs up to 4 snowballs into your rack.'},
+  {id:'patch',name:'Fort Patch',color:'#9ef1be',detail:'Repairs up to 2 points of fort damage.'},
+  {id:'mirror',name:'Aurora Mirror',color:'#e2b9ff',detail:'For 7 seconds, reflect the first shot that would hit your fort.'}
 ];
 const levels=worlds.flatMap((world,chapter)=>challengers[chapter].map((rival,slot)=>{
   const number=chapter*5+slot, boss=slot===4;
@@ -242,6 +251,7 @@ let yourHp=5, enemyHp=5, ammo=3, making=0, cooldown=0;
 let enemyTimer=5.4, enemyThrow=0, ducking=false, duckAmount=0, shake=0, hitGlow=0, shotKick=0;
 let outgoing=[], incoming=[], particles=[], damageMarks=[], status='', statusTimer=0, fortFlash=0, ending=0, result=null;
 let chapterIndex=0, fightTime=0, guardDown=0, heavy=false, shots=0, hits=0, volleyWait=0, activeMode=modes[1], bossPhase=false;
+let capsule=null, heldPower=null, cometReady=false, mirrorTime=0, dropAt=0, dropCount=0;
 let lastHud='', lastNotice='';
 let soundOn=false, audio=null;
 
@@ -303,8 +313,8 @@ function renderHub() {
     }
   }
 }
-function traits(level) {
-  return [level.boss?'Boss':'',level.gust?'Wind':'',level.guard?'Ice guard':'',level.volley?'Volleys':'',level.rover?'Moving weak spot':''].filter(Boolean).join(' · ')||'Clear weather';
+function traits(level,windLabel='Wind') {
+  return [level.boss?'Boss':'',level.gust?windLabel:'',level.guard?'Ice guard':'',level.volley?'Volleys':'',level.rover?'Moving weak spot':''].filter(Boolean).join(' · ')||'Clear weather';
 }
 function purchase(item) {
   const isGear=typeof item.cost==='number';
@@ -341,6 +351,41 @@ function inverse(x,y,z=fortZ,camera=eye) {
   return {x:(x-W/2)*z/focal,y:camera-(y-horizon)*z/focal,z};
 }
 function wind() {return opponent.gust?Math.sin(fightTime*.88+levelIndex*.46)*(1.28+opponent.chapter*.33)*activeMode.wind:0;}
+function capsulePoint(drop=capsule) {
+  return {x:drop.x,y:4.6+Math.sin(fightTime*3.1)*.38,z:fortZ};
+}
+function capsuleHit(target) {
+  if(!capsule)return false;
+  const point=capsulePoint();return Math.hypot(target.x-point.x,target.y-point.y)<1.42;
+}
+function updateDrop() {
+  if(capsule&&fightTime>=capsule.expires) {
+    capsule=null;dropAt=fightTime+6;
+  }
+  if(!capsule&&!heldPower&&!cometReady&&mirrorTime<=0&&fightTime>=dropAt) {
+    const power=powerups[(dropCount+levelIndex)%powerups.length];
+    const x=(dropCount%2===0?-1:1)*(activeMode===modes[2]?13.15:11.8);
+    capsule={power,x,expires:fightTime+(activeMode===modes[2]?5.7:8.5)};
+    dropCount++;
+  }
+}
+function usePower() {
+  if(state!=='playing'||!heldPower)return;
+  const id=heldPower.id;
+  if(id==='comet') {cometReady=true;announce('Comet charged. Aim your next throw.');}
+  if(id==='supply') {
+    const count=Math.min(4,maxAmmo-ammo);
+    if(!count){announce('Your snowball rack is already full.');return;}
+    ammo+=count;announce('Powder Pack · +'+count+' snowballs');splat(149,H-65,heldPower.color,18);
+  }
+  if(id==='patch') {
+    const repaired=Math.min(2,maxHp-yourHp);
+    if(!repaired){announce('Your fort is already at full health.');return;}
+    yourHp+=repaired;announce('Fort Patch · +'+repaired+' health');splat(500,H-120,heldPower.color,26);
+  }
+  if(id==='mirror'){mirrorTime=7;announce('Aurora Mirror raised.');}
+  heldPower=null;dropAt=fightTime+8;playSound('pack');updateHud();
+}
 function weakPoint() {return {x:opponent.rover?Math.sin(fightTime*(bossPhase?1.6:1.05))*5.35:0,y:2.73,z:fortZ};}
 function guarded() {
   if(!opponent.guard||guardDown>0||state!=='playing')return false;
@@ -366,8 +411,9 @@ function showMenu(title,text,button,paused) {
 function updateHud() {
   const maker=making>0?'Packing snowballs…':ammo===maxAmmo?'Snowball rack full':'Snowball maker ready';
   const covered=ducking||keys.has('ShiftLeft')||keys.has('ShiftRight');
-  const breeze=wind(), windLabel=opponent.gust?' · Wind '+(Math.abs(breeze)<.38?'calm':breeze>0?'→':'←')+(Math.abs(breeze)>1.65?' strong':''):'';
-  const data=[yourHp,enemyHp,maxHp,opponent.hp,maxAmmo,ammo,maker,state,covered,heavy,windLabel,bossPhase].join();
+  const breeze=wind(), windLabel='Wind '+(Math.abs(breeze)<.38?'calm':breeze>0?'→':'←')+(Math.abs(breeze)>1.65?' strong':'');
+  const powerHint=heldPower?heldPower.detail:cometReady?'Comet charged for your next throw.':mirrorTime>0?'Mirror active · '+Math.ceil(mirrorTime)+'s':capsule?'Shoot the '+capsule.power.name+' capsule to grab it.':'Shoot a floating capsule to collect it.';
+  const data=[yourHp,enemyHp,maxHp,opponent.hp,maxAmmo,ammo,maker,state,covered,heavy,windLabel,bossPhase,powerHint].join();
   if(data!==lastHud) {
     lastHud=data;
     for(const [id,count,total] of [['yourHealth',yourHp,maxHp],['enemyHealth',enemyHp,opponent.hp],['snowballs',ammo,maxAmmo]]) {
@@ -382,7 +428,11 @@ function updateHud() {
     $('throw').disabled=state!=='playing'; $('make').disabled=state!=='playing'||making>0||ammo===maxAmmo;
     $('duck').disabled=state!=='playing'; $('duck').textContent=ducking?'Stand up':'Duck'; $('duck').setAttribute('aria-pressed',String(covered));
     $('heavy').disabled=state!=='playing';$('heavy').setAttribute('aria-pressed',String(heavy));
-    $('rulestrip').textContent=traits(opponent)+windLabel+(bossPhase?' · Phase two':'');
+    const powerButton=$('powerUse');powerButton.disabled=state!=='playing'||!heldPower;
+    powerButton.textContent=heldPower?heldPower.name+' · Q':'Power-up';powerButton.dataset.ready=String(Boolean(heldPower));
+    if(heldPower)powerButton.style.setProperty('--power-color',heldPower.color);
+    $('powerHint').textContent=powerHint;
+    $('rulestrip').textContent=traits(opponent,windLabel)+(bossPhase?' · Phase two':'');
   }
   const danger=state==='playing'&&(enemyThrow>0||incoming.length>0||volleyWait>0);
   const notice=state==='playing'?(danger?(opponent.volley||bossPhase?'Volley incoming! Stay down for both.':'Incoming! Duck behind your wall.'):statusTimer>0?status:''):'';
@@ -408,6 +458,7 @@ function start(index=levelIndex,practice=practiceMode) {
   yourHp=maxHp;enemyHp=opponent.hp;ammo=3+tier.rack;making=cooldown=0;enemyTimer=opponent.pace+.7;enemyThrow=0;
   ducking=false;duckAmount=0;shake=0;shotKick=0;hitGlow=0;fortFlash=0;ending=0;result=null;outgoing=[];incoming=[];particles=[];damageMarks=[];
   fightTime=guardDown=shots=hits=volleyWait=0;heavy=bossPhase=false;lastHud='';
+  capsule=heldPower=null;cometReady=false;mirrorTime=dropCount=0;dropAt=practice?1.2:3.2;
   openScreen('battle');paintSky();
   $('enemyLabel').textContent=opponent.rival+'’s fort';
   $('battleName').textContent=opponent.zone+' · '+opponent.rival;
@@ -447,8 +498,9 @@ function throwSnowball(target=aim) {
   const cost=heavy?2:1;
   if(ammo<cost) {makeSnowballs();announce('Maker loading more snowballs.');return;}
   ammo-=cost;shots++;cooldown=heavy?.52:.34;shotKick=.18;
-  const landing=inverse(target.x,target.y,fortZ,eye-duckAmount*2); landing.x+=wind()*(heavy?.32:1);
-  outgoing.push({age:0,start:{x:1.12,y:4.23,z:2.5},target:landing,duration:heavy?.70:.64,power:damage+(heavy?2:0),heavy});
+  const comet=cometReady;cometReady=false;
+  const landing=inverse(target.x,target.y,fortZ,eye-duckAmount*2);landing.x+=wind()*(comet?.16:heavy?.32:1);
+  outgoing.push({age:0,start:{x:1.12,y:4.23,z:2.5},target:landing,duration:comet?.49:heavy?.70:.64,power:damage+(heavy?2:0)+(comet?3:0),heavy,comet});
   playSound('throw');
   updateHud();
 }
@@ -479,6 +531,7 @@ function advance(dt) {
   }
   if(state!=='playing') return;
   fightTime+=dt;guardDown=Math.max(0,guardDown-dt);
+  mirrorTime=Math.max(0,mirrorTime-dt);updateDrop();
   statusTimer-=dt;cooldown=Math.max(0,cooldown-dt);shotKick=Math.max(0,shotKick-dt);
   shake=Math.max(0,shake-dt*3);hitGlow=Math.max(0,hitGlow-dt*2);fortFlash=Math.max(0,fortFlash-dt*3.5);
   const covered=ducking||keys.has('ShiftLeft')||keys.has('ShiftRight');
@@ -503,12 +556,16 @@ function advance(dt) {
     if(ball.age<ball.duration) return true;
     const target=ball.target;
     const at=project(target.x,Math.max(0,target.y),target.z,eye-duckAmount*2.0);
+    if(capsuleHit(target)) {
+      heldPower=capsule.power;capsule=null;hits++;splat(at.x,at.y,heldPower.color,30);
+      announce(heldPower.name+' collected! Press Q to use it.');playSound('pack');return false;
+    }
     if(fortHit(target)) {
       const guard=guarded();
-      if(guard&&!ball.heavy) {splat(at.x,at.y,'#98ecd9',13);announce('Ice guard blocked it. Use Heavy or wait.');playSound('block');return false;}
+      if(guard&&!ball.heavy&&!ball.comet) {splat(at.x,at.y,'#98ecd9',13);announce('Ice guard blocked it. Use Heavy or wait.');playSound('block');return false;}
       if(guard) {guardDown=2.5;splat(at.x,at.y,'#dcfff3',15);}
       const weak=weakPoint(), crit=Math.hypot(target.x-weak.x,target.y-weak.y)<.78;
-      const dealt=Math.min(enemyHp,ball.power+(crit?2:0));hits++;
+      const dealt=Math.min(enemyHp,ball.power+(crit?2:0));if(!ball.reflected)hits++;
       enemyHp-=dealt;fortFlash=.65;splat(at.x,at.y,opponent.ice,24+ball.power*4);announce('−'+dealt+' fort health · '+enemyHp+' left');
       damageMarks.push({x:at.x,y:at.y-12,text:(crit?'CRITICAL  ':guard?'GUARD BROKEN  ':'')+'−'+dealt,life:.72});playSound('hit');
       if(opponent.boss&&!bossPhase&&enemyHp<=opponent.hp/2&&enemyHp>0) {bossPhase=true;enemyTimer=Math.min(enemyTimer,.8);announce('Phase two! Watch for double shots.',2.5);}
@@ -518,10 +575,16 @@ function advance(dt) {
   });
   if(state!=='playing') return;
   incoming=incoming.filter(ball=>{
+    if(state!=='playing')return false;
     ball.age+=dt;
     if(ball.age<ball.duration) return true;
     shake=.58; splat(W/2,covered?H-72:H/2,'#effcff',30);
     if(covered) {announce('Blocked! Your wall held.');playSound('block');}
+    else if(mirrorTime>0) {
+      mirrorTime=0;dropAt=fightTime+8;
+      outgoing.push({age:0,start:{x:0,y:4.5,z:2.6},target:{x:-3.1,y:2.2,z:fortZ},duration:.58,power:ball.power+1,heavy:true,reflected:true});
+      splat(500,H-111,powerups[3].color,28);announce('Aurora Mirror sent it back!');playSound('block');
+    }
     else {
       yourHp=Math.max(0,yourHp-ball.power);hitGlow=.62;announce('Your fort took a hit!');playSound('hit');
       if(yourHp===0)end(false);
@@ -549,6 +612,11 @@ function stroke(ctx,points,color,width=2) {
 }
 function illustrate(canvas,item) {
   const c=canvas.getContext('2d'), ink='#263249';
+  if(item.rival) {
+    c.save();c.scale(.24,.45);paintLandscape(c,item);c.restore();
+    oval(c,120,85,46,9,'#20385764');
+    person(c,120,81,1.45,item.coat,item.boss?'crown':['ears','pompom','goggles','visor'][item.slot%4]);return;
+  }
   const colors={power:'#fac66d',wall:'#a5e5ed',maker:'#a5edc6',rack:'#cfc4f0',mitts:'#f8ab99',goggles:'#9edce6'};
   c.fillStyle=colors[item.id]||item.ice;c.fillRect(0,0,240,108);
   for(let i=0;i<12;i++) {
@@ -556,7 +624,6 @@ function illustrate(canvas,item) {
     polygon(c,[[120,55],[120+240*Math.cos(a),55+240*Math.sin(a)],[120+240*Math.cos(a+.19),55+240*Math.sin(a+.19)]],'#fff6');
   }
   oval(c,120,87,43,8,'#29385338');
-  if(item.rival) {person(c,120,81,1.45,item.coat,item.boss?'crown':['ears','pompom','goggles','visor'][item.slot%4]);return;}
   const brick=(x,y,w,h,col)=>rect(c,x,y,w,h,5,col,ink);
   const ball=(x,y,r)=>{oval(c,x,y,r+2,r+2,ink);oval(c,x,y,r,r,'#d9f6fc');oval(c,x-3,y-4,r*.62,r*.48,'#fff');};
   if(item.id==='power') {
@@ -599,44 +666,109 @@ function person(ctx,x,y,scale,coat,hat,windup=0) {
   if(hat==='crown') {polygon(ctx,[[-13,-38],[-14,-49],[-6,-45],[0,-52],[6,-45],[14,-49],[13,-38]],ink);polygon(ctx,[[-11,-40],[-12,-46],[-6,-42],[0,-49],[6,-42],[12,-46],[11,-40]],'#ffd65f');}
   ctx.restore();
 }
-function pine(x,y,size,ink,snow) {
+function pine(ctx,x,y,size,ink,snow) {
   for(let i=0;i<3;i++) {
-    const height=size*(.46+i*.08), at=y-size+i*size*.26;
-    polygon(g,[[x,at],[x-height*.53,at+height],[x+height*.53,at+height]],ink);
-    polygon(g,[[x,at],[x-height*.31,at+height*.57],[x,at+height*.45],[x+height*.21,at+height*.48]],snow);
+    const h=size*(.46+i*.08), at=y-size+i*size*.26;
+    polygon(ctx,[[x,at],[x-h*.53,at+h],[x+h*.53,at+h]],ink);
+    polygon(ctx,[[x,at],[x-h*.31,at+h*.57],[x,at+h*.45],[x+h*.21,at+h*.48]],snow);
+  }
+}
+function crystal(ctx,x,y,size,base,face) {
+  const tip=x+size*.14;
+  polygon(ctx,[[x-size*.30,y],[x-size*.24,y-size*.69],[tip,y-size],[x+size*.34,y-size*.56],[x+size*.31,y]],base);
+  polygon(ctx,[[x-size*.24,y-size*.69],[tip,y-size],[x+size*.03,y],[x-size*.30,y]],face);
+  stroke(ctx,[[tip,y-size+2],[x+size*.03,y]],'#f4ffff9f',Math.max(1,size*.025));
+}
+function cottage(ctx,x,y,w,color) {
+  const roof=y-w*.78;
+  rect(ctx,x-w*.47,y-w*.45,w*.94,w*.45,3,color);
+  rect(ctx,x+w*.19,roof+w*.13,w*.12,w*.26,2,'#415777');
+  polygon(ctx,[[x-w*.6,y-w*.39],[x,roof],[x+w*.62,y-w*.39]],'#375571');
+  polygon(ctx,[[x-w*.6,y-w*.43],[x,roof-3],[x+w*.61,y-w*.42],[x+w*.48,y-w*.43],[x,y-w*.67],[x-w*.49,y-w*.43]],'#fff3e6');
+  for(const dx of [-.25,.13])rect(ctx,x+w*dx,y-w*.31,w*.17,w*.15,2,'#ffd881');
+  oval(ctx,x+w*.25,roof+w*.04,w*.082,w*.04,'#fff1cd69');
+}
+function skyLights(ctx,time,alpha=1) {
+  ctx.save();ctx.globalAlpha=alpha;
+  for(let band=0;band<3;band++) {
+    const profile=Array.from({length:18},(_,i)=>[i*62,68+band*17+Math.sin(i*.49+time*.36+band*.54)*(20-band*4)]);
+    stroke(ctx,profile,['#73ffc790','#a8edff6e','#c0a6ff6e'][band],18-band*4);
+  }
+  ctx.restore();
+}
+function paintLandscape(ctx,world) {
+  const chapter=world.chapter;
+  const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,world.sky[0]);sky.addColorStop(.88,world.sky[1]);
+  ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  if(chapter>=4)for(let i=0;i<52;i++) {const r=1+(i%11===0?1:0);oval(ctx,(i*211.8+38)%W,15+(i*17.4)%141,r,r,'#e9fcffbb');}
+  if(chapter===0||chapter===1||chapter===4)oval(ctx,chapter===4?811:chapter===0?176:765,chapter===4?56:65,chapter===4?29:36,chapter===4?29:36,'#fff0c4');
+  if(chapter===4)skyLights(ctx,0,.72);
+  if(chapter<=2) {
+    polygon(ctx,[[0,215],[0,161],[103,97],[165,139],[266,48],[375,145],[437,107],[529,161],[654,58],[724,129],[787,143],[898,82],[1000,150],[1000,215]],['#9fb5cb','#6eada5','#8a9dcc'][chapter]);
+    for(const [x,y,s] of [[266,49,100],[654,59,100],[898,82,76]])polygon(ctx,[[x-s*.7,y+s*.63],[x,y],[x+s*.67,y+s*.67],[x+s*.22,y+s*.43],[x+s*.10,y+s*.52],[x-s*.12,y+s*.32]],'#e1f4fa');
+  }
+  if(chapter===0) {
+    for(const [i,x] of [42,105,179,259,313,698,756,833,912,977].entries())cottage(ctx,x,212,51+(i*17)%37,['#a45c64','#587d8a','#ad774d'][i%3]);
+    stroke(ctx,[[15,151],[135,177],[278,157],[356,190]],'#344a64',2);
+    for(let i=0;i<16;i++){const x=17+i*20,y=x<135?151+(x-15)*.217:x<278?177-(x-135)*.14:157+(x-278)*.41;oval(ctx,x,y+3,3,4,i%2?'#fff3a9':'#ffb988');}
+  }
+  if(chapter===1) for(let i=0;i<42;i++)pine(ctx,(i*137.9+33)%W,211,39+(i*31)%105,i%2?'#39776e':'#2a5b64',i%2?'#cdeee0':'#a7d9d2');
+  if(chapter===2) {
+    polygon(ctx,[[0,213],[0,135],[64,107],[132,161],[222,124],[267,169],[332,148],[399,183],[539,170],[615,156],[722,177],[828,121],[936,158],[1000,119],[1000,213]],'#828bc7');
+    for(const [i,x] of [48,101,170,264,324,685,730,808,873,970].entries())crystal(ctx,x,211,28+(i*37)%76,i%2?'#8188d3':'#57b4d3',i%2?'#e0d7ff':'#b6f5ff');
+  }
+  if(chapter===3) {
+    polygon(ctx,[[0,216],[0,116],[87,93],[156,166],[252,147],[326,111],[404,165],[489,133],[555,170],[687,140],[744,96],[785,99],[884,177],[1000,132],[1000,216]],'#6d4866');
+    polygon(ctx,[[568,211],[694,151],[744,97],[786,100],[829,157],[949,213]],'#624b64');
+    polygon(ctx,[[742,100],[754,97],[776,101],[765,126],[782,147],[779,171],[808,210],[786,210],[760,173],[764,147],[750,126]],'#ff9073');
+    for(let i=0;i<10;i++)oval(ctx,750+i*11,90-i*4,11+i*2,7+i,'#f7aa9549');
+    for(const [i,x] of [41,111,199,278,714,820,914,981].entries())polygon(ctx,[[x-32,213],[x-17,186-(i%3)*16],[x+9,181-(i%3)*16],[x+29,213]],i%2?'#4d435b':'#765768');
+  }
+  if(chapter===4) {
+    polygon(ctx,[[0,216],[0,95],[55,83],[91,134],[150,102],[206,163],[283,118],[364,176],[430,142],[485,187],[628,158],[748,186],[839,120],[881,155],[967,111],[1000,142],[1000,216]],'#435b80');
+    polygon(ctx,[[0,188],[212,183],[377,195],[624,188],[849,195],[1000,179],[1000,212],[0,212]],'#79c0cc');
+    polygon(ctx,[[106,187],[242,187],[227,207],[123,207]],'#354663');
+    stroke(ctx,[[176,186],[176,112]],'#37435b',5);
+    polygon(ctx,[[182,114],[224,176],[182,176]],'#eee9d8');polygon(ctx,[[171,128],[130,176],[171,176]],'#ada7bf');
+    for(let i=0;i<7;i++)stroke(ctx,[[660+i*25,193+i%3*5],[690+i*26,193+i%3*5]],'#daf9f677',2);
+  }
+  if(chapter===5) {
+    polygon(ctx,[[0,217],[0,171],[117,93],[212,128],[297,71],[392,180],[463,103],[495,85],[546,119],[618,172],[691,124],[770,83],[868,107],[936,75],[1000,121],[1000,217]],'#494367');
+    for(const [x,h,w] of [[68,72,56],[122,92,60],[195,60,74],[810,84,57],[866,117,62],[929,78,58]]) {
+      rect(ctx,x-w/2,211-h,w,h,1,'#3a3b60');
+      for(let i=0;i<3;i++)rect(ctx,x-w/2+i*w/3,204-h,w*.20,9,1,'#3a3b60');
+      rect(ctx,x-4,226-h,8,17,3,'#c6a5f2');
+      stroke(ctx,[[x+9,211-h],[x+9,188-h]],'#dacdf1',2);polygon(ctx,[[x+9,188-h],[x+28,196-h],[x+9,202-h]],'#a37fd9');
+    }
   }
 }
 const scenery=document.createElement('canvas');scenery.width=W;scenery.height=H;
-function paintSky() {
-  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,opponent.sky);sky.addColorStop(.43,'#add6ed');sky.addColorStop(1,'#dfedf7');
-  g.fillStyle=sky;g.fillRect(0,0,W,H);
-  oval(g,786,70,39,39,'#f8efd5');
-  polygon(g,[[0,202],[0,156],[114,101],[170,125],[265,46],[345,129],[430,89],[500,150],[625,58],[690,115],[764,129],[870,68],[1000,155],[1000,220]],'#769bb7');
-  polygon(g,[[127,157],[265,46],[347,132],[276,103],[263,119],[245,84],[212,132]],'#d4edf6');
-  polygon(g,[[553,130],[625,58],[707,132],[648,105],[628,113],[606,95]],'#d4edf6');
-  polygon(g,[[805,126],[870,68],[937,112],[905,107],[878,97],[858,101]],'#d4edf6');
-  for(let i=0;i<32;i++) {
-    const x=(i*373.23)%W,y=200+(i*13)%16;
-    pine(x,y,21+(i*17)%32,'#507b98','#b6d7e9');
-  }
-  scenery.getContext('2d').drawImage(arena,0,0);
-}
+function paintSky() {paintLandscape(scenery.getContext('2d'),opponent);}
 function snowfield(camera,time) {
   g.drawImage(scenery,0,0);
-  const ground=g.createLinearGradient(0,horizon,0,H);ground.addColorStop(0,'#d9edf4');ground.addColorStop(1,'#a7cfe2');
+  const chapter=opponent.chapter;
+  if(chapter===4)skyLights(g,time,.36);
+  const ground=g.createLinearGradient(0,horizon,0,H);ground.addColorStop(0,opponent.snow[0]);ground.addColorStop(1,opponent.snow[1]);
   g.fillStyle=ground;g.fillRect(0,horizon,W,H-horizon);
-  for(const [x,y,rx,ry,col] of [[216,229,235,19,'#c1ddea'],[920,232,220,23,'#c4e1ed'],[186,339,220,29,'#e5f4fb72'],[844,371,213,29,'#e5f4fb7b']]) oval(g,x,y,rx,ry,col);
+  for(const [x,y,rx,ry,col] of [[216,229,235,19,'#6ba6bd31'],[920,232,220,23,'#6ba6bd34'],[186,339,220,29,'#effaff40'],[844,371,213,29,'#effaff49']]) oval(g,x,y,rx,ry,col);
   for(let i=0;i<70;i++) {
     const z=4+(i*7.19)%43,x=-31+(i*9.48)%62,p=project(x,0,z,camera);
     if(p.x<-5||p.x>W+5||p.y>H)continue;
     oval(g,p.x,p.y,clamp(62/z,1,9),clamp(12/z,1,4),i%3===0?'#fcffffa0':'#89b4cc75');
   }
   for(const [x,z,size] of [[-17,22,82],[17,23,68],[-22,17,126],[23,18,108]]) {
-    const p=project(x,0,z,camera);oval(g,p.x,p.y,size*.38,8,'#759eb576');pine(p.x,p.y,size,'#396c83','#dbedf3');
+    const p=project(x,0,z,camera);oval(g,p.x,p.y,size*.38,8,'#637b9a56');
+    if(chapter<=1)pine(g,p.x,p.y,size,'#396c73','#dbedf3');
+    if(chapter===2||chapter===4)crystal(g,p.x,p.y,size,chapter===2?'#759bcc':'#60a4c8',chapter===2?'#c5f2ff':'#a9dfee');
+    if(chapter===3||chapter===5) {
+      polygon(g,[[p.x-size*.29,p.y],[p.x-size*.21,p.y-size*.43],[p.x+size*.18,p.y-size*.63],[p.x+size*.32,p.y]],chapter===3?'#57455d':'#565978');
+      if(chapter===3)stroke(g,[[p.x-size*.19,p.y-size*.40],[p.x+size*.07,p.y-size*.36],[p.x+size*.14,p.y-size*.52]],'#f79e82',2);
+      else stroke(g,[[p.x-size*.18,p.y-size*.39],[p.x+size*.18,p.y-size*.60]],'#d3daf0',3);
+    }
   }
-  for(let i=0;i<25;i++) {
-    const x=(i*173.27+time*(5+i%8))%W,y=(i*83.2+time*(7+i%11))%H;
-    oval(g,x,y,1+i%3*.4,1+i%3*.4,'#fcffffb0');
+  for(let i=0;i<(chapter===5?38:25);i++) {
+    const x=(i*173.27+time*(chapter===5?31:5+i%8))%W,y=chapter===3?(H-((i*83.2+time*(9+i%11))%H)):(i*83.2+time*(7+i%11))%H;
+    oval(g,x,y,1+i%3*.4,1+i%3*.4,chapter===3?'#ffbb87aa':'#fcffffb0');
   }
 }
 function fortBlock(x,y,w,h,camera,tone) {
@@ -670,7 +802,7 @@ function drawFort(camera,time) {
   const door=project(0,1.6,fortZ,camera), sign=project(0,3.85,fortZ,camera);
   rect(g,door.x-22,door.y,44,33,7,'#6592ad','#476e8c');
   rect(g,sign.x-52,sign.y-10,104,21,5,'#603f55');
-  g.textAlign='center';g.fillStyle='#fff5ea';g.font='900 11px system-ui';g.fillText(opponent.sign,sign.x,sign.y+4);
+  g.textAlign='center';g.fillStyle='#fff5ea';g.font='900 11px system-ui';g.fillText(opponent.sign,sign.x,sign.y+4,94);
   const pete=project(.15,4.95,fortZ+.05,camera);
   person(g,pete.x,pete.y+Math.sin(time*3)*1.4,opponent.boss?1.01:.87,opponent.coat,opponent.boss?'crown':['ears','pompom','goggles','visor'][levelIndex%4],enemyThrow>0?Math.max(.25,1-enemyThrow/warning)*1.3:0);
   for(let i=0;i<Math.min(8,Math.ceil((1-enemyHp/opponent.hp)*8));i++) {
@@ -701,11 +833,37 @@ function drawBall(ball,camera,enemy) {
   for(let step=5;step>0;step--) {
     const earlier=t-step*.026;if(earlier<=0)continue;
     const point=ballPoint(ball,earlier,camera,enemy),trailRadius=point.radius*(.28+step*.045);
-    oval(g,point.x,point.y,trailRadius,trailRadius,enemy?'#ffc2a479':'#d5fffb9b');
+    oval(g,point.x,point.y,trailRadius,trailRadius,ball.comet?'#ffb887c8':ball.reflected?'#d7a9ffab':enemy?'#ffc2a479':'#d5fffb9b');
   }
-  if(enemy||ball.heavy) oval(g,p.x,p.y,radius+4,radius+4,enemy?'#f18b7960':'#ffdb7898');
+  if(enemy||ball.heavy||ball.comet) oval(g,p.x,p.y,radius+4,radius+4,ball.comet?'#ff8b57a8':ball.reflected?'#c997ff98':enemy?'#f18b7960':'#ffdb7898');
   oval(g,p.x,p.y,radius,radius,'#8ebbd5');oval(g,p.x-radius*.1,p.y-radius*.12,radius*.86,radius*.86,'#effaff');
   oval(g,p.x-radius*.25,p.y-radius*.35,radius*.42,radius*.22,'#fff');
+}
+function powerGlyph(power,x,y) {
+  const ink='#233651';
+  if(power.id==='comet') {
+    polygon(g,[[x-13,y+8],[x+2,y-11],[x-1,y-2],[x+12,y-8],[x+2,y+10]],ink);oval(g,x+5,y-2,7,7,'#fff4d4');
+  } else if(power.id==='supply') {
+    for(const [dx,dy] of [[0,-6],[-6,5],[6,5]]){oval(g,x+dx,y+dy,6,6,ink);oval(g,x+dx,y+dy-.4,4.3,4.3,'#f3fcff');}
+  } else if(power.id==='patch') {
+    rect(g,x-4,y-12,8,24,2,ink);rect(g,x-12,y-4,24,8,2,ink);
+  } else {
+    polygon(g,[[x,y-13],[x+10,y-9],[x+9,y+5],[x,y+12],[x-9,y+5],[x-10,y-9]],ink);
+    polygon(g,[[x,y-9],[x+7,y-6],[x+6,y+3],[x,y+8],[x-6,y+3],[x-7,y-6]],'#fff0ff');
+  }
+}
+function drawCapsule(camera,time) {
+  if(!capsule||state!=='playing')return;
+  const spot=capsulePoint(), p=project(spot.x,spot.y,spot.z,camera), shadow=project(spot.x,0,spot.z,camera);
+  oval(g,shadow.x,shadow.y+3,23,6,'#30476555');
+  const r=25, pulse=3*Math.sin(time*5);
+  oval(g,p.x,p.y,r+8+pulse,r+8+pulse,capsule.power.color+'4f');
+  oval(g,p.x,p.y,r,r,'#253754');oval(g,p.x,p.y,r-3,r-3,capsule.power.color);powerGlyph(capsule.power,p.x,p.y);
+  g.font='18px Lilita, system-ui';g.textAlign='center';
+  const w=g.measureText(capsule.power.name).width+15;
+  rect(g,p.x-w/2,p.y-54,w,23,7,'#263752');g.fillStyle='#fff5ec';g.fillText(capsule.power.name,p.x,p.y-37);
+  rect(g,p.x-20,p.y+32,40,5,2,'#20354f');
+  rect(g,p.x-20,p.y+32,Math.max(1,40*(capsule.expires-fightTime)/(activeMode===modes[2]?5.7:8.5)),5,2,capsule.power.color);
 }
 function drawForeground() {
   const low=lerp(394,238,duckAmount), edge=36;
@@ -725,7 +883,7 @@ function drawForeground() {
     polygon(g,[[720,H],[753,y-34],[830,y-46],[914,H]],profile.color);
     rect(g,x-30,y-51,64,47,16,'#243b56');
     if(progress.equipped==='mitts')rect(g,x-33,y-25,70,18,6,'#f2ca78');
-    oval(g,x,y-48,37,34,'#a7ccde');oval(g,x-4,y-52,34,31,'#eefaff');oval(g,x-14,y-63,17,8,'#fff');
+    oval(g,x,y-48,37,34,cometReady?'#d57c55':'#a7ccde');oval(g,x-4,y-52,34,31,cometReady?'#ffbf82':'#eefaff');oval(g,x-14,y-63,17,8,'#fff');
   }
   rect(g,93,H-90,114,116,18,'#39536e','#547489');
   rect(g,107,H-84,86,19,5,'#253f59');rect(g,113,H-56,74,26,5,'#172f45');
@@ -737,7 +895,7 @@ function draw(time) {
   const camera=eye-duckAmount*2;
   g.save();
   if(shake>0)g.translate(Math.sin(time*90)*shake*9,0);
-  snowfield(camera,time);drawFort(camera,time);
+  snowfield(camera,time);drawFort(camera,time);drawCapsule(camera,time);
   for(const ball of outgoing) drawBall(ball,camera,false);
   for(const ball of incoming) drawBall(ball,camera,true);
   drawForeground();g.restore();
@@ -750,9 +908,12 @@ function draw(time) {
   if(hitGlow>0) {
     g.strokeStyle='rgba(237,102,91,'+hitGlow+')';g.lineWidth=17;g.strokeRect(6,6,W-12,H-12);
   }
+  if(mirrorTime>0) {
+    stroke(g,[[4,260],[4,390],[96,492],[904,492],[996,390],[996,260]],'#d4a0ffad',8);
+  }
   if(state==='playing'&&duckAmount<.4) {
-    const x=aim.x,y=aim.y,locked=fortHit(inverse(x,y,fortZ,camera));
-    for(const [color,width] of [['#142c44',5],[heavy?'#ffda80':locked?'#a9ffdf':'#fff',2]]) {
+    const x=aim.x,y=aim.y,target=inverse(x,y,fortZ,camera),locked=fortHit(target),pickup=capsuleHit(target);
+    for(const [color,width] of [['#142c44',5],[pickup?capsule.power.color:heavy||cometReady?'#ffda80':locked?'#a9ffdf':'#fff',2]]) {
       stroke(g,[[x-13,y],[x-5,y]],color,width);stroke(g,[[x+5,y],[x+13,y]],color,width);
       stroke(g,[[x,y-13],[x,y-5]],color,width);stroke(g,[[x,y+5],[x,y+13]],color,width);
     }
@@ -777,8 +938,8 @@ window.addEventListener('keydown',event=>{
   if(event.code==='Escape') {if(!event.repeat)pause();return;}
   if(state!=='playing'||event.target.closest('input,select,button,summary,a'))return;
   if(aimKeys.has(event.code)||event.code==='ShiftLeft'||event.code==='ShiftRight') {event.preventDefault();keys.add(event.code);return;}
-  if(event.code==='Space'||event.code==='KeyR'||event.code==='KeyE') {
-    event.preventDefault();if(!event.repeat) {if(event.code==='Space')throwSnowball();else if(event.code==='KeyE')toggleHeavy();else makeSnowballs();}
+  if(['Space','KeyR','KeyE','KeyQ'].includes(event.code)) {
+    event.preventDefault();if(!event.repeat) {if(event.code==='Space')throwSnowball();else if(event.code==='KeyE')toggleHeavy();else if(event.code==='KeyQ')usePower();else makeSnowballs();}
   }
 });
 window.addEventListener('keyup',event=>keys.delete(event.code));
@@ -800,11 +961,16 @@ $('sound').addEventListener('click',async event=>{
 $('make').addEventListener('click',event=>{event.currentTarget.blur();makeSnowballs();});
 $('throw').addEventListener('click',event=>{event.currentTarget.blur();throwSnowball();});
 $('heavy').addEventListener('click',event=>{event.currentTarget.blur();toggleHeavy();});
+$('powerUse').addEventListener('click',event=>{event.currentTarget.blur();usePower();});
 $('duck').addEventListener('click',event=>{event.currentTarget.blur();ducking=!ducking;updateHud();});
 $('nickname').value=profile.name;$('hat').value=profile.hat;
 $('nickname').addEventListener('input',saveAvatar);$('hat').addEventListener('change',saveAvatar);
 $('colors').addEventListener('click',event=>{if(event.target.dataset.color) {profile.color=event.target.dataset.color;saveAvatar();}});
 const mascot=$('mascot');mascot.addEventListener('load',()=>{mascot.hidden=false;mascot.classList.add('ready');});mascot.src='snowball-showdown-hero.webp';
+for(const power of powerups) {
+  const tip=document.createElement('p'), name=document.createElement('strong');name.textContent=power.name+'. ';
+  tip.append(name,power.detail);$('powerGuide').append(tip);
+}
 saveAvatar();openScreen('home',false);updateHud();
 let last=performance.now();
 function frame(now) {const dt=clamp((now-last)/1000,0,.04);last=now;if(screen==='battle'){advance(dt);draw(now/1000);}else if(screen==='home'&&mascot.hidden)drawHome(now/1000);requestAnimationFrame(frame);}
